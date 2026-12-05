@@ -8,32 +8,54 @@ this repo's pipeline, and estimates what it costs in ElevenLabs credits and in C
 Files made so far: `BRIEF.md`, `NARRATION.md` (the 31 blocks with counts and pace), `SOURCES.md` (the source
 register and 44 claims to check), `RIGHTS.md` (the asset register with licenses).
 
-## Decisions needed before work starts
+## Status (2026-12-05, end of session 1)
 
-| # | Decision | Recommendation |
+Chosen: the **Standard** ElevenLabs scenario (2 takes per block, about 34,000 credits) and the **lean build**
+(shot lists and templates, below). Account after the auditions: 69,846 of 131,000 credits used, **61,154 left**.
+
+| Step | State |
+|---|---|
+| Tools and downloads | Done: D01–D04, D06 (PDF), D07, D08 (Caselaw Access Project), Natural Earth, P07. P01–P06, V01, V02 throttled by Wikimedia (HTTP 429); `tools/fetch_assets.py` retries them. |
+| Fact check | 35 of 44 claims verified, no narration change. Open: D05 *People v. Henning* (S21–S26, S43; justia refuses automated download), R01 APA 2020 (S40; site refuses automated download), Draper's conviction year (S42). |
+| Voice auditions ★ | Robert, Michael, Magnus, Simone, 2 takes each on 00.2 + 00.3 (3,544 credits). Waiting on your pick. |
+
+## Decisions
+
+| # | Decision | State |
 |---|---|---|
-| 1 | Narration voice | Audition 3–4 ElevenLabs library voices on blocks 00.2–00.3, pick one by ear. First candidate: *Robert – Measured Thriller Narrator*; alternatives *Marcus K*, *Jason Abadi*, *Simone* (female). |
-| 2 | ElevenLabs budget | The Standard scenario below, about 34,000 credits of the 64,698 left. |
-| 3 | MG06 "photorealistic 3D" screens, projector, controller, city | Stylised 3D in Three.js inside HyperFrames (free, renders here). Photoreal needs Blender on a GPU, which this container does not have. |
-| 4 | Music | You pick 5–7 tracks by ear from YouTube Audio Library or Freesound (CC0 / CC BY); I cut and mix them. Ambience and effects from Freesound. No generated music. |
-| 5 | Where the files live | The repo is **public**, and this container is wiped after inactivity. Make the repo private (or keep the film folder out of git), and keep narration takes in Git LFS or your Drive. Public assets re-download from a manifest. |
-| 6 | Getting the master out | At 20 Mbps the master is about 2.9 GB. Simplest is to run the final render and assembly on your own computer; otherwise I send a smaller review copy from here. |
+| 1 | Narration voice | Auditions made (see Status); your pick ★. |
+| 2 | ElevenLabs budget | **Standard**, about 34,000 credits. |
+| 3 | MG06 screens, projector, controller, city | Layered 2.5D graphics plus the real projector footage (V01), not full 3D. |
+| 4 | Music | You pick 5–7 tracks (YouTube Audio Library, Freesound CC0 / CC BY); I cut and mix. No generated music. |
+| 5 | Where the files live | Repo is **public**. Court text (PD), ledgers and committed photos are fine there; narration audio is git-ignored, so keep the chosen takes in your Drive or Git LFS. Natural Earth re-downloads from `assets.json`. |
+| 6 | Getting the master out | Final render and assembly on your computer, or a smaller review copy from here. |
 
-## Facts to settle first
+## Build method (lean)
 
-The full list is `SOURCES.md`. These change narration or graphics, so they go before any voice is recorded:
+About 8 parameterised templates: chapter card (MG05), court page with lit passages (MG02), map zoom (MG01),
+timeline (MG03), claim/proof panel (MG04), labelled photo, footage in a TV or projector frame, titles and credits.
+Each chapter is a shot list in `SCRIPT.md` (shot, template, source ID, page, dates, label, cue word); a script
+turns it into the chapter's HyperFrames HTML and re-times it when the narration changes. Scripts check every
+on-screen name and date against `SOURCES.md`, title-safe margins and loudness; I review one contact sheet per
+chapter. Four approvals: facts, voice, a sample sequence, the final cut.
 
-- **"Benjamin Darrus"** (block 05.2): usually spelled **Darras**. Use whatever D07/D08 print.
-- **Draper's conspiracy conviction** "overturned" in 2011 (01.4): confirm what D02 did with that count.
-- **Adamcik substitute opinion, January 2012** (01.4): confirm the date.
-- **Byers 2002, "upheld the dismissal"** (05.4): the ruling may affirm a summary judgment; reword if so.
-- **"GTA: San Andreas / released 2004"** on screen (03.1): confirm D05 names that edition.
-- **The Town: four excerpts, three shown, 67 seconds; one judge's harmless-error concurrence** (04.3–04.4): confirm in D06.
-- **APA 2020** (06.2): the statement is about video games; the next sentence about "entertainment" is the film's own framing. Fine, but keep it framed that way.
-- Release years of *Scream*, *Dexter*, *The Town* and *Natural Born Killers* need a reference source; the script's register has none.
+## Facts: what the check found
 
-Only one block is tight: 00.3, the central question (19 words in 8 s, 142 wpm). Every other block runs short of
-its slot at 125–135 wpm, which leaves the holds the script asks for. Let the picture breathe there; don't slow the voice.
+The full register is `SOURCES.md`. Settled in session 1:
+
+- **"Benjamin Darrus"** (05.2): the Louisiana courts print *Darrus*; the narration keeps it (press often writes *Darras*).
+- **Draper's conspiracy conviction overturned in 2011** and **Adamcik substitute opinion, January 2012** (01.4): confirmed in D02 and D01.
+- **Byers 2002** (05.4): confirmed in D08, with the writ denied by the Louisiana Supreme Court in October 2002.
+- **The Town: three of four excerpts, 67 seconds; one judge's concurrence** (04.3–04.4): confirmed in D06.
+
+Still open, and the blocks that wait for them:
+
+- **D05 *People v. Henning*** (03.1–03.5, the "San Andreas, 2004" caption): please download it in a browser.
+- **R01 APA 2020** (06.2): please open the statement in a browser and confirm the wording; keep the next sentence
+  framed as the film's own.
+- **Draper's conviction year** (S42, the "2007 convictions" card): a source, or the card reads "2007: Adamcik convicted".
+
+Only one block is tight: 00.3, the central question (19 words in 8 s, 142 wpm).
 
 ## Phases
 
@@ -105,6 +127,9 @@ What that comes to:
 - **At API rates on Opus 5.5** ($4 input, $20 output, $0.20 cache read, $8 one-hour cache write per million
   tokens): about **$120–220**. On Sonnet 5.5, roughly half that.
 
+With the lean build chosen (above): about 900–1,100 steps, 55–100 M input and 0.5–0.7 M output tokens,
+about **$40–70** at Opus 5.5 API rates, in 6 sessions and 8–10 hours of my working time.
+
 How to bring it down:
 
 - One session per chapter keeps the context small. This is already in the plan, and it's the biggest saving.
@@ -113,17 +138,15 @@ How to bring it down:
 - Approve the look on the first chapter, so the other six repeat it with no new design rounds.
 - Mechanical sessions (downloads, renders, captions) can run on Sonnet 5.5 if you switch the model for them.
 
-## Schedule
-
-The narration is in this ElevenLabs period (before 2026-12-17) if the fact check and the voice choice happen in
-the first three sessions. Picture can run in parallel off the scratch track.
+## Schedule (lean)
 
 | Session | Work |
 |---|---|
-| 1 | Set-up, downloads, fact check part 1 |
-| 2 | Fact check part 2, narration v2, voice auditions ★ |
-| 3 | Final read; `SCRIPT.md` and `SPEC.md` ★ |
-| 4 | Shared building blocks |
-| 5–11 | One chapter each ★ |
-| 12 | Sound and music mix |
-| 13–14 | Review, render, master, captions, delivery |
+| 1 | Set-up, downloads, fact check, auditions ★ (done) |
+| 2 | Name test, final read (31 blocks × 2 takes), Whisper check, shot lists |
+| 3 | Templates and the sample sequence ★ |
+| 4 | All seven chapters, draft render, previews ★ |
+| 5 | Fixes and the sound mix with your music |
+| 6 | Final render, master, captions, YouTube description ★ |
+
+The final read must happen before the credits renew on 2026-12-17; blocks 03.1–03.5 and 06.2 wait for D05 and R01.

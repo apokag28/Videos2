@@ -29,3 +29,6 @@ films/**/*.opus
 *.log
 .env
 .env.*
+
+# Re-downloadable datasets (tools/fetch_assets.py)
+films/**/research/maps/

@@ -1,0 +1,118 @@
+[
+ {
+  "id": "D01",
+  "url": "https://cases.justia.com/idaho/supreme-court-criminal/34639.pdf",
+  "dest": "research/D01-state-v-adamcik-2012.pdf"
+ },
+ {
+  "id": "D02",
+  "url": "https://cases.justia.com/idaho/supreme-court-criminal/34667.pdf",
+  "dest": "research/D02-state-v-draper-2011.pdf"
+ },
+ {
+  "id": "D03",
+  "url": "https://cases.justia.com/indiana/court-of-appeals/2021-19a-pc-03085.pdf",
+  "dest": "research/D03-conley-v-state-2021.pdf"
+ },
+ {
+  "id": "D04",
+  "url": "https://cases.justia.com/indiana/supreme-court/2022-21s-pc-00256.pdf",
+  "dest": "research/D04-conley-v-state-2022.pdf"
+ },
+ {
+  "id": "D05",
+  "url": "https://cases.justia.com/california/court-of-appeal-3rd-appellate-district/C060371.PDF",
+  "dest": "research/D05-people-v-henning-2009.pdf"
+ },
+ {
+  "id": "D06",
+  "url": "https://cases.justia.com/federal/appellate-courts/ca2/14-1113/14-1113-2017-03-08.pdf",
+  "dest": "research/D06-us-v-monsalvatge-2017.pdf"
+ },
+ {
+  "id": "D07",
+  "url": "https://static.case.law/so2d/712/cases/0681-01.json",
+  "dest": "research/D07-byers-v-edmondson-1998.json",
+  "note": "Harvard Caselaw Access Project; court text only, never the West headnotes"
+ },
+ {
+  "id": "D08",
+  "url": "https://static.case.law/so2d/826/cases/0551-01.json",
+  "dest": "research/D08-byers-v-edmondson-2002.json",
+  "note": "Harvard Caselaw Access Project; court text only, never the West headnotes"
+ },
+ {
+  "id": "D08b",
+  "url": "https://static.case.law/so2d/826/cases/1131-02.json",
+  "dest": "research/D08b-byers-v-edmondson-2002-la-supreme-court.json"
+ },
+ {
+  "id": "P01",
+  "commons": "Pocatello_Banner.jpg",
+  "dest": "archive/P01-pocatello-banner.jpg",
+  "width": 3840
+ },
+ {
+  "id": "P02",
+  "commons": "Main_Street_in_downtown_Rising_Sun.jpg",
+  "dest": "archive/P02-rising-sun-main-street.jpg",
+  "width": 3840
+ },
+ {
+  "id": "P03",
+  "commons": "Ohio_County_Indiana_Courthouse.jpg",
+  "dest": "archive/P03-ohio-county-courthouse.jpg"
+ },
+ {
+  "id": "P04",
+  "commons": "Rocklin,_California_-_Amtrak_station_and_Chamber_of_Commerce_building.jpg",
+  "dest": "archive/P04-rocklin-station.jpg",
+  "width": 3840
+ },
+ {
+  "id": "P05",
+  "commons": "Ditmars_Residential_Neighborhood_in_Fall_of_2012.jpg",
+  "dest": "archive/P05-ditmars-queens.jpg",
+  "width": 3840
+ },
+ {
+  "id": "P06",
+  "commons": "Ponchatoula_Louisiana_July_2013_04.jpg",
+  "dest": "archive/P06-ponchatoula.jpg",
+  "width": 3840
+ },
+ {
+  "id": "P07",
+  "commons": "Ponchatoula_Creek,_Louisiana.jpg",
+  "dest": "archive/P07-ponchatoula-creek.jpg"
+ },
+ {
+  "id": "V01",
+  "commons": "How_a_Film_Projector_Works.webm",
+  "dest": "archive/V01-film-projector.webm"
+ },
+ {
+  "id": "V02",
+  "commons": "FREE_real_VHS_static.webm",
+  "dest": "archive/V02-vhs-static.webm",
+  "transcode": "480p.vp9.webm"
+ },
+ {
+  "id": "G1a",
+  "url": "https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_0_countries_lakes.zip",
+  "dest": "research/maps/ne_50m_admin_0_countries_lakes.zip",
+  "unzip": true
+ },
+ {
+  "id": "G1b",
+  "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces_lakes.zip",
+  "dest": "research/maps/ne_10m_admin_1_states_provinces_lakes.zip",
+  "unzip": true
+ },
+ {
+  "id": "G1c",
+  "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_lake_centerlines.zip",
+  "dest": "research/maps/ne_10m_rivers_lake_centerlines.zip",
+  "unzip": true
+ }
+]

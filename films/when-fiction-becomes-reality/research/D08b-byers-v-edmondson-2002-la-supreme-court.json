@@ -1,0 +1,59 @@
+{
+  "id": 11381236,
+  "name": "Patsy Ann Byers, and Her Husband Lonnie Wayne BYERS, and as Natural Tutor for Jacob Eugene Byers and Joshua Noah Byers v. Sara EDMONDSON, Benjamin Darrus, James E. Edmondson, Suzanne Edmondson, USAA Casualty Company, et al.",
+  "name_abbreviation": "Byers v. Edmondson",
+  "decision_date": "2002-10-04",
+  "docket_number": "No. 2002-C-1811",
+  "first_page": "1131",
+  "last_page": "1131",
+  "citations": [
+    {
+      "type": "official",
+      "cite": "826 So. 2d 1131"
+    }
+  ],
+  "court": {
+    "name_abbreviation": "La.",
+    "id": 9109,
+    "name": "Louisiana Supreme Court"
+  },
+  "jurisdiction": {
+    "id": 10,
+    "name_long": "Louisiana",
+    "name": "La."
+  },
+  "cites_to": [],
+  "analysis": {
+    "cardinality": 63,
+    "char_count": 507,
+    "ocr_confidence": 0.699,
+    "sha256": "d0b9648d04b71b256671b809a899ae4a5f36a223b04465b02894bb565370f43b",
+    "simhash": "1:ea12c4bdc7c5219a",
+    "word_count": 81
+  },
+  "last_updated": "2023-07-14T18:29:31.424777+00:00",
+  "provenance": {
+    "date_added": "2019-08-29",
+    "source": "Harvard",
+    "batch": "2018"
+  },
+  "casebody": {
+    "judges": [],
+    "parties": [
+      "Patsy Ann Byers, and Her Husband Lonnie Wayne BYERS, and as Natural Tutor for Jacob Eugene Byers and Joshua Noah Byers v. Sara EDMONDSON, Benjamin Darrus, James E. Edmondson, Suzanne Edmondson, USAA Casualty Company, et al."
+    ],
+    "opinions": [
+      {
+        "text": "In re Byers, Lonnie Wayne; \u2014 Plaintiff; Applying for Writ of Certiorari and/or Review, Parish of Tangipahoa, 21st Judicial District Court Div. C, No. 9502213; to the Court of Appeal, First Circuit, No. 2001 CA 1184.\nDenied.",
+        "type": "majority",
+        "author": null
+      }
+    ],
+    "attorneys": [],
+    "corrections": "",
+    "head_matter": "Patsy Ann Byers, and Her Husband Lonnie Wayne BYERS, and as Natural Tutor for Jacob Eugene Byers and Joshua Noah Byers v. Sara EDMONDSON, Benjamin Darrus, James E. Edmondson, Suzanne Edmondson, USAA Casualty Company, et al.\nNo. 2002-C-1811.\nSupreme Court of Louisiana.\nOct. 4/ 2002."
+  },
+  "file_name": "1131-02",
+  "first_page_order": 1207,
+  "last_page_order": 1207
+}

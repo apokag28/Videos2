@@ -16,7 +16,7 @@ keep each such asset separable and review before publication.
 
 | ID | File | What it shows | Holder | License | Use | Status |
 |---|---|---|---|---|---|---|
-| D01–D08 | `research/D0n-*.pdf` | court-authored opinion text | the courts | PD (government edicts doctrine) | court text only, never a database interface or headnotes; mask unneeded violent detail | pending download |
+| D01–D08 | `research/D0n-*.pdf` | court-authored opinion text | the courts | PD (government edicts doctrine) | court text only, never a database interface or headnotes; mask unneeded violent detail | D01–D04, D06–D08 downloaded; D05 pending (user download) |
 
 ## Footage, archive and images
 
@@ -28,7 +28,7 @@ keep each such asset separable and review before publication.
 | P04 | Rocklin,_California_-_Amtrak_station_and_Chamber_of_Commerce_building.jpg | Rocklin station, October 3, 2012 | T71024 | CC BY-SA 3.0 | location context, not the robbery | pending |
 | P05 | Ditmars_Residential_Neighborhood_in_Fall_of_2012.jpg | Queens street, October 21, 2012 | Atomox | CC BY-SA 3.0 | not a crime scene | pending |
 | P06 | Ponchatoula_Louisiana_July_2013_04.jpg | Ponchatoula, July 17, 2013, vertical | Polka Dots and Pastries | CC BY 2.0 | location context | pending |
-| P07 | Ponchatoula_Creek,_Louisiana.jpg | Ponchatoula Creek, March 26, 2016 | Robert Bruce Ferguson | CC BY-SA 4.0 | no implication it is a crime location | pending |
+| P07 | Ponchatoula_Creek,_Louisiana.jpg | Ponchatoula Creek, March 26, 2016 | Robert Bruce Ferguson | CC BY-SA 4.0 | no implication it is a crime location | downloaded, license record saved |
 | V01 | How_a_Film_Projector_Works.webm | projector mechanism, 1920×1080, 8:49 | Bill Hammack / engineerguy | CC BY 3.0 | mute the narration; pick in/out points after review | pending |
 | V02 | FREE_real_VHS_static.webm | VHS static, 640×480, 6:21 | Caleb Minear | CC0 1.0 | inside 4:3 TV frames only | pending |
 
