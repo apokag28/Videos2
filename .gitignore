@@ -1,0 +1,31 @@
+# Renders and build output
+films/**/renders/
+films/**/segments/**/media/
+films/**/segments/**/videos/
+node_modules/
+__pycache__/
+*.pyc
+
+# Video and audio under films/ stay out of git (back them up elsewhere, or use Git LFS)
+films/**/*.mp4
+films/**/*.mov
+films/**/*.m4v
+films/**/*.mkv
+films/**/*.webm
+films/**/*.avi
+films/**/*.mxf
+films/**/*.wav
+films/**/*.aif
+films/**/*.aiff
+films/**/*.flac
+films/**/*.mp3
+films/**/*.m4a
+films/**/*.aac
+films/**/*.ogg
+films/**/*.opus
+
+# Local noise
+.DS_Store
+*.log
+.env
+.env.*
