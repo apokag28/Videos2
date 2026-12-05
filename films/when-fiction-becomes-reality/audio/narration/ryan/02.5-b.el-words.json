@@ -1,0 +1,226 @@
+{
+ "block": "02.5",
+ "take": "b",
+ "generation_id": "cBZXUlLGUj6SuoDYLo1x",
+ "session_id": "xSBLriB6xnUYB3m3Jajs",
+ "duration_secs": 13.68,
+ "prompt": "Fiction can become part of a person's identity. But admiration for a fictional character is not, on its own, an explanation for violence. In this case, the human cost was the life of a ten-year-old child.",
+ "words": [
+  {
+   "text": "Fiction",
+   "type": "word",
+   "start": 0,
+   "end": 0.48
+  },
+  {
+   "text": "can",
+   "type": "word",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "text": "become",
+   "type": "word",
+   "start": 0.72,
+   "end": 1.04
+  },
+  {
+   "text": "part",
+   "type": "word",
+   "start": 1.12,
+   "end": 1.36
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "text": "person's",
+   "type": "word",
+   "start": 1.68,
+   "end": 2
+  },
+  {
+   "text": "identity.",
+   "type": "word",
+   "start": 2.08,
+   "end": 2.96
+  },
+  {
+   "text": "But",
+   "type": "word",
+   "start": 3.2,
+   "end": 3.36
+  },
+  {
+   "text": "admiration",
+   "type": "word",
+   "start": 3.52,
+   "end": 4.08
+  },
+  {
+   "text": "for",
+   "type": "word",
+   "start": 4.16,
+   "end": 4.24
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "text": "fictional",
+   "type": "word",
+   "start": 4.48,
+   "end": 4.8
+  },
+  {
+   "text": "character",
+   "type": "word",
+   "start": 4.96,
+   "end": 5.44
+  },
+  {
+   "text": "is",
+   "type": "word",
+   "start": 5.52,
+   "end": 5.68
+  },
+  {
+   "text": "not,",
+   "type": "word",
+   "start": 5.76,
+   "end": 6.32
+  },
+  {
+   "text": "on",
+   "type": "word",
+   "start": 6.36,
+   "end": 6.4
+  },
+  {
+   "text": "its",
+   "type": "word",
+   "start": 6.48,
+   "end": 6.64
+  },
+  {
+   "text": "own,",
+   "type": "word",
+   "start": 6.72,
+   "end": 7.28
+  },
+  {
+   "text": "an",
+   "type": "word",
+   "start": 7.32,
+   "end": 7.36
+  },
+  {
+   "text": "explanation",
+   "type": "word",
+   "start": 7.44,
+   "end": 8.08
+  },
+  {
+   "text": "for",
+   "type": "word",
+   "start": 8.16,
+   "end": 8.32
+  },
+  {
+   "text": "violence.",
+   "type": "word",
+   "start": 8.4,
+   "end": 9.2
+  },
+  {
+   "text": "In",
+   "type": "word",
+   "start": 9.44,
+   "end": 9.48
+  },
+  {
+   "text": "this",
+   "type": "word",
+   "start": 9.52,
+   "end": 9.68
+  },
+  {
+   "text": "case,",
+   "type": "word",
+   "start": 9.76,
+   "end": 10.32
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 10.4,
+   "end": 10.44
+  },
+  {
+   "text": "human",
+   "type": "word",
+   "start": 10.48,
+   "end": 10.8
+  },
+  {
+   "text": "cost",
+   "type": "word",
+   "start": 10.88,
+   "end": 11.28
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 11.36,
+   "end": 11.52
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 11.56,
+   "end": 11.6
+  },
+  {
+   "text": "life",
+   "type": "word",
+   "start": 11.76,
+   "end": 12
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 12.08,
+   "end": 12.16
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 12.24,
+   "end": 12.32
+  },
+  {
+   "text": "ten-year-old",
+   "type": "word",
+   "start": 12.44,
+   "end": 12.88
+  },
+  {
+   "text": "child.",
+   "type": "word",
+   "start": 12.96,
+   "end": 13.76
+  }
+ ]
+}

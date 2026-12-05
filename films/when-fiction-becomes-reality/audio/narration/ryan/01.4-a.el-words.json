@@ -1,0 +1,454 @@
+{
+ "block": "01.4",
+ "take": "a",
+ "generation_id": "kYmHpe9Heu1EusMJKPyZ",
+ "session_id": "9kj7PShNt5gh4lq595tR",
+ "duration_secs": 32.88,
+ "prompt": "Both teenagers were convicted of first-degree murder in separate trials and sentenced to life imprisonment without parole. Their cases subsequently reached the Idaho Supreme Court. Draper's murder conviction was upheld in 2011, although his conspiracy conviction was overturned at that stage. Adamcik's convictions and sentences were affirmed in a substitute opinion issued in January 2012. The court records establish their legal responsibility. They do not establish that the film, by itself, caused the murder.",
+ "words": [
+  {
+   "text": "Both",
+   "type": "word",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "text": "teenagers",
+   "type": "word",
+   "start": 0.4,
+   "end": 0.96
+  },
+  {
+   "text": "were",
+   "type": "word",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "text": "convicted",
+   "type": "word",
+   "start": 1.24,
+   "end": 1.6
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "text": "first-degree",
+   "type": "word",
+   "start": 1.96,
+   "end": 2.4
+  },
+  {
+   "text": "murder",
+   "type": "word",
+   "start": 2.48,
+   "end": 2.88
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 3,
+   "end": 3.12
+  },
+  {
+   "text": "separate",
+   "type": "word",
+   "start": 3.2,
+   "end": 3.52
+  },
+  {
+   "text": "trials",
+   "type": "word",
+   "start": 3.6,
+   "end": 4.08
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 4.24,
+   "end": 4.4
+  },
+  {
+   "text": "sentenced",
+   "type": "word",
+   "start": 4.52,
+   "end": 4.88
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 4.96,
+   "end": 5.04
+  },
+  {
+   "text": "life",
+   "type": "word",
+   "start": 5.12,
+   "end": 5.36
+  },
+  {
+   "text": "imprisonment",
+   "type": "word",
+   "start": 5.44,
+   "end": 6.16
+  },
+  {
+   "text": "without",
+   "type": "word",
+   "start": 6.36,
+   "end": 6.56
+  },
+  {
+   "text": "parole.",
+   "type": "word",
+   "start": 6.64,
+   "end": 7.6
+  },
+  {
+   "text": "Their",
+   "type": "word",
+   "start": 7.68,
+   "end": 7.76
+  },
+  {
+   "text": "cases",
+   "type": "word",
+   "start": 7.84,
+   "end": 8.24
+  },
+  {
+   "text": "subsequently",
+   "type": "word",
+   "start": 8.36,
+   "end": 8.88
+  },
+  {
+   "text": "reached",
+   "type": "word",
+   "start": 8.96,
+   "end": 9.28
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 9.36,
+   "end": 9.44
+  },
+  {
+   "text": "Idaho",
+   "type": "word",
+   "start": 9.52,
+   "end": 9.84
+  },
+  {
+   "text": "Supreme",
+   "type": "word",
+   "start": 9.92,
+   "end": 10.32
+  },
+  {
+   "text": "Court.",
+   "type": "word",
+   "start": 10.4,
+   "end": 11.2
+  },
+  {
+   "text": "Draper's",
+   "type": "word",
+   "start": 11.24,
+   "end": 11.76
+  },
+  {
+   "text": "murder",
+   "type": "word",
+   "start": 11.84,
+   "end": 12
+  },
+  {
+   "text": "conviction",
+   "type": "word",
+   "start": 12.08,
+   "end": 12.56
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 12.64,
+   "end": 12.8
+  },
+  {
+   "text": "upheld",
+   "type": "word",
+   "start": 12.88,
+   "end": 13.28
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 13.36,
+   "end": 13.52
+  },
+  {
+   "text": "2011,",
+   "type": "word",
+   "start": 13.68,
+   "end": 14.747
+  },
+  {
+   "text": "although",
+   "type": "word",
+   "start": 14.853,
+   "end": 14.96
+  },
+  {
+   "text": "his",
+   "type": "word",
+   "start": 15.04,
+   "end": 15.12
+  },
+  {
+   "text": "conspiracy",
+   "type": "word",
+   "start": 15.24,
+   "end": 15.84
+  },
+  {
+   "text": "conviction",
+   "type": "word",
+   "start": 15.96,
+   "end": 16.4
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 16.52,
+   "end": 16.64
+  },
+  {
+   "text": "overturned",
+   "type": "word",
+   "start": 16.8,
+   "end": 17.28
+  },
+  {
+   "text": "at",
+   "type": "word",
+   "start": 17.36,
+   "end": 17.44
+  },
+  {
+   "text": "that",
+   "type": "word",
+   "start": 17.56,
+   "end": 17.68
+  },
+  {
+   "text": "stage.",
+   "type": "word",
+   "start": 18.12,
+   "end": 18.667
+  },
+  {
+   "text": "Adamcik's",
+   "type": "word",
+   "start": 18.773,
+   "end": 19.2
+  },
+  {
+   "text": "convictions",
+   "type": "word",
+   "start": 19.32,
+   "end": 19.84
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 19.92,
+   "end": 20
+  },
+  {
+   "text": "sentences",
+   "type": "word",
+   "start": 20.08,
+   "end": 20.64
+  },
+  {
+   "text": "were",
+   "type": "word",
+   "start": 20.72,
+   "end": 20.8
+  },
+  {
+   "text": "affirmed",
+   "type": "word",
+   "start": 20.96,
+   "end": 21.36
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 21.44,
+   "end": 21.48
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 21.52,
+   "end": 21.68
+  },
+  {
+   "text": "substitute",
+   "type": "word",
+   "start": 21.8,
+   "end": 22.24
+  },
+  {
+   "text": "opinion",
+   "type": "word",
+   "start": 22.36,
+   "end": 22.8
+  },
+  {
+   "text": "issued",
+   "type": "word",
+   "start": 22.88,
+   "end": 23.2
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 23.28,
+   "end": 23.36
+  },
+  {
+   "text": "January",
+   "type": "word",
+   "start": 23.44,
+   "end": 23.92
+  },
+  {
+   "text": "2012.",
+   "type": "word",
+   "start": 24.08,
+   "end": 25.36
+  },
+  {
+   "text": "The",
+   "type": "word",
+   "start": 25.44,
+   "end": 25.52
+  },
+  {
+   "text": "court",
+   "type": "word",
+   "start": 25.64,
+   "end": 25.76
+  },
+  {
+   "text": "records",
+   "type": "word",
+   "start": 25.84,
+   "end": 26.24
+  },
+  {
+   "text": "establish",
+   "type": "word",
+   "start": 26.56,
+   "end": 26.88
+  },
+  {
+   "text": "their",
+   "type": "word",
+   "start": 26.96,
+   "end": 27.12
+  },
+  {
+   "text": "legal",
+   "type": "word",
+   "start": 27.2,
+   "end": 27.44
+  },
+  {
+   "text": "responsibility.",
+   "type": "word",
+   "start": 27.52,
+   "end": 28.933
+  },
+  {
+   "text": "They",
+   "type": "word",
+   "start": 28.987,
+   "end": 29.04
+  },
+  {
+   "text": "do",
+   "type": "word",
+   "start": 29.12,
+   "end": 29.2
+  },
+  {
+   "text": "not",
+   "type": "word",
+   "start": 29.28,
+   "end": 29.44
+  },
+  {
+   "text": "establish",
+   "type": "word",
+   "start": 29.52,
+   "end": 30.08
+  },
+  {
+   "text": "that",
+   "type": "word",
+   "start": 30.16,
+   "end": 30.24
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 30.32,
+   "end": 30.4
+  },
+  {
+   "text": "film,",
+   "type": "word",
+   "start": 30.48,
+   "end": 30.933
+  },
+  {
+   "text": "by",
+   "type": "word",
+   "start": 30.987,
+   "end": 31.04
+  },
+  {
+   "text": "itself,",
+   "type": "word",
+   "start": 31.16,
+   "end": 31.893
+  },
+  {
+   "text": "caused",
+   "type": "word",
+   "start": 31.947,
+   "end": 32.16
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 32.24,
+   "end": 32.32
+  },
+  {
+   "text": "murder.",
+   "type": "word",
+   "start": 32.4,
+   "end": 32.96
+  }
+ ]
+}

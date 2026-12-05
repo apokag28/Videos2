@@ -32,3 +32,6 @@ films/**/*.opus
 
 # Re-downloadable datasets (tools/fetch_assets.py)
 films/**/research/maps/
+
+# Copyrighted research copies: read here, never published in this public repo
+films/**/research/restricted/

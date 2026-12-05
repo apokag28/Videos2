@@ -20,7 +20,7 @@ editorial headnotes are not. Files are in `research/` (fetched by `tools/fetch_a
 | D06 | United States v. Monsalvatge | US Court of Appeals, 2nd Cir., decided March 8, 2017, Nos. 14-1113 etc. | court PDF via cases.justia.com, 54 pp. | read |
 | D07 | Byers v. Edmondson | Louisiana Court of Appeal, 1st Cir., May 15, 1998, No. 97 CA 0831, 712 So. 2d 681 | text from Harvard Caselaw Access Project (static.case.law), OCR | read |
 | D08 | Byers v. Edmondson | Louisiana Court of Appeal, 1st Cir., June 5, 2002, No. 2001 CA 1184, 826 So. 2d 551; writ denied, La. Supreme Court, October 4, 2002, No. 2002-C-1811 | text from Harvard Caselaw Access Project, OCR | read |
-| R01 | APA reaffirms position on violent video games and violent behavior | American Psychological Association, March 3, 2020 | **not obtained**: apa.org blocks automated access. Needs a check by you in a browser | missing |
+| R01 | APA Resolution on Violent Video Games, February 2020 revision to the 2015 resolution (approved by the APA Council of Representatives, February 2020; the PDF behind the March 3, 2020 announcement "APA reaffirms position on violent video games and violent behavior") | American Psychological Association, © 2020 APA, 3 pp. | PDF supplied by the user 2026-12-05, kept in `research/restricted/` (copyrighted: not committed). The press release itself was not read | read |
 | W1 | Wikipedia summaries: *Scream (1996 film)*, *Dexter (TV series)*, *Grand Theft Auto: San Andreas* | en.wikipedia.org, accessed 2026-12-05 | release facts only | read |
 
 For D07 and D08 the visual is the court's own text, typeset, never the West headnotes or the database layout.
@@ -69,7 +69,7 @@ The OCR misreads a few words (e.g. "Ponehatoula", "Natural Bom Killers"); quote 
 | S37 | Byers's suit alleged the defendants were inspired by the film and sought to hold the director and production interests responsible | D07, D08: suit against Oliver Stone, Time Warner Entertainment, Alcor Film & TV and Jane and Don Productions | verified |
 | S38 | In 1998 the appellate court allowed the claim against the Hollywood defendants to proceed | D07: dismissal on no cause of action "reversed and the matter is remanded … for further proceedings" | verified |
 | S39 | In 2002 the Court of Appeal upheld the dismissal of the claims; after examining the film, it found no incitement | D08: summary judgment "dismissing … Oliver Stone is affirmed"; "Based on our viewing of the film, we conclude that nothing in it constitutes incitement" | verified |
-| S40 | In 2020 the APA reaffirmed there was insufficient scientific evidence of a causal link between violent video games and violent behaviour | R01 | **to check: R01 missing**. R01 is about games only; the next sentence about "entertainment" is the film's own framing |
+| S40 | In 2020 the APA reaffirmed there was insufficient scientific evidence of a causal link between violent video games and violent behaviour | R01 p. 1: "Attributing violence to violent video gaming is not scientifically sound and draws attention away from other factors"; p. 2: "Insufficient research has examined whether violent video game use causes lethal violence." The same resolution calls the link between violent games and *aggression* "one of the most studied and best established", which the narration's next sentence (aggression research is not proof of serious criminal violence) reflects fairly | verified as a fair summary. Keep "reaffirmed" (a revision that kept the position); the "entertainment" sentence is the film's own framing |
 | S41 | Spans: *Scream* → Idaho "ten years later"; *Dexter* → Indiana "three years after its premiere"; *The Town* → appeal "seven years later"; NBK → crime "the following year" | 1996 → 2006; 2006 → 2009; 2010 → 2017; 1994 → 1995 | verified |
 | S42 | On screen (03:35): "2007 convictions" for Draper and Adamcik | D01: Adamcik convicted June 8, 2007. Draper's conviction date is not in D02 | **needs source for Draper**, or label the card "2007: Adamcik convicted" |
 | S43 | On screen (08:13): GRAND THEFT AUTO: SAN ANDREAS / RELEASED 2004 | W1 for 2004; D05 for the edition | **to check: D05 missing** |
@@ -86,6 +86,7 @@ and mask violent detail that the story does not need.
 | Q2 | Indiana Court of Appeals | "Conley likes crime shows, like Dexter and CSI, and that Conley 'wanted to be just like [Dexter].'" | D03 p. 14 | verified |
 | Q3 | Second Circuit | "played three of four The Town movie clips admitted by the district court (lasting a total of one minute and seven seconds)" | D06 p. 5 | verified |
 | Q4 | Louisiana Court of Appeal | "Based on our viewing of the film, we conclude that nothing in it constitutes incitement." | D08 | verified |
+| Q5 | American Psychological Association, Resolution on Violent Video Games (2020) | "Attributing violence to violent video gaming is not scientifically sound" | R01 p. 1 | verified; on screen as typed text with the source line, not an image of APA's page (APA's copyright: a short quotation, fair use is the producer's call) |
 
 ## Numbers and data
 
@@ -104,4 +105,6 @@ them, show no portraits, and say nothing about them beyond the record.
 
 - 2026-12-05: register built from the production script (v1).
 - 2026-12-05: fact check against D01–D04 and D06–D08. No narration change needed. "Darrus" kept (the court
-  record's spelling). Open: D05 (Chapter III, 5 blocks), R01 (block 06.2), Draper's conviction year (on-screen card).
+  record's spelling). Open: D05 (Chapter III, 5 blocks), Draper's conviction year (on-screen card).
+- 2026-12-05: R01 checked against the APA resolution (2020 revision) supplied by the user. Block 06.2 is a fair
+  summary; no change. Q5 added for the on-screen quotation.

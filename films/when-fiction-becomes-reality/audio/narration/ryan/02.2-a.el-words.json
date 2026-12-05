@@ -1,0 +1,364 @@
+{
+ "block": "02.2",
+ "take": "a",
+ "generation_id": "gamzhpC4cRLOIUbdHW3R",
+ "session_id": "c1yPf2yytVagLnQIncWG",
+ "duration_secs": 25.44,
+ "prompt": "Rising Sun is a small community on the Ohio River. In November 2009, seventeen-year-old Andrew Conley killed his ten-year-old brother, Conner. He subsequently confessed to police and pleaded guilty to murder. The legal proceedings examined not only the crime, but also his age, personal circumstances and mental health. Among the testimony considered during sentencing was a reference to Dexter.",
+ "words": [
+  {
+   "text": "Rising",
+   "type": "word",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "text": "Sun",
+   "type": "word",
+   "start": 0.56,
+   "end": 0.88
+  },
+  {
+   "text": "is",
+   "type": "word",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "text": "small",
+   "type": "word",
+   "start": 1.28,
+   "end": 1.52
+  },
+  {
+   "text": "community",
+   "type": "word",
+   "start": 1.6,
+   "end": 2.16
+  },
+  {
+   "text": "on",
+   "type": "word",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "text": "Ohio",
+   "type": "word",
+   "start": 2.68,
+   "end": 2.88
+  },
+  {
+   "text": "River.",
+   "type": "word",
+   "start": 3.04,
+   "end": 3.76
+  },
+  {
+   "text": "In",
+   "type": "word",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "text": "November",
+   "type": "word",
+   "start": 4.12,
+   "end": 4.32
+  },
+  {
+   "text": "2009,",
+   "type": "word",
+   "start": 4.48,
+   "end": 5.68
+  },
+  {
+   "text": "seventeen-year-old",
+   "type": "word",
+   "start": 5.76,
+   "end": 6.56
+  },
+  {
+   "text": "Andrew",
+   "type": "word",
+   "start": 6.72,
+   "end": 7.04
+  },
+  {
+   "text": "Conley",
+   "type": "word",
+   "start": 7.12,
+   "end": 7.68
+  },
+  {
+   "text": "killed",
+   "type": "word",
+   "start": 7.72,
+   "end": 8
+  },
+  {
+   "text": "his",
+   "type": "word",
+   "start": 8.12,
+   "end": 8.24
+  },
+  {
+   "text": "ten-year-old",
+   "type": "word",
+   "start": 8.32,
+   "end": 8.8
+  },
+  {
+   "text": "brother,",
+   "type": "word",
+   "start": 8.88,
+   "end": 9.28
+  },
+  {
+   "text": "Conner.",
+   "type": "word",
+   "start": 9.36,
+   "end": 10.16
+  },
+  {
+   "text": "He",
+   "type": "word",
+   "start": 10.24,
+   "end": 10.32
+  },
+  {
+   "text": "subsequently",
+   "type": "word",
+   "start": 10.4,
+   "end": 10.96
+  },
+  {
+   "text": "confessed",
+   "type": "word",
+   "start": 11.04,
+   "end": 11.52
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 11.6,
+   "end": 11.68
+  },
+  {
+   "text": "police",
+   "type": "word",
+   "start": 11.76,
+   "end": 12.16
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 12.24,
+   "end": 12.4
+  },
+  {
+   "text": "pleaded",
+   "type": "word",
+   "start": 12.44,
+   "end": 12.8
+  },
+  {
+   "text": "guilty",
+   "type": "word",
+   "start": 12.84,
+   "end": 13.2
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 13.28,
+   "end": 13.44
+  },
+  {
+   "text": "murder.",
+   "type": "word",
+   "start": 13.52,
+   "end": 14.24
+  },
+  {
+   "text": "The",
+   "type": "word",
+   "start": 14.28,
+   "end": 14.32
+  },
+  {
+   "text": "legal",
+   "type": "word",
+   "start": 14.4,
+   "end": 14.64
+  },
+  {
+   "text": "proceedings",
+   "type": "word",
+   "start": 14.72,
+   "end": 15.28
+  },
+  {
+   "text": "examined",
+   "type": "word",
+   "start": 15.44,
+   "end": 15.84
+  },
+  {
+   "text": "not",
+   "type": "word",
+   "start": 15.92,
+   "end": 16
+  },
+  {
+   "text": "only",
+   "type": "word",
+   "start": 16.08,
+   "end": 16.24
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 16.32,
+   "end": 16.4
+  },
+  {
+   "text": "crime,",
+   "type": "word",
+   "start": 16.48,
+   "end": 17.04
+  },
+  {
+   "text": "but",
+   "type": "word",
+   "start": 17.08,
+   "end": 17.12
+  },
+  {
+   "text": "also",
+   "type": "word",
+   "start": 17.2,
+   "end": 17.44
+  },
+  {
+   "text": "his",
+   "type": "word",
+   "start": 17.56,
+   "end": 17.68
+  },
+  {
+   "text": "age,",
+   "type": "word",
+   "start": 17.76,
+   "end": 18.4
+  },
+  {
+   "text": "personal",
+   "type": "word",
+   "start": 18.6,
+   "end": 18.8
+  },
+  {
+   "text": "circumstances",
+   "type": "word",
+   "start": 18.88,
+   "end": 19.76
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 19.84,
+   "end": 20
+  },
+  {
+   "text": "mental",
+   "type": "word",
+   "start": 20.16,
+   "end": 20.32
+  },
+  {
+   "text": "health.",
+   "type": "word",
+   "start": 20.4,
+   "end": 21.12
+  },
+  {
+   "text": "Among",
+   "type": "word",
+   "start": 21.28,
+   "end": 21.44
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 21.52,
+   "end": 21.6
+  },
+  {
+   "text": "testimony",
+   "type": "word",
+   "start": 21.72,
+   "end": 22.16
+  },
+  {
+   "text": "considered",
+   "type": "word",
+   "start": 22.36,
+   "end": 22.72
+  },
+  {
+   "text": "during",
+   "type": "word",
+   "start": 22.84,
+   "end": 22.96
+  },
+  {
+   "text": "sentencing",
+   "type": "word",
+   "start": 23.04,
+   "end": 23.68
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 23.76,
+   "end": 23.84
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 23.92,
+   "end": 24
+  },
+  {
+   "text": "reference",
+   "type": "word",
+   "start": 24.24,
+   "end": 24.48
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 24.52,
+   "end": 24.56
+  },
+  {
+   "text": "Dexter.",
+   "type": "word",
+   "start": 24.72,
+   "end": 25.52
+  }
+ ]
+}

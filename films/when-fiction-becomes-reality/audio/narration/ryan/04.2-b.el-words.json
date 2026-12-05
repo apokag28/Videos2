@@ -1,0 +1,364 @@
+{
+ "block": "04.2",
+ "take": "b",
+ "generation_id": "FXuJHgSkuNcCFaAond4J",
+ "session_id": "r7PH0ErGQXzncJA492IP",
+ "duration_secs": 26.24,
+ "prompt": "The criminal investigation involved two robberies of check-cashing businesses in Queens, New York. The first occurred in February 2010. The second took place almost two years later. Investigators and prosecutors identified differences between the two incidents, alongside evidence connecting them. And there was an important chronological detail. The Town had been released between the dates of the two crimes.",
+ "words": [
+  {
+   "text": "The",
+   "type": "word",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "text": "criminal",
+   "type": "word",
+   "start": 0.36,
+   "end": 0.56
+  },
+  {
+   "text": "investigation",
+   "type": "word",
+   "start": 0.76,
+   "end": 1.44
+  },
+  {
+   "text": "involved",
+   "type": "word",
+   "start": 1.52,
+   "end": 2.08
+  },
+  {
+   "text": "two",
+   "type": "word",
+   "start": 2.2,
+   "end": 2.32
+  },
+  {
+   "text": "robberies",
+   "type": "word",
+   "start": 2.4,
+   "end": 2.96
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "text": "check-cashing",
+   "type": "word",
+   "start": 3.2,
+   "end": 3.84
+  },
+  {
+   "text": "businesses",
+   "type": "word",
+   "start": 4.04,
+   "end": 4.48
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 4.6,
+   "end": 4.72
+  },
+  {
+   "text": "Queens,",
+   "type": "word",
+   "start": 4.8,
+   "end": 5.36
+  },
+  {
+   "text": "New",
+   "type": "word",
+   "start": 5.44,
+   "end": 5.52
+  },
+  {
+   "text": "York.",
+   "type": "word",
+   "start": 5.6,
+   "end": 6.4
+  },
+  {
+   "text": "The",
+   "type": "word",
+   "start": 6.48,
+   "end": 6.56
+  },
+  {
+   "text": "first",
+   "type": "word",
+   "start": 6.68,
+   "end": 6.8
+  },
+  {
+   "text": "occurred",
+   "type": "word",
+   "start": 6.88,
+   "end": 7.2
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 7.28,
+   "end": 7.44
+  },
+  {
+   "text": "February",
+   "type": "word",
+   "start": 7.52,
+   "end": 8
+  },
+  {
+   "text": "2010.",
+   "type": "word",
+   "start": 8.16,
+   "end": 9.2
+  },
+  {
+   "text": "The",
+   "type": "word",
+   "start": 9.28,
+   "end": 9.36
+  },
+  {
+   "text": "second",
+   "type": "word",
+   "start": 9.44,
+   "end": 9.84
+  },
+  {
+   "text": "took",
+   "type": "word",
+   "start": 9.96,
+   "end": 10.08
+  },
+  {
+   "text": "place",
+   "type": "word",
+   "start": 10.24,
+   "end": 10.4
+  },
+  {
+   "text": "almost",
+   "type": "word",
+   "start": 10.48,
+   "end": 10.88
+  },
+  {
+   "text": "two",
+   "type": "word",
+   "start": 11,
+   "end": 11.12
+  },
+  {
+   "text": "years",
+   "type": "word",
+   "start": 11.2,
+   "end": 11.52
+  },
+  {
+   "text": "later.",
+   "type": "word",
+   "start": 11.68,
+   "end": 12.32
+  },
+  {
+   "text": "Investigators",
+   "type": "word",
+   "start": 12.76,
+   "end": 13.2
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 13.28,
+   "end": 13.36
+  },
+  {
+   "text": "prosecutors",
+   "type": "word",
+   "start": 13.44,
+   "end": 14.16
+  },
+  {
+   "text": "identified",
+   "type": "word",
+   "start": 14.24,
+   "end": 14.88
+  },
+  {
+   "text": "differences",
+   "type": "word",
+   "start": 15.067,
+   "end": 15.44
+  },
+  {
+   "text": "between",
+   "type": "word",
+   "start": 15.52,
+   "end": 15.84
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 15.92,
+   "end": 16
+  },
+  {
+   "text": "two",
+   "type": "word",
+   "start": 16.08,
+   "end": 16.16
+  },
+  {
+   "text": "incidents,",
+   "type": "word",
+   "start": 16.24,
+   "end": 17.093
+  },
+  {
+   "text": "alongside",
+   "type": "word",
+   "start": 17.227,
+   "end": 17.6
+  },
+  {
+   "text": "evidence",
+   "type": "word",
+   "start": 17.68,
+   "end": 18.08
+  },
+  {
+   "text": "connecting",
+   "type": "word",
+   "start": 18.32,
+   "end": 18.56
+  },
+  {
+   "text": "them.",
+   "type": "word",
+   "start": 18.68,
+   "end": 19.28
+  },
+  {
+   "text": "And",
+   "type": "word",
+   "start": 19.48,
+   "end": 19.68
+  },
+  {
+   "text": "there",
+   "type": "word",
+   "start": 19.92,
+   "end": 20
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 20.08,
+   "end": 20.16
+  },
+  {
+   "text": "an",
+   "type": "word",
+   "start": 20.24,
+   "end": 20.28
+  },
+  {
+   "text": "important",
+   "type": "word",
+   "start": 20.32,
+   "end": 20.88
+  },
+  {
+   "text": "chronological",
+   "type": "word",
+   "start": 20.96,
+   "end": 21.68
+  },
+  {
+   "text": "detail.",
+   "type": "word",
+   "start": 21.76,
+   "end": 22.72
+  },
+  {
+   "text": "The",
+   "type": "word",
+   "start": 22.8,
+   "end": 22.88
+  },
+  {
+   "text": "Town",
+   "type": "word",
+   "start": 23.04,
+   "end": 23.2
+  },
+  {
+   "text": "had",
+   "type": "word",
+   "start": 23.28,
+   "end": 23.36
+  },
+  {
+   "text": "been",
+   "type": "word",
+   "start": 23.44,
+   "end": 23.52
+  },
+  {
+   "text": "released",
+   "type": "word",
+   "start": 23.76,
+   "end": 24
+  },
+  {
+   "text": "between",
+   "type": "word",
+   "start": 24.24,
+   "end": 24.48
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 24.56,
+   "end": 24.64
+  },
+  {
+   "text": "dates",
+   "type": "word",
+   "start": 24.8,
+   "end": 24.96
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 25,
+   "end": 25.04
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 25.12,
+   "end": 25.2
+  },
+  {
+   "text": "two",
+   "type": "word",
+   "start": 25.28,
+   "end": 25.36
+  },
+  {
+   "text": "crimes.",
+   "type": "word",
+   "start": 25.52,
+   "end": 26.32
+  }
+ ]
+}

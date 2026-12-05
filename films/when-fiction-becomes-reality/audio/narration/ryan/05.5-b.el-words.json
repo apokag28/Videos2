@@ -1,0 +1,208 @@
+{
+ "block": "05.5",
+ "take": "b",
+ "generation_id": "6p9Cx6X7bSLaqxFz7Kdb",
+ "session_id": "roUzvvGiAiqadm36JXWx",
+ "duration_secs": 13.92,
+ "prompt": "A work of fiction may be disturbing, provocative or controversial. But the legal question is not simply whether it depicts violence. It is whether the evidence establishes the particular form of responsibility alleged.",
+ "words": [
+  {
+   "text": "A",
+   "type": "word",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "text": "work",
+   "type": "word",
+   "start": 0.16,
+   "end": 0.4
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "text": "fiction",
+   "type": "word",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "may",
+   "type": "word",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "text": "be",
+   "type": "word",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "text": "disturbing,",
+   "type": "word",
+   "start": 1.52,
+   "end": 2.32
+  },
+  {
+   "text": "provocative",
+   "type": "word",
+   "start": 2.44,
+   "end": 3.04
+  },
+  {
+   "text": "or",
+   "type": "word",
+   "start": 3.28,
+   "end": 3.44
+  },
+  {
+   "text": "controversial.",
+   "type": "word",
+   "start": 3.52,
+   "end": 4.4
+  },
+  {
+   "text": "But",
+   "type": "word",
+   "start": 4.88,
+   "end": 4.96
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 5.04,
+   "end": 5.08
+  },
+  {
+   "text": "legal",
+   "type": "word",
+   "start": 5.12,
+   "end": 5.36
+  },
+  {
+   "text": "question",
+   "type": "word",
+   "start": 5.52,
+   "end": 5.84
+  },
+  {
+   "text": "is",
+   "type": "word",
+   "start": 5.92,
+   "end": 6.08
+  },
+  {
+   "text": "not",
+   "type": "word",
+   "start": 6.16,
+   "end": 6.4
+  },
+  {
+   "text": "simply",
+   "type": "word",
+   "start": 6.48,
+   "end": 6.8
+  },
+  {
+   "text": "whether",
+   "type": "word",
+   "start": 6.88,
+   "end": 7.12
+  },
+  {
+   "text": "it",
+   "type": "word",
+   "start": 7.16,
+   "end": 7.2
+  },
+  {
+   "text": "depicts",
+   "type": "word",
+   "start": 7.28,
+   "end": 7.68
+  },
+  {
+   "text": "violence.",
+   "type": "word",
+   "start": 7.76,
+   "end": 8.64
+  },
+  {
+   "text": "It",
+   "type": "word",
+   "start": 8.88,
+   "end": 8.96
+  },
+  {
+   "text": "is",
+   "type": "word",
+   "start": 9.04,
+   "end": 9.12
+  },
+  {
+   "text": "whether",
+   "type": "word",
+   "start": 9.24,
+   "end": 9.36
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 9.44,
+   "end": 9.52
+  },
+  {
+   "text": "evidence",
+   "type": "word",
+   "start": 9.6,
+   "end": 10
+  },
+  {
+   "text": "establishes",
+   "type": "word",
+   "start": 10.32,
+   "end": 10.8
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 10.88,
+   "end": 10.96
+  },
+  {
+   "text": "particular",
+   "type": "word",
+   "start": 11.08,
+   "end": 11.52
+  },
+  {
+   "text": "form",
+   "type": "word",
+   "start": 11.68,
+   "end": 11.92
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 12,
+   "end": 12.08
+  },
+  {
+   "text": "responsibility",
+   "type": "word",
+   "start": 12.32,
+   "end": 13.04
+  },
+  {
+   "text": "alleged.",
+   "type": "word",
+   "start": 13.12,
+   "end": 14
+  }
+ ]
+}

@@ -1,0 +1,370 @@
+{
+ "block": "01.3",
+ "take": "b",
+ "generation_id": "gOX5vGcClv7clLblaUPT",
+ "session_id": "1NrfDEF1D1P4UztimSGa",
+ "duration_secs": 24.48,
+ "prompt": "The recordings were significant because they existed before the murder. They allowed investigators and prosecutors to examine what the defendants had discussed in advance. A transcript reproduced in a later Idaho Supreme Court opinion contains an explicit reference to Scream. Unlike a resemblance noticed by a journalist after the event, this connection came from material examined during the criminal proceedings.",
+ "words": [
+  {
+   "text": "The",
+   "type": "word",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "text": "recordings",
+   "type": "word",
+   "start": 0.16,
+   "end": 0.72
+  },
+  {
+   "text": "were",
+   "type": "word",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "text": "significant",
+   "type": "word",
+   "start": 1.28,
+   "end": 1.68
+  },
+  {
+   "text": "because",
+   "type": "word",
+   "start": 1.76,
+   "end": 2.08
+  },
+  {
+   "text": "they",
+   "type": "word",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "text": "existed",
+   "type": "word",
+   "start": 2.24,
+   "end": 2.88
+  },
+  {
+   "text": "before",
+   "type": "word",
+   "start": 3.08,
+   "end": 3.28
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "text": "murder.",
+   "type": "word",
+   "start": 3.52,
+   "end": 4.16
+  },
+  {
+   "text": "They",
+   "type": "word",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "text": "allowed",
+   "type": "word",
+   "start": 4.64,
+   "end": 4.8
+  },
+  {
+   "text": "investigators",
+   "type": "word",
+   "start": 5,
+   "end": 5.6
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 5.68,
+   "end": 5.76
+  },
+  {
+   "text": "prosecutors",
+   "type": "word",
+   "start": 5.84,
+   "end": 6.56
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 6.64,
+   "end": 6.72
+  },
+  {
+   "text": "examine",
+   "type": "word",
+   "start": 6.8,
+   "end": 7.36
+  },
+  {
+   "text": "what",
+   "type": "word",
+   "start": 7.44,
+   "end": 7.52
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 7.56,
+   "end": 7.6
+  },
+  {
+   "text": "defendants",
+   "type": "word",
+   "start": 7.72,
+   "end": 8.24
+  },
+  {
+   "text": "had",
+   "type": "word",
+   "start": 8.28,
+   "end": 8.32
+  },
+  {
+   "text": "discussed",
+   "type": "word",
+   "start": 8.4,
+   "end": 8.96
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 9,
+   "end": 9.04
+  },
+  {
+   "text": "advance.",
+   "type": "word",
+   "start": 9.12,
+   "end": 10
+  },
+  {
+   "text": "A",
+   "type": "word",
+   "start": 10.32,
+   "end": 10.4
+  },
+  {
+   "text": "transcript",
+   "type": "word",
+   "start": 10.6,
+   "end": 11.04
+  },
+  {
+   "text": "reproduced",
+   "type": "word",
+   "start": 11.12,
+   "end": 11.68
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 11.76,
+   "end": 11.8
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 11.84,
+   "end": 11.92
+  },
+  {
+   "text": "later",
+   "type": "word",
+   "start": 12,
+   "end": 12.24
+  },
+  {
+   "text": "Idaho",
+   "type": "word",
+   "start": 12.32,
+   "end": 12.72
+  },
+  {
+   "text": "Supreme",
+   "type": "word",
+   "start": 12.8,
+   "end": 13.12
+  },
+  {
+   "text": "Court",
+   "type": "word",
+   "start": 13.28,
+   "end": 13.44
+  },
+  {
+   "text": "opinion",
+   "type": "word",
+   "start": 13.52,
+   "end": 13.92
+  },
+  {
+   "text": "contains",
+   "type": "word",
+   "start": 14,
+   "end": 14.48
+  },
+  {
+   "text": "an",
+   "type": "word",
+   "start": 14.52,
+   "end": 14.56
+  },
+  {
+   "text": "explicit",
+   "type": "word",
+   "start": 14.64,
+   "end": 15.2
+  },
+  {
+   "text": "reference",
+   "type": "word",
+   "start": 15.28,
+   "end": 15.76
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 15.84,
+   "end": 15.92
+  },
+  {
+   "text": "Scream.",
+   "type": "word",
+   "start": 16,
+   "end": 16.72
+  },
+  {
+   "text": "Unlike",
+   "type": "word",
+   "start": 16.96,
+   "end": 17.28
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 17.32,
+   "end": 17.36
+  },
+  {
+   "text": "resemblance",
+   "type": "word",
+   "start": 17.44,
+   "end": 18
+  },
+  {
+   "text": "noticed",
+   "type": "word",
+   "start": 18.08,
+   "end": 18.4
+  },
+  {
+   "text": "by",
+   "type": "word",
+   "start": 18.48,
+   "end": 18.56
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 18.6,
+   "end": 18.64
+  },
+  {
+   "text": "journalist",
+   "type": "word",
+   "start": 18.72,
+   "end": 19.2
+  },
+  {
+   "text": "after",
+   "type": "word",
+   "start": 19.28,
+   "end": 19.52
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 19.56,
+   "end": 19.6
+  },
+  {
+   "text": "event,",
+   "type": "word",
+   "start": 19.68,
+   "end": 20.4
+  },
+  {
+   "text": "this",
+   "type": "word",
+   "start": 20.48,
+   "end": 20.64
+  },
+  {
+   "text": "connection",
+   "type": "word",
+   "start": 20.72,
+   "end": 21.12
+  },
+  {
+   "text": "came",
+   "type": "word",
+   "start": 21.2,
+   "end": 21.44
+  },
+  {
+   "text": "from",
+   "type": "word",
+   "start": 21.52,
+   "end": 21.6
+  },
+  {
+   "text": "material",
+   "type": "word",
+   "start": 21.88,
+   "end": 22.16
+  },
+  {
+   "text": "examined",
+   "type": "word",
+   "start": 22.36,
+   "end": 22.8
+  },
+  {
+   "text": "during",
+   "type": "word",
+   "start": 22.92,
+   "end": 23.04
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 23.08,
+   "end": 23.12
+  },
+  {
+   "text": "criminal",
+   "type": "word",
+   "start": 23.2,
+   "end": 23.52
+  },
+  {
+   "text": "proceedings.",
+   "type": "word",
+   "start": 23.6,
+   "end": 24.56
+  }
+ ]
+}

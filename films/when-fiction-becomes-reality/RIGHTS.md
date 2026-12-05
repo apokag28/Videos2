@@ -52,7 +52,7 @@ Generated media never stands in for a record of a real event or a real person's 
 
 | ID | File | Tool and model | Prompt (short) | Date | On-screen label | Status |
 |---|---|---|---|---|---|---|
-| A1 | narration | ElevenLabs TTS, library voice (to choose) | the text in NARRATION.md | | none needed: a narrator, not a real person in the story; credit the voice | pending approval |
+| A1 | `audio/narration/ryan/NN.N-x.mp3` (git-ignored; flow qZJwYskSfFDTkLBPylA8) | ElevenLabs TTS, eleven_v4, library voice *Ryan – American Documentary Narrator* (GQQpeRnV5mCWTgxKhGo5) | the text of NARRATION.md, block by block, 2 takes | 2026-12-05 | none needed: a narrator, not a real person in the story; credit the voice | 25 blocks recorded; 00.2 and 03.1–03.5 wait for D05 |
 
 ## People: releases and consent
 
@@ -62,7 +62,7 @@ Generated media never stands in for a record of a real event or a real person's 
 
 ## Credits (draft)
 
-Narration: ElevenLabs voice *(name)* · Court records: Idaho Supreme Court; Indiana Court of Appeals; Indiana Supreme
+Narration: ElevenLabs voice *Ryan – American Documentary Narrator* · Court records: Idaho Supreme Court; Indiana Court of Appeals; Indiana Supreme
 Court; California Court of Appeal, Third District; US Court of Appeals for the Second Circuit; Louisiana Court of
 Appeal, First Circuit · Photographs: Ross Mitchell / 117FILMS; Nyttend; Calvin Beale / USDA; T71024; Atomox; Polka
 Dots and Pastries; Robert Bruce Ferguson (Wikimedia Commons, licenses as listed) · Footage: Bill Hammack /

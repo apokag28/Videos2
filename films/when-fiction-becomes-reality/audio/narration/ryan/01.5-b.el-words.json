@@ -1,0 +1,220 @@
+{
+ "block": "01.5",
+ "take": "b",
+ "generation_id": "g4UJxljLKUOwGbV6GE2o",
+ "session_id": "hZKfsXd9hhFzY98Cd4vg",
+ "duration_secs": 13.2,
+ "prompt": "The film is remembered as a milestone in horror cinema. But Cassie was not a character in a horror story. Her life, and the loss experienced by those who loved her, belonged entirely to reality.",
+ "words": [
+  {
+   "text": "The",
+   "type": "word",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "text": "film",
+   "type": "word",
+   "start": 0.24,
+   "end": 0.56
+  },
+  {
+   "text": "is",
+   "type": "word",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "text": "remembered",
+   "type": "word",
+   "start": 0.96,
+   "end": 1.36
+  },
+  {
+   "text": "as",
+   "type": "word",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "text": "milestone",
+   "type": "word",
+   "start": 1.76,
+   "end": 2.4
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "text": "horror",
+   "type": "word",
+   "start": 2.64,
+   "end": 2.96
+  },
+  {
+   "text": "cinema.",
+   "type": "word",
+   "start": 3.04,
+   "end": 3.52
+  },
+  {
+   "text": "But",
+   "type": "word",
+   "start": 4,
+   "end": 4.08
+  },
+  {
+   "text": "Cassie",
+   "type": "word",
+   "start": 4.16,
+   "end": 4.56
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 4.68,
+   "end": 4.8
+  },
+  {
+   "text": "not",
+   "type": "word",
+   "start": 4.88,
+   "end": 5.04
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 5.12,
+   "end": 5.2
+  },
+  {
+   "text": "character",
+   "type": "word",
+   "start": 5.44,
+   "end": 5.68
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 5.76,
+   "end": 5.84
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 5.88,
+   "end": 5.92
+  },
+  {
+   "text": "horror",
+   "type": "word",
+   "start": 6,
+   "end": 6.24
+  },
+  {
+   "text": "story.",
+   "type": "word",
+   "start": 6.32,
+   "end": 7.2
+  },
+  {
+   "text": "Her",
+   "type": "word",
+   "start": 7.28,
+   "end": 7.36
+  },
+  {
+   "text": "life,",
+   "type": "word",
+   "start": 7.44,
+   "end": 8.08
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 8.12,
+   "end": 8.16
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 8.24,
+   "end": 8.32
+  },
+  {
+   "text": "loss",
+   "type": "word",
+   "start": 8.4,
+   "end": 8.64
+  },
+  {
+   "text": "experienced",
+   "type": "word",
+   "start": 8.72,
+   "end": 9.36
+  },
+  {
+   "text": "by",
+   "type": "word",
+   "start": 9.44,
+   "end": 9.6
+  },
+  {
+   "text": "those",
+   "type": "word",
+   "start": 9.72,
+   "end": 9.84
+  },
+  {
+   "text": "who",
+   "type": "word",
+   "start": 9.92,
+   "end": 10
+  },
+  {
+   "text": "loved",
+   "type": "word",
+   "start": 10.08,
+   "end": 10.32
+  },
+  {
+   "text": "her,",
+   "type": "word",
+   "start": 10.4,
+   "end": 10.88
+  },
+  {
+   "text": "belonged",
+   "type": "word",
+   "start": 11,
+   "end": 11.36
+  },
+  {
+   "text": "entirely",
+   "type": "word",
+   "start": 11.44,
+   "end": 12.24
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 12.32,
+   "end": 12.4
+  },
+  {
+   "text": "reality.",
+   "type": "word",
+   "start": 12.48,
+   "end": 13.28
+  }
+ ]
+}

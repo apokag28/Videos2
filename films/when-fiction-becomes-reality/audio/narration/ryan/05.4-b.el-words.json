@@ -1,0 +1,484 @@
+{
+ "block": "05.4",
+ "take": "b",
+ "generation_id": "gj5f2xbWN0rVFLrtzlG7",
+ "session_id": "mWhXmS7gxZ32pBNvlDK4",
+ "duration_secs": 33.6,
+ "prompt": "The litigation eventually raised a fundamental First Amendment question. Can a fictional film be held legally responsible when someone allegedly imitates its violence? In 2002, the Louisiana Court of Appeal upheld the dismissal of the claims against the Hollywood defendants. After examining the film, the court concluded that its portrayal of violence did not satisfy the legal standard for incitement. The result demonstrated the difference between alleging fictional influence and establishing legal responsibility on the part of a filmmaker.",
+ "words": [
+  {
+   "text": "The",
+   "type": "word",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "text": "litigation",
+   "type": "word",
+   "start": 0.24,
+   "end": 0.8
+  },
+  {
+   "text": "eventually",
+   "type": "word",
+   "start": 0.88,
+   "end": 1.52
+  },
+  {
+   "text": "raised",
+   "type": "word",
+   "start": 1.6,
+   "end": 1.92
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "text": "fundamental",
+   "type": "word",
+   "start": 2.16,
+   "end": 2.8
+  },
+  {
+   "text": "First",
+   "type": "word",
+   "start": 2.96,
+   "end": 3.2
+  },
+  {
+   "text": "Amendment",
+   "type": "word",
+   "start": 3.28,
+   "end": 3.68
+  },
+  {
+   "text": "question.",
+   "type": "word",
+   "start": 3.76,
+   "end": 4.32
+  },
+  {
+   "text": "Can",
+   "type": "word",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 4.96,
+   "end": 5.04
+  },
+  {
+   "text": "fictional",
+   "type": "word",
+   "start": 5.12,
+   "end": 5.52
+  },
+  {
+   "text": "film",
+   "type": "word",
+   "start": 5.68,
+   "end": 5.92
+  },
+  {
+   "text": "be",
+   "type": "word",
+   "start": 6,
+   "end": 6.08
+  },
+  {
+   "text": "held",
+   "type": "word",
+   "start": 6.16,
+   "end": 6.4
+  },
+  {
+   "text": "legally",
+   "type": "word",
+   "start": 6.48,
+   "end": 6.88
+  },
+  {
+   "text": "responsible",
+   "type": "word",
+   "start": 7,
+   "end": 7.6
+  },
+  {
+   "text": "when",
+   "type": "word",
+   "start": 7.68,
+   "end": 7.84
+  },
+  {
+   "text": "someone",
+   "type": "word",
+   "start": 7.92,
+   "end": 8.24
+  },
+  {
+   "text": "allegedly",
+   "type": "word",
+   "start": 8.32,
+   "end": 8.96
+  },
+  {
+   "text": "imitates",
+   "type": "word",
+   "start": 9.04,
+   "end": 9.52
+  },
+  {
+   "text": "its",
+   "type": "word",
+   "start": 9.6,
+   "end": 9.68
+  },
+  {
+   "text": "violence?",
+   "type": "word",
+   "start": 9.76,
+   "end": 10.56
+  },
+  {
+   "text": "In",
+   "type": "word",
+   "start": 10.88,
+   "end": 11.04
+  },
+  {
+   "text": "2002,",
+   "type": "word",
+   "start": 11.08,
+   "end": 12.16
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 12.24,
+   "end": 12.28
+  },
+  {
+   "text": "Louisiana",
+   "type": "word",
+   "start": 12.32,
+   "end": 12.88
+  },
+  {
+   "text": "Court",
+   "type": "word",
+   "start": 13.04,
+   "end": 13.2
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 13.28,
+   "end": 13.32
+  },
+  {
+   "text": "Appeal",
+   "type": "word",
+   "start": 13.36,
+   "end": 13.84
+  },
+  {
+   "text": "upheld",
+   "type": "word",
+   "start": 13.92,
+   "end": 14.32
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 14.36,
+   "end": 14.4
+  },
+  {
+   "text": "dismissal",
+   "type": "word",
+   "start": 14.48,
+   "end": 15.04
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 15.08,
+   "end": 15.12
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 15.2,
+   "end": 15.28
+  },
+  {
+   "text": "claims",
+   "type": "word",
+   "start": 15.36,
+   "end": 15.68
+  },
+  {
+   "text": "against",
+   "type": "word",
+   "start": 15.76,
+   "end": 16.08
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 16.12,
+   "end": 16.16
+  },
+  {
+   "text": "Hollywood",
+   "type": "word",
+   "start": 16.24,
+   "end": 16.64
+  },
+  {
+   "text": "defendants.",
+   "type": "word",
+   "start": 16.76,
+   "end": 17.92
+  },
+  {
+   "text": "After",
+   "type": "word",
+   "start": 18.08,
+   "end": 18.24
+  },
+  {
+   "text": "examining",
+   "type": "word",
+   "start": 18.4,
+   "end": 18.8
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 18.84,
+   "end": 18.88
+  },
+  {
+   "text": "film,",
+   "type": "word",
+   "start": 18.96,
+   "end": 19.52
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 19.6,
+   "end": 19.68
+  },
+  {
+   "text": "court",
+   "type": "word",
+   "start": 19.8,
+   "end": 19.92
+  },
+  {
+   "text": "concluded",
+   "type": "word",
+   "start": 20.04,
+   "end": 20.48
+  },
+  {
+   "text": "that",
+   "type": "word",
+   "start": 20.56,
+   "end": 20.64
+  },
+  {
+   "text": "its",
+   "type": "word",
+   "start": 20.76,
+   "end": 20.88
+  },
+  {
+   "text": "portrayal",
+   "type": "word",
+   "start": 21,
+   "end": 21.44
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 21.52,
+   "end": 21.6
+  },
+  {
+   "text": "violence",
+   "type": "word",
+   "start": 21.72,
+   "end": 22.16
+  },
+  {
+   "text": "did",
+   "type": "word",
+   "start": 22.28,
+   "end": 22.4
+  },
+  {
+   "text": "not",
+   "type": "word",
+   "start": 22.56,
+   "end": 22.72
+  },
+  {
+   "text": "satisfy",
+   "type": "word",
+   "start": 22.76,
+   "end": 23.36
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 23.44,
+   "end": 23.52
+  },
+  {
+   "text": "legal",
+   "type": "word",
+   "start": 23.64,
+   "end": 23.76
+  },
+  {
+   "text": "standard",
+   "type": "word",
+   "start": 23.92,
+   "end": 24.32
+  },
+  {
+   "text": "for",
+   "type": "word",
+   "start": 24.36,
+   "end": 24.4
+  },
+  {
+   "text": "incitement.",
+   "type": "word",
+   "start": 24.48,
+   "end": 25.6
+  },
+  {
+   "text": "The",
+   "type": "word",
+   "start": 25.68,
+   "end": 25.76
+  },
+  {
+   "text": "result",
+   "type": "word",
+   "start": 26,
+   "end": 26.24
+  },
+  {
+   "text": "demonstrated",
+   "type": "word",
+   "start": 26.32,
+   "end": 26.88
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 26.96,
+   "end": 27.04
+  },
+  {
+   "text": "difference",
+   "type": "word",
+   "start": 27.28,
+   "end": 27.52
+  },
+  {
+   "text": "between",
+   "type": "word",
+   "start": 27.72,
+   "end": 27.92
+  },
+  {
+   "text": "alleging",
+   "type": "word",
+   "start": 28,
+   "end": 28.4
+  },
+  {
+   "text": "fictional",
+   "type": "word",
+   "start": 28.56,
+   "end": 29.04
+  },
+  {
+   "text": "influence",
+   "type": "word",
+   "start": 29.12,
+   "end": 29.84
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 29.88,
+   "end": 29.92
+  },
+  {
+   "text": "establishing",
+   "type": "word",
+   "start": 30,
+   "end": 30.72
+  },
+  {
+   "text": "legal",
+   "type": "word",
+   "start": 30.8,
+   "end": 31.04
+  },
+  {
+   "text": "responsibility",
+   "type": "word",
+   "start": 31.12,
+   "end": 32.08
+  },
+  {
+   "text": "on",
+   "type": "word",
+   "start": 32.12,
+   "end": 32.16
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 32.24,
+   "end": 32.32
+  },
+  {
+   "text": "part",
+   "type": "word",
+   "start": 32.44,
+   "end": 32.56
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 32.64,
+   "end": 32.72
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 32.8,
+   "end": 32.88
+  },
+  {
+   "text": "filmmaker.",
+   "type": "word",
+   "start": 32.96,
+   "end": 33.68
+  }
+ ]
+}

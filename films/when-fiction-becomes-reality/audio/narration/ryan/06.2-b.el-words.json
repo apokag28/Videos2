@@ -1,0 +1,370 @@
+{
+ "block": "06.2",
+ "take": "b",
+ "generation_id": "w4pNk17tEk1GS1lRKAgU",
+ "session_id": "7kCrTvUUOgqNHLLUgoZU",
+ "duration_secs": 28.88,
+ "prompt": "In 2020, the American Psychological Association reaffirmed that there was insufficient scientific evidence to establish a causal connection between violent video games and violent behaviour. Research into aggression should not be confused with proof that entertainment causes serious criminal violence. Individual circumstances matter. So does personal responsibility. Fiction is only one possible element in a much more complicated human story.",
+ "words": [
+  {
+   "text": "In",
+   "type": "word",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "text": "2020,",
+   "type": "word",
+   "start": 0.24,
+   "end": 1.2
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "text": "American",
+   "type": "word",
+   "start": 1.36,
+   "end": 1.84
+  },
+  {
+   "text": "Psychological",
+   "type": "word",
+   "start": 1.92,
+   "end": 2.56
+  },
+  {
+   "text": "Association",
+   "type": "word",
+   "start": 2.64,
+   "end": 3.44
+  },
+  {
+   "text": "reaffirmed",
+   "type": "word",
+   "start": 3.52,
+   "end": 4.24
+  },
+  {
+   "text": "that",
+   "type": "word",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "text": "there",
+   "type": "word",
+   "start": 4.48,
+   "end": 4.56
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 4.68,
+   "end": 4.8
+  },
+  {
+   "text": "insufficient",
+   "type": "word",
+   "start": 4.88,
+   "end": 5.6
+  },
+  {
+   "text": "scientific",
+   "type": "word",
+   "start": 5.68,
+   "end": 6.24
+  },
+  {
+   "text": "evidence",
+   "type": "word",
+   "start": 6.32,
+   "end": 6.8
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 7.04,
+   "end": 7.12
+  },
+  {
+   "text": "establish",
+   "type": "word",
+   "start": 7.2,
+   "end": 7.68
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 7.76,
+   "end": 7.84
+  },
+  {
+   "text": "causal",
+   "type": "word",
+   "start": 7.92,
+   "end": 8.32
+  },
+  {
+   "text": "connection",
+   "type": "word",
+   "start": 8.4,
+   "end": 8.88
+  },
+  {
+   "text": "between",
+   "type": "word",
+   "start": 8.96,
+   "end": 9.28
+  },
+  {
+   "text": "violent",
+   "type": "word",
+   "start": 9.36,
+   "end": 9.68
+  },
+  {
+   "text": "video",
+   "type": "word",
+   "start": 9.76,
+   "end": 10
+  },
+  {
+   "text": "games",
+   "type": "word",
+   "start": 10.08,
+   "end": 10.48
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 10.56,
+   "end": 10.64
+  },
+  {
+   "text": "violent",
+   "type": "word",
+   "start": 10.72,
+   "end": 11.04
+  },
+  {
+   "text": "behaviour.",
+   "type": "word",
+   "start": 11.12,
+   "end": 12
+  },
+  {
+   "text": "Research",
+   "type": "word",
+   "start": 12.32,
+   "end": 12.72
+  },
+  {
+   "text": "into",
+   "type": "word",
+   "start": 12.8,
+   "end": 12.96
+  },
+  {
+   "text": "aggression",
+   "type": "word",
+   "start": 13.04,
+   "end": 13.6
+  },
+  {
+   "text": "should",
+   "type": "word",
+   "start": 13.68,
+   "end": 13.92
+  },
+  {
+   "text": "not",
+   "type": "word",
+   "start": 14,
+   "end": 14.16
+  },
+  {
+   "text": "be",
+   "type": "word",
+   "start": 14.24,
+   "end": 14.32
+  },
+  {
+   "text": "confused",
+   "type": "word",
+   "start": 14.48,
+   "end": 14.88
+  },
+  {
+   "text": "with",
+   "type": "word",
+   "start": 15,
+   "end": 15.12
+  },
+  {
+   "text": "proof",
+   "type": "word",
+   "start": 15.32,
+   "end": 15.52
+  },
+  {
+   "text": "that",
+   "type": "word",
+   "start": 15.6,
+   "end": 15.76
+  },
+  {
+   "text": "entertainment",
+   "type": "word",
+   "start": 15.84,
+   "end": 16.48
+  },
+  {
+   "text": "causes",
+   "type": "word",
+   "start": 16.56,
+   "end": 16.96
+  },
+  {
+   "text": "serious",
+   "type": "word",
+   "start": 17.04,
+   "end": 17.44
+  },
+  {
+   "text": "criminal",
+   "type": "word",
+   "start": 17.52,
+   "end": 17.84
+  },
+  {
+   "text": "violence.",
+   "type": "word",
+   "start": 17.92,
+   "end": 18.88
+  },
+  {
+   "text": "Individual",
+   "type": "word",
+   "start": 19.2,
+   "end": 19.52
+  },
+  {
+   "text": "circumstances",
+   "type": "word",
+   "start": 19.6,
+   "end": 20.4
+  },
+  {
+   "text": "matter.",
+   "type": "word",
+   "start": 20.56,
+   "end": 21.36
+  },
+  {
+   "text": "So",
+   "type": "word",
+   "start": 21.44,
+   "end": 21.68
+  },
+  {
+   "text": "does",
+   "type": "word",
+   "start": 21.84,
+   "end": 22
+  },
+  {
+   "text": "personal",
+   "type": "word",
+   "start": 22.08,
+   "end": 22.48
+  },
+  {
+   "text": "responsibility.",
+   "type": "word",
+   "start": 22.72,
+   "end": 23.92
+  },
+  {
+   "text": "Fiction",
+   "type": "word",
+   "start": 24,
+   "end": 24.4
+  },
+  {
+   "text": "is",
+   "type": "word",
+   "start": 24.48,
+   "end": 24.64
+  },
+  {
+   "text": "only",
+   "type": "word",
+   "start": 24.84,
+   "end": 25.04
+  },
+  {
+   "text": "one",
+   "type": "word",
+   "start": 25.12,
+   "end": 25.36
+  },
+  {
+   "text": "possible",
+   "type": "word",
+   "start": 25.6,
+   "end": 25.84
+  },
+  {
+   "text": "element",
+   "type": "word",
+   "start": 25.92,
+   "end": 26.32
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 26.4,
+   "end": 26.48
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 26.6,
+   "end": 26.72
+  },
+  {
+   "text": "much",
+   "type": "word",
+   "start": 26.84,
+   "end": 26.96
+  },
+  {
+   "text": "more",
+   "type": "word",
+   "start": 27.04,
+   "end": 27.28
+  },
+  {
+   "text": "complicated",
+   "type": "word",
+   "start": 27.4,
+   "end": 27.92
+  },
+  {
+   "text": "human",
+   "type": "word",
+   "start": 28,
+   "end": 28.24
+  },
+  {
+   "text": "story.",
+   "type": "word",
+   "start": 28.32,
+   "end": 28.96
+  }
+ ]
+}

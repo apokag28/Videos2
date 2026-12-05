@@ -16,14 +16,15 @@ Chosen: the **Standard** ElevenLabs scenario (2 takes per block, about 34,000 cr
 | Step | State |
 |---|---|
 | Tools and downloads | Done: D01–D04, D06 (PDF), D07, D08 (Caselaw Access Project), Natural Earth, P07. P01–P06, V01, V02 throttled by Wikimedia (HTTP 429); `tools/fetch_assets.py` retries them. |
-| Fact check | 35 of 44 claims verified, no narration change. Open: D05 *People v. Henning* (S21–S26, S43; justia refuses automated download), R01 APA 2020 (S40; site refuses automated download), Draper's conviction year (S42). |
-| Voice auditions ★ | Robert, Michael, Magnus, Simone, 2 takes each on 00.2 + 00.3 (3,544 credits). Waiting on your pick. |
+| Fact check | 36 of 44 claims verified, no narration change. R01 checked against the APA resolution you supplied (S40 verified). Open: D05 *People v. Henning* (S21–S26, S43, and block 00.2), Draper's conviction year (S42). |
+| Voice auditions ★ | Robert, Michael, Magnus, Simone, 2 takes each on 00.2 + 00.3 (3,544 credits). You chose **Ryan – American Documentary Narrator** instead. |
+| Final read | 25 of 31 blocks recorded with Ryan, 2 takes each (plus a slower pair for 00.3). 00.2 and Chapter III wait for D05. |
 
 ## Decisions
 
 | # | Decision | State |
 |---|---|---|
-| 1 | Narration voice | Auditions made (see Status); your pick ★. |
+| 1 | Narration voice | **Ryan – American Documentary Narrator** (your pick). |
 | 2 | ElevenLabs budget | **Standard**, about 34,000 credits. |
 | 3 | MG06 screens, projector, controller, city | Layered 2.5D graphics plus the real projector footage (V01), not full 3D. |
 | 4 | Music | You pick 5–7 tracks (YouTube Audio Library, Freesound CC0 / CC BY); I cut and mix. No generated music. |
@@ -50,9 +51,7 @@ The full register is `SOURCES.md`. Settled in session 1:
 
 Still open, and the blocks that wait for them:
 
-- **D05 *People v. Henning*** (03.1–03.5, the "San Andreas, 2004" caption): please download it in a browser.
-- **R01 APA 2020** (06.2): please open the statement in a browser and confirm the wording; keep the next sentence
-  framed as the film's own.
+- **D05 *People v. Henning*** (00.2's California sentence, 03.1–03.5, the "San Andreas, 2004" caption).
 - **Draper's conviction year** (S42, the "2007 convictions" card): a source, or the card reads "2007: Adamcik convicted".
 
 Only one block is tight: 00.3, the central question (19 words in 8 s, 142 wpm).
@@ -149,4 +148,4 @@ How to bring it down:
 | 5 | Fixes and the sound mix with your music |
 | 6 | Final render, master, captions, YouTube description ★ |
 
-The final read must happen before the credits renew on 2026-12-17; blocks 03.1–03.5 and 06.2 wait for D05 and R01.
+Blocks 00.2 and 03.1–03.5 wait for D05; record them before the credits renew on 2026-12-17.

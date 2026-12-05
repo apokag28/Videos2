@@ -1,0 +1,454 @@
+{
+ "block": "04.4",
+ "take": "a",
+ "generation_id": "AkexkQUgY0WG7KloDUjD",
+ "session_id": "ATXijdnlzqFZ2D8ffbaS",
+ "duration_secs": 30,
+ "prompt": "The defence challenged the use of the film excerpts. The central question was whether their evidentiary value justified the risk of unfairly influencing the jury. In March 2017, the majority of the appellate court concluded that the trial judge had acted within the permitted limits of judicial discretion. One judge disagreed with that conclusion, but considered the error harmless and concurred in the judgment. Even within the court, the question was not entirely straightforward.",
+ "words": [
+  {
+   "text": "The",
+   "type": "word",
+   "start": 0,
+   "end": 0.133
+  },
+  {
+   "text": "defence",
+   "type": "word",
+   "start": 0.16,
+   "end": 0.58
+  },
+  {
+   "text": "challenged",
+   "type": "word",
+   "start": 0.64,
+   "end": 1.36
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "text": "use",
+   "type": "word",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "text": "film",
+   "type": "word",
+   "start": 2.08,
+   "end": 2.32
+  },
+  {
+   "text": "excerpts.",
+   "type": "word",
+   "start": 2.4,
+   "end": 3.2
+  },
+  {
+   "text": "The",
+   "type": "word",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "text": "central",
+   "type": "word",
+   "start": 3.76,
+   "end": 3.92
+  },
+  {
+   "text": "question",
+   "type": "word",
+   "start": 4.08,
+   "end": 4.48
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 4.56,
+   "end": 4.72
+  },
+  {
+   "text": "whether",
+   "type": "word",
+   "start": 4.8,
+   "end": 5.04
+  },
+  {
+   "text": "their",
+   "type": "word",
+   "start": 5.16,
+   "end": 5.28
+  },
+  {
+   "text": "evidentiary",
+   "type": "word",
+   "start": 5.32,
+   "end": 6.08
+  },
+  {
+   "text": "value",
+   "type": "word",
+   "start": 6.16,
+   "end": 6.56
+  },
+  {
+   "text": "justified",
+   "type": "word",
+   "start": 6.64,
+   "end": 7.28
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 7.32,
+   "end": 7.36
+  },
+  {
+   "text": "risk",
+   "type": "word",
+   "start": 7.44,
+   "end": 7.76
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 7.84,
+   "end": 7.92
+  },
+  {
+   "text": "unfairly",
+   "type": "word",
+   "start": 8,
+   "end": 8.72
+  },
+  {
+   "text": "influencing",
+   "type": "word",
+   "start": 8.8,
+   "end": 9.44
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 9.48,
+   "end": 9.52
+  },
+  {
+   "text": "jury.",
+   "type": "word",
+   "start": 9.6,
+   "end": 10.28
+  },
+  {
+   "text": "In",
+   "type": "word",
+   "start": 10.56,
+   "end": 10.72
+  },
+  {
+   "text": "March",
+   "type": "word",
+   "start": 10.88,
+   "end": 11.04
+  },
+  {
+   "text": "2017,",
+   "type": "word",
+   "start": 11.12,
+   "end": 12.32
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 12.36,
+   "end": 12.4
+  },
+  {
+   "text": "majority",
+   "type": "word",
+   "start": 12.48,
+   "end": 12.96
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 13.04,
+   "end": 13.12
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 13.16,
+   "end": 13.2
+  },
+  {
+   "text": "appellate",
+   "type": "word",
+   "start": 13.32,
+   "end": 13.68
+  },
+  {
+   "text": "court",
+   "type": "word",
+   "start": 13.76,
+   "end": 14
+  },
+  {
+   "text": "concluded",
+   "type": "word",
+   "start": 14.08,
+   "end": 14.64
+  },
+  {
+   "text": "that",
+   "type": "word",
+   "start": 14.72,
+   "end": 14.8
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 14.84,
+   "end": 14.88
+  },
+  {
+   "text": "trial",
+   "type": "word",
+   "start": 14.96,
+   "end": 15.28
+  },
+  {
+   "text": "judge",
+   "type": "word",
+   "start": 15.44,
+   "end": 15.68
+  },
+  {
+   "text": "had",
+   "type": "word",
+   "start": 15.8,
+   "end": 15.92
+  },
+  {
+   "text": "acted",
+   "type": "word",
+   "start": 16.12,
+   "end": 16.32
+  },
+  {
+   "text": "within",
+   "type": "word",
+   "start": 16.52,
+   "end": 16.72
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 16.76,
+   "end": 16.8
+  },
+  {
+   "text": "permitted",
+   "type": "word",
+   "start": 16.88,
+   "end": 17.28
+  },
+  {
+   "text": "limits",
+   "type": "word",
+   "start": 17.36,
+   "end": 17.76
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 17.84,
+   "end": 17.92
+  },
+  {
+   "text": "judicial",
+   "type": "word",
+   "start": 18,
+   "end": 18.4
+  },
+  {
+   "text": "discretion.",
+   "type": "word",
+   "start": 18.48,
+   "end": 19.2
+  },
+  {
+   "text": "One",
+   "type": "word",
+   "start": 19.68,
+   "end": 19.84
+  },
+  {
+   "text": "judge",
+   "type": "word",
+   "start": 19.92,
+   "end": 20.24
+  },
+  {
+   "text": "disagreed",
+   "type": "word",
+   "start": 20.32,
+   "end": 20.88
+  },
+  {
+   "text": "with",
+   "type": "word",
+   "start": 20.96,
+   "end": 21.04
+  },
+  {
+   "text": "that",
+   "type": "word",
+   "start": 21.12,
+   "end": 21.2
+  },
+  {
+   "text": "conclusion,",
+   "type": "word",
+   "start": 21.28,
+   "end": 22
+  },
+  {
+   "text": "but",
+   "type": "word",
+   "start": 22.08,
+   "end": 22.16
+  },
+  {
+   "text": "considered",
+   "type": "word",
+   "start": 22.36,
+   "end": 22.64
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 22.68,
+   "end": 22.72
+  },
+  {
+   "text": "error",
+   "type": "word",
+   "start": 22.88,
+   "end": 23.12
+  },
+  {
+   "text": "harmless",
+   "type": "word",
+   "start": 23.2,
+   "end": 23.84
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 23.92,
+   "end": 24
+  },
+  {
+   "text": "concurred",
+   "type": "word",
+   "start": 24.08,
+   "end": 24.56
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 24.64,
+   "end": 24.72
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 24.76,
+   "end": 24.8
+  },
+  {
+   "text": "judgment.",
+   "type": "word",
+   "start": 24.88,
+   "end": 25.68
+  },
+  {
+   "text": "Even",
+   "type": "word",
+   "start": 26,
+   "end": 26.24
+  },
+  {
+   "text": "within",
+   "type": "word",
+   "start": 26.4,
+   "end": 26.56
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 26.6,
+   "end": 26.64
+  },
+  {
+   "text": "court,",
+   "type": "word",
+   "start": 26.72,
+   "end": 27.28
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 27.36,
+   "end": 27.44
+  },
+  {
+   "text": "question",
+   "type": "word",
+   "start": 27.64,
+   "end": 27.84
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 27.92,
+   "end": 28
+  },
+  {
+   "text": "not",
+   "type": "word",
+   "start": 28.08,
+   "end": 28.32
+  },
+  {
+   "text": "entirely",
+   "type": "word",
+   "start": 28.48,
+   "end": 28.96
+  },
+  {
+   "text": "straightforward.",
+   "type": "word",
+   "start": 29.04,
+   "end": 30.08
+  }
+ ]
+}

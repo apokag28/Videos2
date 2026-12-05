@@ -1,0 +1,448 @@
+{
+ "block": "02.4",
+ "take": "a",
+ "generation_id": "uirNsII60mu9KBdI0goK",
+ "session_id": "d9TOi3rtjAaP2bVBkUXL",
+ "duration_secs": 32.88,
+ "prompt": "Conley was sentenced to life imprisonment without the possibility of parole in 2010. The Indiana Supreme Court upheld his sentence in 2012. In 2021, an appeals court ordered a new sentencing hearing after finding shortcomings in his legal representation. But in March 2022, the Indiana Supreme Court rejected the ineffective-assistance claim and upheld the denial of post-conviction relief. His case illustrates why a criminal investigation cannot be reduced to a person's television preferences.",
+ "words": [
+  {
+   "text": "Conley",
+   "type": "word",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "text": "sentenced",
+   "type": "word",
+   "start": 0.64,
+   "end": 1.04
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "text": "life",
+   "type": "word",
+   "start": 1.28,
+   "end": 1.52
+  },
+  {
+   "text": "imprisonment",
+   "type": "word",
+   "start": 1.6,
+   "end": 2.24
+  },
+  {
+   "text": "without",
+   "type": "word",
+   "start": 2.32,
+   "end": 2.72
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "text": "possibility",
+   "type": "word",
+   "start": 2.88,
+   "end": 3.52
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "text": "parole",
+   "type": "word",
+   "start": 3.76,
+   "end": 4.24
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "text": "2010.",
+   "type": "word",
+   "start": 4.48,
+   "end": 5.48
+  },
+  {
+   "text": "The",
+   "type": "word",
+   "start": 5.76,
+   "end": 5.84
+  },
+  {
+   "text": "Indiana",
+   "type": "word",
+   "start": 5.92,
+   "end": 6.4
+  },
+  {
+   "text": "Supreme",
+   "type": "word",
+   "start": 6.48,
+   "end": 6.8
+  },
+  {
+   "text": "Court",
+   "type": "word",
+   "start": 6.96,
+   "end": 7.2
+  },
+  {
+   "text": "upheld",
+   "type": "word",
+   "start": 7.28,
+   "end": 7.76
+  },
+  {
+   "text": "his",
+   "type": "word",
+   "start": 7.84,
+   "end": 7.92
+  },
+  {
+   "text": "sentence",
+   "type": "word",
+   "start": 8.16,
+   "end": 8.4
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 8.48,
+   "end": 8.56
+  },
+  {
+   "text": "2012.",
+   "type": "word",
+   "start": 8.64,
+   "end": 9.92
+  },
+  {
+   "text": "In",
+   "type": "word",
+   "start": 10,
+   "end": 10.08
+  },
+  {
+   "text": "2021,",
+   "type": "word",
+   "start": 10.16,
+   "end": 11.28
+  },
+  {
+   "text": "an",
+   "type": "word",
+   "start": 11.32,
+   "end": 11.36
+  },
+  {
+   "text": "appeals",
+   "type": "word",
+   "start": 11.44,
+   "end": 11.84
+  },
+  {
+   "text": "court",
+   "type": "word",
+   "start": 11.92,
+   "end": 12.16
+  },
+  {
+   "text": "ordered",
+   "type": "word",
+   "start": 12.24,
+   "end": 12.56
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 12.6,
+   "end": 12.64
+  },
+  {
+   "text": "new",
+   "type": "word",
+   "start": 12.72,
+   "end": 12.88
+  },
+  {
+   "text": "sentencing",
+   "type": "word",
+   "start": 13.04,
+   "end": 13.52
+  },
+  {
+   "text": "hearing",
+   "type": "word",
+   "start": 13.6,
+   "end": 13.92
+  },
+  {
+   "text": "after",
+   "type": "word",
+   "start": 14,
+   "end": 14.24
+  },
+  {
+   "text": "finding",
+   "type": "word",
+   "start": 14.32,
+   "end": 14.64
+  },
+  {
+   "text": "shortcomings",
+   "type": "word",
+   "start": 14.8,
+   "end": 15.44
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 15.48,
+   "end": 15.52
+  },
+  {
+   "text": "his",
+   "type": "word",
+   "start": 15.6,
+   "end": 15.68
+  },
+  {
+   "text": "legal",
+   "type": "word",
+   "start": 15.76,
+   "end": 16
+  },
+  {
+   "text": "representation.",
+   "type": "word",
+   "start": 16.08,
+   "end": 17.2
+  },
+  {
+   "text": "But",
+   "type": "word",
+   "start": 17.44,
+   "end": 17.52
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 17.6,
+   "end": 17.68
+  },
+  {
+   "text": "March",
+   "type": "word",
+   "start": 17.8,
+   "end": 17.92
+  },
+  {
+   "text": "2022,",
+   "type": "word",
+   "start": 18.08,
+   "end": 19.2
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 19.28,
+   "end": 19.36
+  },
+  {
+   "text": "Indiana",
+   "type": "word",
+   "start": 19.44,
+   "end": 19.84
+  },
+  {
+   "text": "Supreme",
+   "type": "word",
+   "start": 19.92,
+   "end": 20.32
+  },
+  {
+   "text": "Court",
+   "type": "word",
+   "start": 20.4,
+   "end": 20.64
+  },
+  {
+   "text": "rejected",
+   "type": "word",
+   "start": 20.72,
+   "end": 21.28
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 21.36,
+   "end": 21.44
+  },
+  {
+   "text": "ineffective-assistance",
+   "type": "word",
+   "start": 21.52,
+   "end": 22.64
+  },
+  {
+   "text": "claim",
+   "type": "word",
+   "start": 22.72,
+   "end": 23.04
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 23.28,
+   "end": 23.36
+  },
+  {
+   "text": "upheld",
+   "type": "word",
+   "start": 23.52,
+   "end": 23.92
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 24,
+   "end": 24.04
+  },
+  {
+   "text": "denial",
+   "type": "word",
+   "start": 24.08,
+   "end": 24.56
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 24.64,
+   "end": 24.72
+  },
+  {
+   "text": "post-conviction",
+   "type": "word",
+   "start": 24.8,
+   "end": 25.52
+  },
+  {
+   "text": "relief.",
+   "type": "word",
+   "start": 25.6,
+   "end": 26.36
+  },
+  {
+   "text": "His",
+   "type": "word",
+   "start": 26.64,
+   "end": 26.8
+  },
+  {
+   "text": "case",
+   "type": "word",
+   "start": 26.88,
+   "end": 27.12
+  },
+  {
+   "text": "illustrates",
+   "type": "word",
+   "start": 27.2,
+   "end": 27.76
+  },
+  {
+   "text": "why",
+   "type": "word",
+   "start": 27.84,
+   "end": 28.08
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 28.16,
+   "end": 28.24
+  },
+  {
+   "text": "criminal",
+   "type": "word",
+   "start": 28.4,
+   "end": 28.56
+  },
+  {
+   "text": "investigation",
+   "type": "word",
+   "start": 28.64,
+   "end": 29.44
+  },
+  {
+   "text": "cannot",
+   "type": "word",
+   "start": 29.6,
+   "end": 30
+  },
+  {
+   "text": "be",
+   "type": "word",
+   "start": 30.08,
+   "end": 30.16
+  },
+  {
+   "text": "reduced",
+   "type": "word",
+   "start": 30.24,
+   "end": 30.72
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 30.76,
+   "end": 30.8
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 30.88,
+   "end": 30.96
+  },
+  {
+   "text": "person's",
+   "type": "word",
+   "start": 31.04,
+   "end": 31.44
+  },
+  {
+   "text": "television",
+   "type": "word",
+   "start": 31.52,
+   "end": 31.92
+  },
+  {
+   "text": "preferences.",
+   "type": "word",
+   "start": 32,
+   "end": 32.96
+  }
+ ]
+}

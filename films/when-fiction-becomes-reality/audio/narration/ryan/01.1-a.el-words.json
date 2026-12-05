@@ -1,0 +1,358 @@
+{
+ "block": "01.1",
+ "take": "a",
+ "generation_id": "8lTwjk6VA0x56RvrYm7u",
+ "session_id": "LKpWfNg2wja2hiAl6INM",
+ "duration_secs": 24,
+ "prompt": "In 1996, Wes Craven's Scream introduced audiences to a horror film that was unusually aware of its own genre. Its characters understood horror movies and discussed the rules that supposedly governed them. The distinction between fictional entertainment and real danger became part of the story itself. Ten years later, the film's title appeared in an Idaho murder investigation.",
+ "words": [
+  {
+   "text": "In",
+   "type": "word",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "text": "1996,",
+   "type": "word",
+   "start": 0.08,
+   "end": 1.02
+  },
+  {
+   "text": "Wes",
+   "type": "word",
+   "start": 1.16,
+   "end": 1.68
+  },
+  {
+   "text": "Craven's",
+   "type": "word",
+   "start": 1.76,
+   "end": 2.2
+  },
+  {
+   "text": "Scream",
+   "type": "word",
+   "start": 2.26,
+   "end": 2.64
+  },
+  {
+   "text": "introduced",
+   "type": "word",
+   "start": 2.72,
+   "end": 3.371
+  },
+  {
+   "text": "audiences",
+   "type": "word",
+   "start": 3.429,
+   "end": 3.973
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 4.04,
+   "end": 4.173
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "text": "horror",
+   "type": "word",
+   "start": 4.36,
+   "end": 4.693
+  },
+  {
+   "text": "film",
+   "type": "word",
+   "start": 4.72,
+   "end": 4.96
+  },
+  {
+   "text": "that",
+   "type": "word",
+   "start": 5.04,
+   "end": 5.36
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 5.38,
+   "end": 5.44
+  },
+  {
+   "text": "unusually",
+   "type": "word",
+   "start": 5.56,
+   "end": 6.171
+  },
+  {
+   "text": "aware",
+   "type": "word",
+   "start": 6.229,
+   "end": 6.64
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 6.68,
+   "end": 6.76
+  },
+  {
+   "text": "its",
+   "type": "word",
+   "start": 6.8,
+   "end": 6.88
+  },
+  {
+   "text": "own",
+   "type": "word",
+   "start": 7,
+   "end": 7.12
+  },
+  {
+   "text": "genre.",
+   "type": "word",
+   "start": 7.2,
+   "end": 7.552
+  },
+  {
+   "text": "Its",
+   "type": "word",
+   "start": 7.648,
+   "end": 8.32
+  },
+  {
+   "text": "characters",
+   "type": "word",
+   "start": 8.44,
+   "end": 8.944
+  },
+  {
+   "text": "understood",
+   "type": "word",
+   "start": 8.968,
+   "end": 9.424
+  },
+  {
+   "text": "horror",
+   "type": "word",
+   "start": 9.488,
+   "end": 9.813
+  },
+  {
+   "text": "movies",
+   "type": "word",
+   "start": 9.84,
+   "end": 10.48
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 10.56,
+   "end": 10.64
+  },
+  {
+   "text": "discussed",
+   "type": "word",
+   "start": 10.76,
+   "end": 11.12
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 11.16,
+   "end": 11.2
+  },
+  {
+   "text": "rules",
+   "type": "word",
+   "start": 11.28,
+   "end": 11.6
+  },
+  {
+   "text": "that",
+   "type": "word",
+   "start": 11.68,
+   "end": 11.76
+  },
+  {
+   "text": "supposedly",
+   "type": "word",
+   "start": 11.84,
+   "end": 12.56
+  },
+  {
+   "text": "governed",
+   "type": "word",
+   "start": 12.64,
+   "end": 12.88
+  },
+  {
+   "text": "them.",
+   "type": "word",
+   "start": 12.96,
+   "end": 13.6
+  },
+  {
+   "text": "The",
+   "type": "word",
+   "start": 13.64,
+   "end": 13.68
+  },
+  {
+   "text": "distinction",
+   "type": "word",
+   "start": 13.76,
+   "end": 14.24
+  },
+  {
+   "text": "between",
+   "type": "word",
+   "start": 14.32,
+   "end": 14.64
+  },
+  {
+   "text": "fictional",
+   "type": "word",
+   "start": 14.72,
+   "end": 15.12
+  },
+  {
+   "text": "entertainment",
+   "type": "word",
+   "start": 15.2,
+   "end": 15.92
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 15.96,
+   "end": 16
+  },
+  {
+   "text": "real",
+   "type": "word",
+   "start": 16.16,
+   "end": 16.4
+  },
+  {
+   "text": "danger",
+   "type": "word",
+   "start": 16.48,
+   "end": 16.96
+  },
+  {
+   "text": "became",
+   "type": "word",
+   "start": 17.04,
+   "end": 17.36
+  },
+  {
+   "text": "part",
+   "type": "word",
+   "start": 17.48,
+   "end": 17.6
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 17.64,
+   "end": 17.68
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 17.76,
+   "end": 17.84
+  },
+  {
+   "text": "story",
+   "type": "word",
+   "start": 18,
+   "end": 18.16
+  },
+  {
+   "text": "itself.",
+   "type": "word",
+   "start": 18.28,
+   "end": 19.36
+  },
+  {
+   "text": "Ten",
+   "type": "word",
+   "start": 19.48,
+   "end": 19.6
+  },
+  {
+   "text": "years",
+   "type": "word",
+   "start": 19.72,
+   "end": 19.84
+  },
+  {
+   "text": "later,",
+   "type": "word",
+   "start": 19.92,
+   "end": 20.48
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 20.56,
+   "end": 20.64
+  },
+  {
+   "text": "film's",
+   "type": "word",
+   "start": 20.76,
+   "end": 20.96
+  },
+  {
+   "text": "title",
+   "type": "word",
+   "start": 21.04,
+   "end": 21.36
+  },
+  {
+   "text": "appeared",
+   "type": "word",
+   "start": 21.44,
+   "end": 21.84
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 21.88,
+   "end": 21.92
+  },
+  {
+   "text": "an",
+   "type": "word",
+   "start": 22,
+   "end": 22.16
+  },
+  {
+   "text": "Idaho",
+   "type": "word",
+   "start": 22.24,
+   "end": 22.56
+  },
+  {
+   "text": "murder",
+   "type": "word",
+   "start": 22.72,
+   "end": 22.96
+  },
+  {
+   "text": "investigation.",
+   "type": "word",
+   "start": 23.04,
+   "end": 24.08
+  }
+ ]
+}
