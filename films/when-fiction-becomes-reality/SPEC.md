@@ -16,7 +16,7 @@ One spec for all seven chapters. The templates in `build/templates.py` implement
 | Token | Value | Use |
 |---|---|---|
 | `--obsidian` | `#090c0e` | ground |
-| `--charcoal` | `#282d2f` | panels, document shadows, masks (at 94 % over text, so masked text is unreadable) |
+| `--charcoal` | `#282d2f` | panels, document shadows. Masks are `#15191b`: opaque where they isolate a passage (pages with violent detail: nothing else on the page may be legible at full resolution), 58 % where they only dim |
 | `--paper` | `#e4e0d7` | type, documents, lines |
 | `--paper-2` | paper at 62 % | secondary type, labels |
 | `--paper-3` | paper at 18 % | rules, grid lines, inactive timeline marks |

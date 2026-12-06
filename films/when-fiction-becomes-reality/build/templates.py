@@ -272,7 +272,7 @@ def doc(sid, dur, p, ctx, xfade=0.5):
             prev = groups[gi - 1]
             js.append(f"tl.fromTo('#{sid}-cam', {{{pose(prev, 1)}}}, {{{pose(g, .95)}, duration: {PAN}, ease: 'sine.inOut', immediateRender: false}}, {starts[gi]:.2f});")
             js.append(f"tl.fromTo('#{sid}-cam', {{{pose(g, .95)}}}, {{{pose(g, 1)}, duration: {max(.5, end - starts[gi] - PAN):.2f}, ease: 'sine.inOut', immediateRender: false}}, {starts[gi] + PAN:.2f});")
-    op = {"isolate": .94, "highlight": .58, "reading": .25, "sweep": 0}[mode]
+    op = {"isolate": 1, "highlight": .58, "reading": .25, "sweep": 0}[mode]
     if mode == "isolate":
         js.append(f"tl.set('#{sid}-mask', {{opacity: {op}}}, 0);")
     elif op:
