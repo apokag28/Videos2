@@ -82,6 +82,25 @@ def master_audio(src, out_wav, target_i, target_tp):
     return {"input_i": i0, "input_tp": tp0, "gain": gain, "i": i1, "tp": tp1}
 
 
+def video_format(path):
+    """The first video stream's coding parameters, and its frame count."""
+    out = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+               "stream=codec_name,profile,width,height,pix_fmt,r_frame_rate,time_base,nb_read_packets",
+               "-of", "json", path])
+    return json.loads(out)["streams"][0]
+
+
+def can_copy(fmts, w, h, fps):
+    """Chapters can be joined without re-encoding when every one already has the master's picture format and
+    all were coded alike (same codec, profile, pixel format, frame rate and time base)."""
+    keys = ("codec_name", "profile", "width", "height", "pix_fmt", "r_frame_rate", "time_base")
+    first = fmts[0]
+    return (all(all(f.get(k) == first.get(k) for k in keys) for f in fmts)
+            and first.get("codec_name") == "h264" and first.get("pix_fmt") == "yuv420p"
+            and (first.get("width"), first.get("height")) == (int(w), int(h))
+            and first.get("r_frame_rate") in (f"{fps}/1", str(fps)))
+
+
 def chapter_title(path):
     name = os.path.splitext(os.path.basename(path))[0]
     name = re.sub(r"^\d+[-_ .]*", "", name).replace("-", " ").replace("_", " ").strip()
@@ -118,15 +137,25 @@ def main():
 
     cmd = ["ffmpeg", "-y", "-v", "error"]
     filters, concat_in, chapters, t = [], [], [], 0.0
+    fmts = [video_format(path) for path in inputs]
+    copy = not args.prores and can_copy(fmts, w, h, args.fps)
+    durations = []
     for i, path in enumerate(inputs):
         duration, has_audio = probe(path)
+        if copy:  # frame-exact: the joined picture is the chapters' frames end to end
+            duration = int(fmts[i]["nb_read_packets"]) / float(args.fps)
+        durations.append(duration)
         cmd += ["-i", path]
         chapters.append((t, chapter_title(path)))
         t += duration
-        filters.append(
-            f"[{i}:v]scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:black,"
-            f"setsar=1,fps={args.fps},format=yuv420p,trim=duration={duration:.3f},setpts=PTS-STARTPTS[v{i}]"
-        )
+        if copy:
+            concat_in.append(f"[a{i}]")
+        else:
+            concat_in.append(f"[v{i}][a{i}]")
+            filters.append(
+                f"[{i}:v]scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:black,"
+                f"setsar=1,fps={args.fps},format=yuv420p,trim=duration={duration:.3f},setpts=PTS-STARTPTS[v{i}]"
+            )
         if has_audio:
             filters.append(
                 f"[{i}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
@@ -134,15 +163,27 @@ def main():
             )
         else:
             filters.append(f"anullsrc=r=48000:cl=stereo,atrim=duration={duration:.3f}[a{i}]")
-        concat_in.append(f"[v{i}][a{i}]")
-    filters.append(f"{''.join(concat_in)}concat=n={len(inputs)}:v=1:a=1[v][a]")
 
     joined = os.path.join(renders, f".{slug}_joined.mkv")
-    cmd += ["-filter_complex", ";".join(filters), "-map", "[v]", "-map", "[a]",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "12", "-pix_fmt", "yuv420p",
-            "-c:a", "pcm_s24le", joined]
-    print(f"Joining {len(inputs)} chapters ({yt_time(t)}) ...")
-    run(cmd)
+    if copy:  # picture copied through the concat demuxer, sound decoded and joined sample-exact
+        listfile = os.path.join(renders, f".{slug}_chapters.txt")
+        with open(listfile, "w", encoding="utf-8") as f:
+            f.write("ffconcat version 1.0\n")
+            for path, d in zip(inputs, durations):
+                f.write("file '" + os.path.abspath(path).replace("'", "'\\''") + f"'\nduration {d:.6f}\n")
+        filters.append(f"{''.join(concat_in)}concat=n={len(inputs)}:v=0:a=1[a]")
+        cmd += ["-f", "concat", "-safe", "0", "-i", listfile, "-filter_complex", ";".join(filters),
+                "-map", f"{len(inputs)}:v", "-map", "[a]", "-c:v", "copy", "-c:a", "pcm_s24le", joined]
+        print(f"Joining {len(inputs)} chapters ({yt_time(t)}), picture copied without re-encoding ...")
+        run(cmd)
+        os.remove(listfile)
+    else:
+        filters.append(f"{''.join(concat_in)}concat=n={len(inputs)}:v=1:a=1[v][a]")
+        cmd += ["-filter_complex", ";".join(filters), "-map", "[v]", "-map", "[a]",
+                "-c:v", "libx264", "-preset", "medium", "-crf", "12", "-pix_fmt", "yuv420p",
+                "-c:a", "pcm_s24le", joined]
+        print(f"Joining {len(inputs)} chapters ({yt_time(t)}) ...")
+        run(cmd)
 
     ext = "mov" if args.prores else "mp4"
     master = os.path.join(renders, f"{slug}_master.{ext}")
