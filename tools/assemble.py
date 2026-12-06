@@ -122,6 +122,8 @@ def main():
     p.add_argument("--fps", default="24")
     p.add_argument("--prores", action="store_true", help="ProRes 422 HQ .mov mezzanine instead of H.264")
     p.add_argument("--inputs", nargs="+", help="chapter files in order (default: renders/chapters/*.mp4|mov)")
+    p.add_argument("--copy-join", action="store_true",
+                   help="join matching chapters without re-encoding the picture (untested on a full film)")
     args = p.parse_args()
 
     film = args.film.rstrip("/")
@@ -138,7 +140,7 @@ def main():
     cmd = ["ffmpeg", "-y", "-v", "error"]
     filters, concat_in, chapters, t = [], [], [], 0.0
     fmts = [video_format(path) for path in inputs]
-    copy = not args.prores and can_copy(fmts, w, h, args.fps)
+    copy = args.copy_join and not args.prores and can_copy(fmts, w, h, args.fps)
     durations = []
     for i, path in enumerate(inputs):
         duration, has_audio = probe(path)
