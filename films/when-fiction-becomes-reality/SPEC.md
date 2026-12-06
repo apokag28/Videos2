@@ -97,8 +97,10 @@ into the card.
 
 Before the first word of narration: (1) Q1 as text, word by word, *Scream* in amber, dated and attributed under a
 rule; (2) hard cut to the inner quotation of Q2, *[Dexter]* in amber; (3) hard-cut montage of the five works' key
-art (0.76 s each, under two cuts a second) in the cinematic grade, each with the real case's place in paper and year
-in amber; (4) FIVE REAL CASES. / ONE QUESTION. Hard cut to the cinema illustration as block 00.1 begins. Quotations
+art (0.79 s each, under two cuts a second) in the cinematic grade, each with the real case's place in paper and year
+in amber; (4) FIVE REAL CASES. / ONE QUESTION. Ryan (block 00.0) speaks over (3) and (4): "Five real cases where fiction
+ended up in court. And one question." The montage cuts in on "Five", the card on "And", ONE QUESTION. is written on
+with "one question", then a silent beat and a hard cut to the cinema illustration as block 00.1 begins. Quotations
 are text only: no voice, synthetic or otherwise, reads a real person's words. `hook` template (quote, montage, card).
 
 ## People and key art (added 2026-12-06)

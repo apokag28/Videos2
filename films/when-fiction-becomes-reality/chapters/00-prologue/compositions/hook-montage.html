@@ -57,27 +57,27 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const D = 3.8;
+      const D = 3.95;
       
       tl.set('#hook-montage-g0', {opacity: 1}, 0.0);
-      tl.set('#hook-montage-g0', {opacity: 0}, 0.76);
-      tl.fromTo('#hook-montage-g0-art', {scale: 1.07}, {scale: 1, duration: 1.06, ease: 'power2.out'}, 0.0);
+      tl.set('#hook-montage-g0', {opacity: 0}, 0.79);
+      tl.fromTo('#hook-montage-g0-art', {scale: 1.07}, {scale: 1, duration: 1.09, ease: 'power2.out'}, 0.0);
       tl.fromTo(['#hook-montage-g0-p', '#hook-montage-g0-y'], {x: -36}, {x: 0, duration: .5, ease: 'power3.out'}, 0.0);
-      tl.set('#hook-montage-g1', {opacity: 1}, 0.76);
-      tl.set('#hook-montage-g1', {opacity: 0}, 1.52);
-      tl.fromTo('#hook-montage-g1-art', {scale: 1.07}, {scale: 1, duration: 1.06, ease: 'power2.out'}, 0.76);
-      tl.fromTo(['#hook-montage-g1-p', '#hook-montage-g1-y'], {x: -36}, {x: 0, duration: .5, ease: 'power3.out'}, 0.76);
-      tl.set('#hook-montage-g2', {opacity: 1}, 1.52);
-      tl.set('#hook-montage-g2', {opacity: 0}, 2.28);
-      tl.fromTo('#hook-montage-g2-art', {scale: 1.07}, {scale: 1, duration: 1.06, ease: 'power2.out'}, 1.52);
-      tl.fromTo(['#hook-montage-g2-p', '#hook-montage-g2-y'], {x: -36}, {x: 0, duration: .5, ease: 'power3.out'}, 1.52);
-      tl.set('#hook-montage-g3', {opacity: 1}, 2.28);
-      tl.set('#hook-montage-g3', {opacity: 0}, 3.04);
-      tl.fromTo('#hook-montage-g3-art', {scale: 1.07}, {scale: 1, duration: 1.06, ease: 'power2.out'}, 2.28);
-      tl.fromTo(['#hook-montage-g3-p', '#hook-montage-g3-y'], {x: -36}, {x: 0, duration: .5, ease: 'power3.out'}, 2.28);
-      tl.set('#hook-montage-g4', {opacity: 1}, 3.04);
-      tl.fromTo('#hook-montage-g4-art', {scale: 1.07}, {scale: 1, duration: 1.06, ease: 'power2.out'}, 3.04);
-      tl.fromTo(['#hook-montage-g4-p', '#hook-montage-g4-y'], {x: -36}, {x: 0, duration: .5, ease: 'power3.out'}, 3.04);
+      tl.set('#hook-montage-g1', {opacity: 1}, 0.79);
+      tl.set('#hook-montage-g1', {opacity: 0}, 1.58);
+      tl.fromTo('#hook-montage-g1-art', {scale: 1.07}, {scale: 1, duration: 1.09, ease: 'power2.out'}, 0.79);
+      tl.fromTo(['#hook-montage-g1-p', '#hook-montage-g1-y'], {x: -36}, {x: 0, duration: .5, ease: 'power3.out'}, 0.79);
+      tl.set('#hook-montage-g2', {opacity: 1}, 1.58);
+      tl.set('#hook-montage-g2', {opacity: 0}, 2.37);
+      tl.fromTo('#hook-montage-g2-art', {scale: 1.07}, {scale: 1, duration: 1.09, ease: 'power2.out'}, 1.58);
+      tl.fromTo(['#hook-montage-g2-p', '#hook-montage-g2-y'], {x: -36}, {x: 0, duration: .5, ease: 'power3.out'}, 1.58);
+      tl.set('#hook-montage-g3', {opacity: 1}, 2.37);
+      tl.set('#hook-montage-g3', {opacity: 0}, 3.16);
+      tl.fromTo('#hook-montage-g3-art', {scale: 1.07}, {scale: 1, duration: 1.09, ease: 'power2.out'}, 2.37);
+      tl.fromTo(['#hook-montage-g3-p', '#hook-montage-g3-y'], {x: -36}, {x: 0, duration: .5, ease: 'power3.out'}, 2.37);
+      tl.set('#hook-montage-g4', {opacity: 1}, 3.16);
+      tl.fromTo('#hook-montage-g4-art', {scale: 1.07}, {scale: 1, duration: 1.09, ease: 'power2.out'}, 3.16);
+      tl.fromTo(['#hook-montage-g4-p', '#hook-montage-g4-y'], {x: -36}, {x: 0, duration: .5, ease: 'power3.out'}, 3.16);
       window.__timelines["hook-montage"] = tl;
     })();
   </script>

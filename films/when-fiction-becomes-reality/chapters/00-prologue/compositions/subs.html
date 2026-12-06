@@ -31,21 +31,23 @@
   </style>
   <div id="root" data-composition-id="subs" data-width="1920" data-height="1080">
     <div id="subs-w" class="w nobg" data-layout-allow-overflow>
-      <div id="subs-c0" class="subs-c"><span class="subs-l">A movie ends, and the lights come back on.</span></div>
-      <div id="subs-c1" class="subs-c"><span class="subs-l">A television episode finishes,</span><br><span class="subs-l">and the credits begin to roll.</span></div>
-      <div id="subs-c2" class="subs-c"><span class="subs-l">A video game lets us switch off</span><br><span class="subs-l">the console and return to reality.</span></div>
-      <div id="subs-c3" class="subs-c"><span class="subs-l">For most of us, the difference</span><br><span class="subs-l">between these worlds is obvious.</span></div>
-      <div id="subs-c4" class="subs-c"><span class="subs-l">But criminal investigations have sometimes</span></div>
-      <div id="subs-c5" class="subs-c"><span class="subs-l">revealed a far more</span><br><span class="subs-l">complicated relationship.</span></div>
-      <div id="subs-c6" class="subs-c"><span class="subs-l">In Idaho, recordings connected a murder</span><br><span class="subs-l">investigation to a famous horror movie.</span></div>
-      <div id="subs-c7" class="subs-c"><span class="subs-l">In California, a defendant&#x27;s experience</span></div>
-      <div id="subs-c8" class="subs-c"><span class="subs-l">with Grand Theft Auto became</span><br><span class="subs-l">part of his legal defence.</span></div>
-      <div id="subs-c9" class="subs-c"><span class="subs-l">And in New York,</span><br><span class="subs-l">federal prosecutors presented excerpts</span></div>
-      <div id="subs-c10" class="subs-c"><span class="subs-l">from a Hollywood thriller to a real jury.</span></div>
-      <div id="subs-c11" class="subs-c"><span class="subs-l">These are not urban legends.</span></div>
-      <div id="subs-c12" class="subs-c"><span class="subs-l">They are documented criminal cases.</span></div>
-      <div id="subs-c13" class="subs-c"><span class="subs-l">But when a crime resembles</span><br><span class="subs-l">something we have seen on a screen,</span></div>
-      <div id="subs-c14" class="subs-c"><span class="subs-l">does that tell us what caused it?</span></div>
+      <div id="subs-c0" class="subs-c"><span class="subs-l">Five real cases where</span><br><span class="subs-l">fiction ended up in court.</span></div>
+      <div id="subs-c1" class="subs-c"><span class="subs-l">And one question.</span></div>
+      <div id="subs-c2" class="subs-c"><span class="subs-l">A movie ends, and the lights come back on.</span></div>
+      <div id="subs-c3" class="subs-c"><span class="subs-l">A television episode finishes,</span><br><span class="subs-l">and the credits begin to roll.</span></div>
+      <div id="subs-c4" class="subs-c"><span class="subs-l">A video game lets us switch off</span><br><span class="subs-l">the console and return to reality.</span></div>
+      <div id="subs-c5" class="subs-c"><span class="subs-l">For most of us, the difference</span><br><span class="subs-l">between these worlds is obvious.</span></div>
+      <div id="subs-c6" class="subs-c"><span class="subs-l">But criminal investigations have sometimes</span></div>
+      <div id="subs-c7" class="subs-c"><span class="subs-l">revealed a far more</span><br><span class="subs-l">complicated relationship.</span></div>
+      <div id="subs-c8" class="subs-c"><span class="subs-l">In Idaho, recordings connected a murder</span><br><span class="subs-l">investigation to a famous horror movie.</span></div>
+      <div id="subs-c9" class="subs-c"><span class="subs-l">In California, a defendant&#x27;s experience</span></div>
+      <div id="subs-c10" class="subs-c"><span class="subs-l">with Grand Theft Auto became</span><br><span class="subs-l">part of his legal defence.</span></div>
+      <div id="subs-c11" class="subs-c"><span class="subs-l">And in New York,</span><br><span class="subs-l">federal prosecutors presented excerpts</span></div>
+      <div id="subs-c12" class="subs-c"><span class="subs-l">from a Hollywood thriller to a real jury.</span></div>
+      <div id="subs-c13" class="subs-c"><span class="subs-l">These are not urban legends.</span></div>
+      <div id="subs-c14" class="subs-c"><span class="subs-l">They are documented criminal cases.</span></div>
+      <div id="subs-c15" class="subs-c"><span class="subs-l">But when a crime resembles</span><br><span class="subs-l">something we have seen on a screen,</span></div>
+      <div id="subs-c16" class="subs-c"><span class="subs-l">does that tell us what caused it?</span></div>
       
     </div>
   </div>
@@ -54,36 +56,40 @@
       const tl = gsap.timeline({ paused: true });
       const D = 80.0;
       
-      tl.fromTo('#subs-c0', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 14.400);
-      tl.fromTo('#subs-c0', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 17.500);
-      tl.fromTo('#subs-c1', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 17.773);
-      tl.fromTo('#subs-c1', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 21.313);
-      tl.fromTo('#subs-c2', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 21.947);
-      tl.fromTo('#subs-c2', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 26.247);
-      tl.fromTo('#subs-c3', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 26.400);
-      tl.fromTo('#subs-c3', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 30.100);
-      tl.fromTo('#subs-c4', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 30.360);
-      tl.fromTo('#subs-c4', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 32.290);
-      tl.fromTo('#subs-c5', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 32.440);
-      tl.fromTo('#subs-c5', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 35.300);
-      tl.fromTo('#subs-c6', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 38.400);
-      tl.fromTo('#subs-c6', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 43.520);
-      tl.fromTo('#subs-c7', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 44.230);
-      tl.fromTo('#subs-c7', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 46.380);
-      tl.fromTo('#subs-c8', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 46.530);
-      tl.fromTo('#subs-c8', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 50.330);
-      tl.fromTo('#subs-c9', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 50.480);
-      tl.fromTo('#subs-c9', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 53.510);
-      tl.fromTo('#subs-c10', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 53.660);
-      tl.fromTo('#subs-c10', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 56.460);
-      tl.fromTo('#subs-c11', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 56.990);
-      tl.fromTo('#subs-c11', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 58.890);
-      tl.fromTo('#subs-c12', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 59.340);
-      tl.fromTo('#subs-c12', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 61.320);
-      tl.fromTo('#subs-c13', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 64.400);
-      tl.fromTo('#subs-c13', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 68.400);
-      tl.fromTo('#subs-c14', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 68.840);
-      tl.fromTo('#subs-c14', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 71.440);
+      tl.fromTo('#subs-c0', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 8.400);
+      tl.fromTo('#subs-c0', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 11.620);
+      tl.fromTo('#subs-c1', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 12.400);
+      tl.fromTo('#subs-c1', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 14.100);
+      tl.fromTo('#subs-c2', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 16.400);
+      tl.fromTo('#subs-c2', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 19.440);
+      tl.fromTo('#subs-c3', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 19.590);
+      tl.fromTo('#subs-c3', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 23.130);
+      tl.fromTo('#subs-c4', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 23.580);
+      tl.fromTo('#subs-c4', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 27.730);
+      tl.fromTo('#subs-c5', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 27.880);
+      tl.fromTo('#subs-c5', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 31.580);
+      tl.fromTo('#subs-c6', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 31.840);
+      tl.fromTo('#subs-c6', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 33.770);
+      tl.fromTo('#subs-c7', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 33.920);
+      tl.fromTo('#subs-c7', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 36.780);
+      tl.fromTo('#subs-c8', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 38.400);
+      tl.fromTo('#subs-c8', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 43.520);
+      tl.fromTo('#subs-c9', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 44.230);
+      tl.fromTo('#subs-c9', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 46.380);
+      tl.fromTo('#subs-c10', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 46.530);
+      tl.fromTo('#subs-c10', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 50.330);
+      tl.fromTo('#subs-c11', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 50.480);
+      tl.fromTo('#subs-c11', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 53.510);
+      tl.fromTo('#subs-c12', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 53.660);
+      tl.fromTo('#subs-c12', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 56.460);
+      tl.fromTo('#subs-c13', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 56.990);
+      tl.fromTo('#subs-c13', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 58.890);
+      tl.fromTo('#subs-c14', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 59.340);
+      tl.fromTo('#subs-c14', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 61.320);
+      tl.fromTo('#subs-c15', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 64.400);
+      tl.fromTo('#subs-c15', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 68.400);
+      tl.fromTo('#subs-c16', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 68.840);
+      tl.fromTo('#subs-c16', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 71.440);
       window.__timelines["subs"] = tl;
     })();
   </script>

@@ -9,19 +9,24 @@ leaves a hold (intended); a block above 135 is tight.
 
 | Part | Blocks | Words | Characters |
 |---|---:|---:|---:|
-| 00 Prologue | 3 | 126 | 758 |
+| 00 Prologue | 4 | 138 | 824 |
 | 01 I. Scream | 5 | 287 | 1,902 |
 | 02 II. Dexter | 5 | 288 | 1,911 |
 | 03 III. GTA | 5 | 294 | 1,926 |
 | 04 IV. The Town | 5 | 293 | 1,917 |
 | 05 V. Natural Born Killers | 5 | 306 | 2,096 |
 | 06 Epilogue | 3 | 162 | 1,110 |
-| **Total** | **31** | **1,756** | **11,620** |
+| **Total** | **32** | **1,768** | **11,686** |
 
 ## 00 Prologue: The other side of the screen
 
+### 00.0 Hook
+Slot 00:08–00:16 (8 s) · 12 words · 66 characters · added 2026-12-06 over the cold open's montage and closing card
+
+Five real cases where fiction ended up in court. And one question.
+
 ### 00.1 Fiction
-Slot 00:14–00:38 (24 s) · 54 words · 324 characters · 135 wpm to fill
+Slot 00:16–00:38 (22 s) · 54 words · 324 characters · 147 wpm to fill
 
 A movie ends, and the lights come back on. A television episode finishes, and the credits begin to roll. A video game lets us switch off the console and return to reality. For most of us, the difference between these worlds is obvious. But criminal investigations have sometimes revealed a far more complicated relationship.
 

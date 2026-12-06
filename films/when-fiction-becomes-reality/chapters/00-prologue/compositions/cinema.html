@@ -42,7 +42,7 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const D = 3.373;
+      const D = 3.19;
       
       tl.fromTo('#cinema-art', {scale: 1}, {scale: 1.05, duration: D, ease: 'sine.inOut', transformOrigin: '50% 45%'}, 0);
       tl.fromTo('#cinema-lbl > div', {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out', stagger: .15}, 0.5);

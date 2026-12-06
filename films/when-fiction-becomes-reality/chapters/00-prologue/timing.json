@@ -2,11 +2,18 @@
  "chapter": "00-prologue",
  "length": 80.0,
  "vo": {
+  "00.0": {
+   "start": 8.4,
+   "text": "Five real cases where fiction ended up in court. And one question.",
+   "src": "assets/vo/00.0.wav",
+   "dur": 5.84,
+   "take": "00.0-a.mp3"
+  },
   "00.1": {
-   "start": 14.4,
+   "start": 16.4,
    "text": "A movie ends, and the lights come back on. A television episode finishes, and the credits begin to roll. A video game lets us switch off the console and return to reality. For most of us, the difference between these worlds is obvious. But criminal investigations have sometimes revealed a far more complicated relationship.",
    "src": "assets/vo/00.1.wav",
-   "dur": 21.1,
+   "dur": 20.579958333333334,
    "take": "00.1-a.mp3"
   },
   "00.2": {
@@ -29,55 +36,55 @@
    "id": "hook-scream",
    "tpl": "hook",
    "start": 0.0,
-   "end": 5.0,
+   "end": 4.8,
    "at": "00:00"
   },
   {
    "id": "hook-dexter",
    "tpl": "hook",
-   "start": 5.0,
-   "end": 8.6,
-   "at": "00:05.0"
+   "start": 4.8,
+   "end": 8.3,
+   "at": "00:04.8"
   },
   {
    "id": "hook-montage",
    "tpl": "hook",
-   "start": 8.6,
-   "end": 12.4,
-   "at": "00:08.6"
+   "start": 8.3,
+   "end": 12.25,
+   "at": "00.0@Five real cases+0.3"
   },
   {
    "id": "hook-card",
    "tpl": "hook",
-   "start": 12.4,
-   "end": 14.0,
-   "at": "00:12.4"
+   "start": 12.25,
+   "end": 16.0,
+   "at": "00.0@And one question+0.25"
   },
   {
    "id": "cinema",
    "tpl": "illus",
-   "start": 14.0,
-   "end": 17.373,
+   "start": 16.0,
+   "end": 19.19,
    "at": "00.1@A movie ends"
   },
   {
    "id": "tv",
    "tpl": "illus",
-   "start": 17.373,
-   "end": 21.547,
+   "start": 19.19,
+   "end": 23.18,
    "at": "00.1@A television episode"
   },
   {
    "id": "monitor",
    "tpl": "illus",
-   "start": 21.547,
-   "end": 29.96,
+   "start": 23.18,
+   "end": 31.44,
    "at": "00.1@A video game"
   },
   {
    "id": "pages",
    "tpl": "docstack",
-   "start": 29.96,
+   "start": 31.44,
    "end": 38.0,
    "at": "00.1@But criminal investigations"
   },

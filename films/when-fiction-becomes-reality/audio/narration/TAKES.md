@@ -8,6 +8,8 @@ Pace is words per minute of speech. Every take fits its slot except 06.2-a. Bloc
 
 | Take | Length | Slot | Pace | Whisper difference | Note |
 |---|---:|---:|---:|---|---|
+| 00.0-a | 5.9 s | 8 s | 131 |  | added 2026-12-06 for the cold open; [pause] before "And one question." Pick: a |
+| 00.0-b | 6.0 s | 8 s | 128 |  |  |
 | 00.1-a | 20.4 s | 26 s | 162 |  |  |
 | 00.1-b | 20.9 s | 26 s | 158 |  |  |
 | 00.3-a | 5.4 s | 8 s | 221 |  | c/d read with [slowly] and a pause; the question lands better. Pick: d |

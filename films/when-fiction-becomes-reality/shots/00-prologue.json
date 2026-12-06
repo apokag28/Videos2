@@ -3,6 +3,7 @@
  "start": "00:00",
  "end": "01:20",
  "blocks": [
+  "00.0",
   "00.1",
   "00.2",
   "00.3"
@@ -34,7 +35,7 @@
   },
   {
    "id": "hook-dexter",
-   "at": "00:05.0",
+   "at": "00:04.8",
    "tpl": "hook",
    "cut": "hard",
    "p": {
@@ -58,12 +59,12 @@
   },
   {
    "id": "hook-montage",
-   "at": "00:08.6",
+   "at": "00.0@Five real cases+0.3",
    "tpl": "hook",
    "cut": "hard",
    "p": {
     "kind": "montage",
-    "each": 0.76,
+    "each": 0.79,
     "items": [
      {
       "src": "K01",
@@ -99,11 +100,11 @@
     "K05",
     "K06"
    ],
-   "sound": "a hit on every cut"
+   "sound": "a hit on every cut; Ryan: \"Five real cases where fiction ended up in court.\""
   },
   {
    "id": "hook-card",
-   "at": "00:12.4",
+   "at": "00.0@And one question+0.25",
    "tpl": "hook",
    "cut": "hard",
    "p": {
@@ -116,11 +117,11 @@
      {
       "t": "One question.",
       "amber": true,
-      "at": 0.45
+      "at": "00.0@one question"
      }
     ]
    },
-   "sound": "riser into an impact"
+   "sound": "riser into an impact; Ryan: \"And one question.\""
   },
   {
    "id": "cinema",
@@ -285,49 +286,49 @@
   },
   {
    "type": "impact",
-   "at": "00:05.0",
+   "at": "00:04.8",
    "peak_db": -11
   },
   {
    "type": "riser",
-   "at": "00:08.6",
+   "at": "00.0@Five real cases+0.3",
    "dur": 1.2,
    "peak_db": -22
   },
   {
    "type": "hit",
-   "at": "00:08.60",
+   "at": "00.0@Five real cases+0.30",
    "peak_db": -15
   },
   {
    "type": "hit",
-   "at": "00:09.36",
+   "at": "00.0@Five real cases+1.09",
    "peak_db": -15
   },
   {
    "type": "hit",
-   "at": "00:10.12",
+   "at": "00.0@Five real cases+1.88",
    "peak_db": -15
   },
   {
    "type": "hit",
-   "at": "00:10.88",
+   "at": "00.0@Five real cases+2.67",
    "peak_db": -15
   },
   {
    "type": "hit",
-   "at": "00:11.64",
+   "at": "00.0@Five real cases+3.46",
    "peak_db": -15
   },
   {
    "type": "riser",
-   "at": "00:12.4",
+   "at": "00.0@And one question+0.25",
    "dur": 1.0,
    "peak_db": -21
   },
   {
    "type": "impact",
-   "at": "00:12.4",
+   "at": "00.0@And one question+0.25",
    "peak_db": -8
   },
   {
