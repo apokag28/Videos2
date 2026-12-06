@@ -1,16 +1,23 @@
-import { Composition } from "remotion";
-import { HelloWorld } from "./HelloWorld";
+import { Composition, Folder } from "remotion";
+import "./components/fonts";
+import { StyleFrame } from "./components/StyleFrame";
+import { VIDEO } from "./components/theme";
 
+// Register each scene as its own composition with a stable ID (e.g. C02-S03),
+// grouped in a Folder per episode.
 export const RemotionRoot: React.FC = () => {
   return (
-    <Composition
-      id="HelloWorld"
-      component={HelloWorld}
-      durationInFrames={90}
-      fps={30}
-      width={1920}
-      height={1080}
-      defaultProps={{ title: "Hello from Remotion" }}
-    />
+    <>
+      <Folder name="System">
+        <Composition
+          id="System-StyleFrame"
+          component={StyleFrame}
+          durationInFrames={VIDEO.fps}
+          fps={VIDEO.fps}
+          width={VIDEO.width}
+          height={VIDEO.height}
+        />
+      </Folder>
+    </>
   );
 };

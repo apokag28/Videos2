@@ -2,15 +2,25 @@
 
 Videos made with [Remotion](https://www.remotion.dev/).
 
+## SILOTT WORLD production system
+
+`CLAUDE.md` holds the production rules (visual language, accuracy, workflow).
+
+- `episodes/<episode-id>/`: brief, script, scenes.json, storyboard, claims, assets and edit list. Copy `episodes/_template/` to start one.
+- `src/components/`: theme tokens, fonts and reusable components.
+- `src/episodes/<episode-id>/`: episode compositions, registered in `src/Root.tsx`.
+- `public/assets/<episode-id>/`: verified media and audio. `public/fonts/`: bundled fonts.
+- `renders/previews/` and `renders/final/`: outputs (not committed to git).
+
 ## Commands
 
 ```bash
-npm install                                   # install dependencies
-npm run studio                                # open the Remotion Studio preview
-npx remotion render HelloWorld out/hello.mp4  # render a video to out/
+npm install                                          # install dependencies
+npm run studio                                       # open the Remotion Studio preview
+scripts/render-scene.sh <episode> <scene> preview    # 960x540 review render
+scripts/render-scene.sh <episode> <scene> stills     # start, middle and end frames
+scripts/render-scene.sh <episode> <scene> final      # final export, never overwrites
 ```
-
-Compositions are registered in `src/Root.tsx`.
 
 ## Other tools
 
