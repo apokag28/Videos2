@@ -1,0 +1,146 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Oswald'; font-weight: 300 700; src: url('assets/fonts/Oswald-300-700.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('assets/fonts/IBMPlexMono-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400 700; src: url('assets/fonts/Inter-400-700.woff2') format('woff2'); }
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 40% 45%, #1a1714 0%, #0e0e0e 55%, #08090a 100%); overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; }
+.lbl .k { font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; }
+.lbl .t { font: 500 42px/1.1 'Oswald', sans-serif; letter-spacing: .06em; color: #ece6da; text-transform: uppercase; margin-top: 10px; }
+.lbl .d { font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; margin-top: 10px; }
+.lbl.big .t { font-size: 84px; font-weight: 600; letter-spacing: .02em; line-height: 1; margin-top: 14px; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+.top.deep { height: 430px; background: linear-gradient(180deg, rgba(8,9,10,.94) 0, rgba(8,9,10,.78) 190px, rgba(8,9,10,0) 100%); }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6) 75%); }
+.cred { position: absolute; right: 96px; bottom: 26px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .12em;
+        color: rgba(236,230,218,.5); text-align: right; white-space: nowrap; text-transform: uppercase; }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.cond { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+.sans { font-family: 'Inter', sans-serif; }
+
+.nobg { background: none; }
+.subs-c { position: absolute; left: 140px; right: 140px; bottom: 60px; text-align: center; opacity: 0;
+  font: 600 44px/1.42 'Inter', sans-serif; color: #fff; }
+.subs-l { background: rgba(8,9,10,.72); padding: .1em .42em; border-radius: 4px; -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  </style>
+  <div id="root" data-composition-id="subs" data-width="1920" data-height="1080">
+    <div id="subs-w" class="w nobg" data-layout-allow-overflow>
+      <div id="subs-c0" class="subs-c"><span class="subs-l">In 1996,</span><br><span class="subs-l">Wes Craven&#x27;s Scream introduced audiences</span></div>
+      <div id="subs-c1" class="subs-c"><span class="subs-l">to a horror film that was unusually</span><br><span class="subs-l">aware of its own genre.</span></div>
+      <div id="subs-c2" class="subs-c"><span class="subs-l">Its characters understood horror movies</span></div>
+      <div id="subs-c3" class="subs-c"><span class="subs-l">and discussed the rules</span><br><span class="subs-l">that supposedly governed them.</span></div>
+      <div id="subs-c4" class="subs-c"><span class="subs-l">The distinction between</span><br><span class="subs-l">fictional entertainment</span></div>
+      <div id="subs-c5" class="subs-c"><span class="subs-l">and real danger became part</span><br><span class="subs-l">of the story itself.</span></div>
+      <div id="subs-c6" class="subs-c"><span class="subs-l">Ten years later, the film&#x27;s title appeared</span><br><span class="subs-l">in an Idaho murder investigation.</span></div>
+      <div id="subs-c7" class="subs-c"><span class="subs-l">Cassie Jo Stoddart was sixteen years old.</span></div>
+      <div id="subs-c8" class="subs-c"><span class="subs-l">She attended high school in Pocatello,</span><br><span class="subs-l">a city in southeastern Idaho.</span></div>
+      <div id="subs-c9" class="subs-c"><span class="subs-l">In September 2006, she was murdered.</span></div>
+      <div id="subs-c10" class="subs-c"><span class="subs-l">Two teenagers from her school,</span><br><span class="subs-l">Brian Draper and Torey Adamcik,</span></div>
+      <div id="subs-c11" class="subs-c"><span class="subs-l">were subsequently charged</span><br><span class="subs-l">in connection with her death.</span></div>
+      <div id="subs-c12" class="subs-c"><span class="subs-l">The investigation uncovered something</span><br><span class="subs-l">that would become central</span></div>
+      <div id="subs-c13" class="subs-c"><span class="subs-l">to their criminal trials: recordings</span><br><span class="subs-l">made by the defendants themselves.</span></div>
+      <div id="subs-c14" class="subs-c"><span class="subs-l">The recordings were significant</span><br><span class="subs-l">because they existed before the murder.</span></div>
+      <div id="subs-c15" class="subs-c"><span class="subs-l">They allowed investigators and prosecutors</span></div>
+      <div id="subs-c16" class="subs-c"><span class="subs-l">to examine what the defendants</span><br><span class="subs-l">had discussed in advance.</span></div>
+      <div id="subs-c17" class="subs-c"><span class="subs-l">A transcript reproduced</span><br><span class="subs-l">in a later Idaho Supreme Court opinion</span></div>
+      <div id="subs-c18" class="subs-c"><span class="subs-l">contains an explicit reference to Scream.</span></div>
+      <div id="subs-c19" class="subs-c"><span class="subs-l">Unlike a resemblance noticed</span><br><span class="subs-l">by a journalist after the event,</span></div>
+      <div id="subs-c20" class="subs-c"><span class="subs-l">this connection came from material</span><br><span class="subs-l">examined during the criminal proceedings.</span></div>
+      <div id="subs-c21" class="subs-c"><span class="subs-l">Both teenagers were convicted</span><br><span class="subs-l">of first-degree murder</span></div>
+      <div id="subs-c22" class="subs-c"><span class="subs-l">in separate trials and sentenced</span><br><span class="subs-l">to life imprisonment without parole.</span></div>
+      <div id="subs-c23" class="subs-c"><span class="subs-l">Their cases subsequently</span><br><span class="subs-l">reached the Idaho Supreme Court.</span></div>
+      <div id="subs-c24" class="subs-c"><span class="subs-l">Draper&#x27;s murder conviction</span><br><span class="subs-l">was upheld in 2011,</span></div>
+      <div id="subs-c25" class="subs-c"><span class="subs-l">although his conspiracy conviction</span><br><span class="subs-l">was overturned at that stage.</span></div>
+      <div id="subs-c26" class="subs-c"><span class="subs-l">Adamcik&#x27;s convictions</span><br><span class="subs-l">and sentences were affirmed</span></div>
+      <div id="subs-c27" class="subs-c"><span class="subs-l">in a substitute opinion</span><br><span class="subs-l">issued in January 2012.</span></div>
+      <div id="subs-c28" class="subs-c"><span class="subs-l">The court records establish</span><br><span class="subs-l">their legal responsibility.</span></div>
+      <div id="subs-c29" class="subs-c"><span class="subs-l">They do not establish that the film,</span><br><span class="subs-l">by itself, caused the murder.</span></div>
+      <div id="subs-c30" class="subs-c"><span class="subs-l">The film is remembered</span><br><span class="subs-l">as a milestone in horror cinema.</span></div>
+      <div id="subs-c31" class="subs-c"><span class="subs-l">But Cassie was not a character</span><br><span class="subs-l">in a horror story.</span></div>
+      <div id="subs-c32" class="subs-c"><span class="subs-l">Her life, and the loss experienced</span><br><span class="subs-l">by those who loved her,</span></div>
+      <div id="subs-c33" class="subs-c"><span class="subs-l">belonged entirely to reality.</span></div>
+      
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 190.0;
+      
+      tl.fromTo('#subs-c0', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 9.400);
+      tl.fromTo('#subs-c0', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 13.310);
+      tl.fromTo('#subs-c1', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 13.460);
+      tl.fromTo('#subs-c1', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 17.360);
+      tl.fromTo('#subs-c2', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 18.310);
+      tl.fromTo('#subs-c2', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 20.160);
+      tl.fromTo('#subs-c3', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 20.310);
+      tl.fromTo('#subs-c3', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 23.230);
+      tl.fromTo('#subs-c4', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 24.180);
+      tl.fromTo('#subs-c4', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 26.070);
+      tl.fromTo('#subs-c5', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 26.220);
+      tl.fromTo('#subs-c5', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 29.300);
+      tl.fromTo('#subs-c6', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 30.250);
+      tl.fromTo('#subs-c6', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 34.840);
+      tl.fromTo('#subs-c7', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 44.400);
+      tl.fromTo('#subs-c7', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 47.140);
+      tl.fromTo('#subs-c8', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 48.090);
+      tl.fromTo('#subs-c8', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 52.460);
+      tl.fromTo('#subs-c9', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 53.410);
+      tl.fromTo('#subs-c9', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 56.360);
+      tl.fromTo('#subs-c10', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 57.310);
+      tl.fromTo('#subs-c10', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 60.990);
+      tl.fromTo('#subs-c11', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 61.140);
+      tl.fromTo('#subs-c11', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 64.180);
+      tl.fromTo('#subs-c12', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 65.130);
+      tl.fromTo('#subs-c12', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 67.920);
+      tl.fromTo('#subs-c13', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 68.070);
+      tl.fromTo('#subs-c13', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 72.480);
+      tl.fromTo('#subs-c14', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 90.400);
+      tl.fromTo('#subs-c14', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 94.480);
+      tl.fromTo('#subs-c15', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 95.430);
+      tl.fromTo('#subs-c15', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 97.380);
+      tl.fromTo('#subs-c16', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 97.530);
+      tl.fromTo('#subs-c16', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 100.850);
+      tl.fromTo('#subs-c17', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 101.800);
+      tl.fromTo('#subs-c17', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 105.370);
+      tl.fromTo('#subs-c18', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 105.520);
+      tl.fromTo('#subs-c18', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 108.360);
+      tl.fromTo('#subs-c19', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 109.310);
+      tl.fromTo('#subs-c19', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 112.630);
+      tl.fromTo('#subs-c20', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 112.910);
+      tl.fromTo('#subs-c20', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 116.750);
+      tl.fromTo('#subs-c21', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 124.400);
+      tl.fromTo('#subs-c21', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 126.970);
+      tl.fromTo('#subs-c22', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 127.120);
+      tl.fromTo('#subs-c22', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 131.520);
+      tl.fromTo('#subs-c23', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 132.470);
+      tl.fromTo('#subs-c23', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 135.730);
+      tl.fromTo('#subs-c24', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 136.680);
+      tl.fromTo('#subs-c24', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 139.800);
+      tl.fromTo('#subs-c25', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 140.050);
+      tl.fromTo('#subs-c25', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 143.710);
+      tl.fromTo('#subs-c26', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 144.660);
+      tl.fromTo('#subs-c26', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 147.170);
+      tl.fromTo('#subs-c27', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 147.320);
+      tl.fromTo('#subs-c27', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 150.760);
+      tl.fromTo('#subs-c28', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 151.710);
+      tl.fromTo('#subs-c28', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 154.790);
+      tl.fromTo('#subs-c29', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 155.740);
+      tl.fromTo('#subs-c29', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 160.280);
+      tl.fromTo('#subs-c30', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 163.400);
+      tl.fromTo('#subs-c30', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 166.840);
+      tl.fromTo('#subs-c31', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 167.100);
+      tl.fromTo('#subs-c31', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 170.240);
+      tl.fromTo('#subs-c32', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 171.190);
+      tl.fromTo('#subs-c32', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 174.360);
+      tl.fromTo('#subs-c33', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 174.510);
+      tl.fromTo('#subs-c33', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 177.050);
+      window.__timelines["subs"] = tl;
+    })();
+  </script>
+</template>

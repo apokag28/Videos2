@@ -1,45 +1,60 @@
-"""Shot templates for When Fiction Becomes Reality. One function per "tpl" in the shot lists.
+"""Shot templates for When Fiction Becomes Reality, in the film's look: A · Evidence Room (SPEC.md).
 
 Each function returns a HyperFrames scene file (everything inside <template>) for one shot:
     fn(sid, dur, p, ctx, xfade) -> str
 sid is the shot id (also the scene's composition id), dur its length in seconds, p its parameters from
 the shot list, ctx the build context (tools/build_chapter.py: Ctx) and xfade the dissolve-in length.
-Values follow SPEC.md; change both together.
+
+The look: dark rooms and warm practical light; paper you could touch; condensed titles (Oswald), mono labels
+(IBM Plex Mono), Inter for subtitles and body text; amber for what the narration points at. Labels sit
+top left (kind · title · detail) because burned-in subtitles own the bottom of the frame.
+Values follow SPEC.md; change both together. Style frames: look/styleframes/A*.jpg.
 """
 
+import glob
 import html
 import json
 import os
-from string import Template
 
-from PIL import Image
+import numpy as np
+from PIL import Image, ImageEnhance
 
-OBS, CHAR, PAPER, RED = "#090c0e", "#282d2f", "#e4e0d7", "#a9544d"
-P2, P3 = "rgba(228,224,215,.62)", "rgba(228,224,215,.18)"
-MASK = "#15191b"
+OBS, CHAR, PAPER, RED, AMBER = "#08090a", "#161718", "#ece6da", "#b0463a", "#e2a948"
+P2, P3 = "rgba(236,230,218,.64)", "rgba(236,230,218,.2)"
+INK = "#0b0a09"
 ROMAN = {"01": "I", "02": "II", "03": "III", "04": "IV", "05": "V"}
+BURN_CAPTIONS = True  # the person chose burned-in subtitles on the 16:9 master (an .srt is written as well)
+FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 
-BASE_CSS = Template("""
-#root { position: absolute; inset: 0; overflow: hidden; }
-.w { position: absolute; inset: 0; background: $OBS; overflow: hidden; }
-.abs { position: absolute; }
-.lbl { position: absolute; left: 192px; top: 918px; font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .06em;
-       color: $P2; text-transform: uppercase; white-space: nowrap; }
-.cred { position: absolute; right: 192px; top: 872px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .05em;
-        color: rgba(228,224,215,.42); text-align: right; white-space: nowrap; }
-.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px;
-        background: linear-gradient(180deg, rgba(9,12,14,0), rgba(9,12,14,.88) 70%); }
-.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
-.sans { font-family: 'Inter', sans-serif; }
-.serif { font-family: 'Playfair Display', serif; }
-""").substitute(OBS=OBS, P2=P2)
+BASE_CSS = f"""
+@font-face {{ font-family: 'Oswald'; font-weight: 300 700; src: url('assets/fonts/Oswald-300-700.woff2') format('woff2'); }}
+@font-face {{ font-family: 'IBM Plex Mono'; font-weight: 400; src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2'); }}
+@font-face {{ font-family: 'IBM Plex Mono'; font-weight: 500; src: url('assets/fonts/IBMPlexMono-500.woff2') format('woff2'); }}
+@font-face {{ font-family: 'Inter'; font-weight: 400 700; src: url('assets/fonts/Inter-400-700.woff2') format('woff2'); }}
+#root {{ position: absolute; inset: 0; overflow: hidden; }}
+.w {{ position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 40% 45%, #1a1714 0%, #0e0e0e 55%, {OBS} 100%); overflow: hidden; }}
+.abs {{ position: absolute; }}
+.lbl {{ position: absolute; left: 96px; top: 64px; white-space: nowrap; }}
+.lbl .k {{ font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: {AMBER}; text-transform: uppercase; }}
+.lbl .t {{ font: 500 42px/1.1 'Oswald', sans-serif; letter-spacing: .06em; color: {PAPER}; text-transform: uppercase; margin-top: 10px; }}
+.lbl .d {{ font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: {P2}; text-transform: uppercase; margin-top: 10px; }}
+.lbl.big .t {{ font-size: 84px; font-weight: 600; letter-spacing: .02em; line-height: 1; margin-top: 14px; }}
+.top {{ position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }}
+.top.deep {{ height: 430px; background: linear-gradient(180deg, rgba(8,9,10,.94) 0, rgba(8,9,10,.78) 190px, rgba(8,9,10,0) 100%); }}
+.band {{ position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6) 75%); }}
+.cred {{ position: absolute; right: 96px; bottom: 26px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .12em;
+        color: rgba(236,230,218,.5); text-align: right; white-space: nowrap; text-transform: uppercase; }}
+.mono {{ font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }}
+.cond {{ font-family: 'Oswald', sans-serif; text-transform: uppercase; }}
+.sans {{ font-family: 'Inter', sans-serif; }}
+"""
 
 
 def esc(s):
     return html.escape(str(s), quote=True)
 
 
-def scene(sid, dur, css, body, js, xfade=0.5, bg=True):
+def scene(sid, dur, css, body, js, xfade=0.5, bg=True, band=True):
     fade = (f"tl.fromTo('#{sid}-w', {{opacity: 0}}, {{opacity: 1, duration: {xfade}, ease: 'none'}}, 0);"
             if xfade else "")
     wcls = "w" if bg else "w nobg"
@@ -52,6 +67,7 @@ def scene(sid, dur, css, body, js, xfade=0.5, bg=True):
   <div id="root" data-composition-id="{sid}" data-width="1920" data-height="1080">
     <div id="{sid}-w" class="{wcls}" data-layout-allow-overflow>
 {body}
+      {'<div class="band"></div>' if band else ''}
     </div>
   </div>
   <script>
@@ -71,121 +87,178 @@ def fade_in(sel, at, d=0.9, rise=24):
     return (f"tl.fromTo('{sel}', {{opacity: 0, y: {rise}}}, {{opacity: 1, y: 0, duration: {d}, ease: 'power3.out'}}, {round(at, 3)});")
 
 
-def placeholder(sid, dur, what, label, xfade):
+def split_label(text, kick=None):
+    """'KIND · TITLE · DETAIL' (or 'KIND — TITLE') -> (kind, title, detail)."""
+    parts = [s.strip() for s in str(text or "").split(" · ") if s.strip()]
+    if kick is not None:
+        return kick, parts[0] if parts else "", " · ".join(parts[1:])
+    if len(parts) == 1 and " — " in parts[0]:
+        a, b = parts[0].split(" — ", 1)
+        return a, b, ""
+    if len(parts) == 1:
+        return "", parts[0], ""
+    return parts[0], parts[1] if len(parts) > 1 else "", " · ".join(parts[2:])
+
+
+def label(sid, text, kick=None, big=False):
+    k, t, d = split_label(text, kick)
+    if not (k or t or d):
+        return ""
+    return (f'<div id="{sid}-lbl" class="lbl{" big" if big else ""}">'
+            + (f'<div class="k">{esc(k)}</div>' if k else "")
+            + (f'<div class="t">{esc(t)}</div>' if t else "")
+            + (f'<div class="d">{esc(d)}</div>' if d else "") + "</div>")
+
+
+def label_js(sid, at=.4):
+    return (f"tl.fromTo('#{sid}-lbl > div', {{opacity: 0, x: -16}}, {{opacity: 1, x: 0, duration: .7, ease: 'power3.out', "
+            f"stagger: .15}}, {at});")
+
+
+def placeholder(sid, dur, what, lbl, xfade):
     body = f"""
-      <div id="{sid}-ph" class="abs mono" style="left:192px;top:470px;width:1536px;text-align:center;font-size:26px;color:{P2}">
+      <div id="{sid}-ph" class="abs mono" style="left:192px;top:470px;width:1536px;text-align:center;font-size:28px;color:{P2}">
         PENDING ASSET<br><span style="font-size:28px;color:{P2}">{esc(what)}</span></div>
-      <div id="{sid}-lbl" class="lbl">{esc(label or '')}</div>"""
-    js = fade_in(f"#{sid}-ph", 0.2, 0.6, 0) + f"\n      tl.fromTo('#{sid}-ph', {{scale: 1}}, {{scale: 1.04, duration: D, ease: 'sine.inOut'}}, 0);"
+      {label(sid, lbl)}"""
+    js = (fade_in(f"#{sid}-ph", 0.2, 0.6, 0) + f"\n      tl.fromTo('#{sid}-ph', {{scale: 1}}, {{scale: 1.04, duration: D, ease: 'sine.inOut'}}, 0);"
+          + ("\n      " + label_js(sid) if lbl else ""))
     return scene(sid, dur, "", body, js, xfade)
 
 
-# ---------------------------------------------------------------- film-wide overlay
+def light_beam(sid, x=38, angle=112, alpha=.07):
+    return (f'<div id="{sid}-beam" class="abs" style="inset:-200px;background:linear-gradient({angle}deg, transparent {x}%, '
+            f'rgba(255,226,180,{alpha}) {x + 9}%, transparent {x + 20}%)"></div>')
+
+
+# ---------------------------------------------------------------- media treatment (baked, never CSS filters)
+
+def graded(ctx, rel, look="A"):
+    """The look's grade for a photograph, written once next to the copy: lower saturation, a touch more
+    contrast, cool shadows and warm highlights, about 18% darker so labels and subtitles hold."""
+    src = os.path.join(ctx.chdir, rel)
+    out_rel = f"assets/media/graded/{os.path.splitext(os.path.basename(rel))[0]}-{look}.jpg"
+    out = os.path.join(ctx.chdir, out_rel)
+    if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(src):
+        return out_rel
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    im = Image.open(src).convert("RGB")
+    im.thumbnail((3000, 3000))
+    im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(.55)).enhance(1.16)
+    a = np.asarray(im).astype(np.float32)
+    lum = a.mean(axis=2, keepdims=True) / 255
+    a[..., 0:1] += 10 * np.clip(lum - .55, 0, 1)        # warm highlights
+    a[..., 2:3] += 14 * np.clip(.4 - lum, 0, 1)          # cool shadows
+    a[..., 2:3] -= 8 * np.clip(lum - .55, 0, 1)
+    a *= .82
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(out, quality=90)
+    return out_rel
+
+
+def smeared(ctx, info, rects):
+    """A court page where only `rects` (page fractions) can be read. Every other line is smeared sideways
+    to a grey bar: the page still reads as text, and no word survives (SPEC: isolate mode; standards:
+    unneeded violent detail never legible, from the first frame)."""
+    src = os.path.join(ctx.chdir, info["png"])
+    key = sum(int(v * 1e4) * (i + 1) for i, r in enumerate(rects) for v in r) % 10 ** 8
+    out_rel = info["png"][:-4] + f"-iso{key}.png"
+    out = os.path.join(ctx.chdir, out_rel)
+    if os.path.exists(out):
+        return out_rel
+    pg = Image.open(src).convert("RGB")
+    W, H = pg.size
+    bars = pg.resize((max(8, W // 64), max(8, H // 2)), Image.BOX).resize((W, H), Image.BICUBIC)
+    for x, y, w, h in rects:
+        box = (int((x - .003) * W), int((y - .0025) * H), int((x + w + .003) * W), int((y + h + .0015) * H))
+        bars.paste(pg.crop(box), box[:2])
+    bars.save(out, optimize=True)
+    return out_rel
+
+
+# ---------------------------------------------------------------- film-wide overlays
 
 def fx(sid, dur, p, ctx, xfade=0):
+    for f in glob.glob(os.path.join(FONT_DIR, "*.woff2")):
+        ctx.copy(f, f"assets/fonts/{os.path.basename(f)}")
     rel = "assets/fx/grain.png"
     path = os.path.join(ctx.chdir, rel)
     if not os.path.exists(path):
-        import numpy as np
         os.makedirs(os.path.dirname(path), exist_ok=True)
         rng = np.random.default_rng(7)
-        n = np.clip(128 + rng.normal(0, 46, (256, 256)), 0, 255).astype("uint8")
+        n = np.clip(128 + rng.normal(0, 52, (256, 256)), 0, 255).astype("uint8")
         Image.fromarray(n, "L").save(path)
     steps = max(1, int(dur * 12))
     css = f"""
-#{sid}-v {{ position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.38) 100%); }}
-#{sid}-g {{ position: absolute; inset: 0; background-image: url({rel}); background-size: 256px 256px; opacity: .07; mix-blend-mode: overlay; }}
+#{sid}-v {{ position: absolute; inset: 0; background: radial-gradient(ellipse 78% 72% at 50% 48%, rgba(0,0,0,0) 50%, rgba(0,0,0,.5) 100%); }}
+#{sid}-g {{ position: absolute; inset: 0; background-image: url({rel}); background-size: 256px 256px; opacity: .10; mix-blend-mode: overlay; }}
 """
     body = f'      <div id="{sid}-v"></div>\n      <div id="{sid}-g"></div>'
     js = (f"tl.fromTo('#{sid}-g', {{backgroundPosition: '0px 0px'}}, {{backgroundPosition: '{-steps * 97}px {-steps * 61}px', "
           f"duration: D, ease: 'steps({steps})'}}, 0);")
-    return scene(sid, dur, css, body, js, 0, bg=False)
+    return scene(sid, dur, css, body, js, 0, bg=False, band=False)
 
 
-# ---------------------------------------------------------------- MG05 chapter card
+def subs(sid, dur, p, ctx, xfade=0):
+    """Burned-in subtitles from the chapter's captions (the script's words, timed to the take)."""
+    cues = p.get("cues", [])
+    css = f""".{sid}-c {{ position: absolute; left: 140px; right: 140px; bottom: 60px; text-align: center; opacity: 0;
+  font: 600 44px/1.42 'Inter', sans-serif; color: #fff; }}
+.{sid}-l {{ background: rgba(8,9,10,.72); padding: .1em .42em; border-radius: 4px; -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; text-shadow: 0 1px 2px rgba(0,0,0,.6); }}"""
+    body = "\n".join(f'      <div id="{sid}-c{k}" class="{sid}-c">' + "<br>".join(f'<span class="{sid}-l">{esc(x)}</span>' for x in c["lines"]) + "</div>"
+                     for k, c in enumerate(cues))
+    js = []
+    for k, c in enumerate(cues):
+        a, b = c["start"], c["end"]
+        js.append(f"tl.fromTo('#{sid}-c{k}', {{opacity: 0}}, {{opacity: 1, duration: .1, ease: 'none'}}, {a:.3f});")
+        js.append(f"tl.fromTo('#{sid}-c{k}', {{opacity: 1}}, {{opacity: 0, duration: .1, ease: 'none', immediateRender: false}}, {max(a + .2, b - .1):.3f});")
+    return scene(sid, dur, css, body, "\n".join("      " + j for j in js), 0, bg=False, band=False)
 
-def _motif(sid, motif, dur):
-    if motif == "filmstrip":
-        css = f"""
-.{sid}-strip {{ position: absolute; top: -1200px; width: 132px; height: 3600px; opacity: .2;
-  background: repeating-linear-gradient(180deg, transparent 0 10px, {PAPER} 10px 34px, transparent 34px 52px) 10px 0 / 18px 100% no-repeat,
-              repeating-linear-gradient(180deg, transparent 0 10px, {PAPER} 10px 34px, transparent 34px 52px) 104px 0 / 18px 100% no-repeat,
-              repeating-linear-gradient(180deg, {P3} 0 2px, transparent 2px 180px) 36px 0 / 60px 100% no-repeat; }}"""
-        body = (f'<div id="{sid}-s1" class="{sid}-strip" style="left:40px"></div>'
-                f'<div id="{sid}-s2" class="{sid}-strip" style="left:1748px"></div>')
-        js = (f"tl.fromTo('#{sid}-s1', {{y: 0}}, {{y: 720, duration: D, ease: 'none'}}, 0);"
-              f"tl.fromTo('#{sid}-s2', {{y: 720}}, {{y: 0, duration: D, ease: 'none'}}, 0);")
-    elif motif == "doclayers":
-        css = f""".{sid}-pg {{ position: absolute; width: 520px; height: 672px; background:
-  repeating-linear-gradient(180deg, transparent 0 22px, rgba(9,12,14,.5) 22px 26px) 60px 90px / 400px 480px no-repeat, {PAPER}; opacity: .07; }}"""
-        body = "".join(f'<div id="{sid}-pg{i}" class="{sid}-pg" style="left:{1080 + i * 120}px;top:{150 + i * 60}px"></div>' for i in range(3))
-        js = "".join(f"tl.fromTo('#{sid}-pg{i}', {{x: {40 * (i + 1)}, opacity: 0}}, {{x: 0, opacity: .07, duration: 3, ease: 'sine.out'}}, {1 + i * .4});" for i in range(3))
-    elif motif == "pixelgrid":
-        cells = "".join(f'<div class="{sid}-px" style="left:{1100 + (i % 12) * 44}px;top:{220 + (i // 12) * 44}px"></div>' for i in range(12 * 14))
-        css = f""".{sid}-px {{ position: absolute; width: 36px; height: 36px; background: {PAPER}; opacity: 0; }}
-#{sid}-doc {{ position: absolute; left: 1100px; top: 220px; width: 520px; height: 612px; border: 2px solid {P3}; opacity: 0;
-  background: repeating-linear-gradient(180deg, transparent 0 30px, {P3} 30px 32px) 40px 60px / 440px 500px no-repeat; }}"""
-        body = f'<div id="{sid}-grid">{cells}</div><div id="{sid}-doc"></div>'
-        js = (f"tl.fromTo('.{sid}-px', {{opacity: 0}}, {{opacity: .09, duration: .4, stagger: {{each: .012, from: 'random'}}}}, 1);"
-              f"tl.to('.{sid}-px', {{opacity: 0, duration: 1, stagger: {{each: .006, from: 'center'}}}}, 4.2);"
-              f"tl.fromTo('#{sid}-doc', {{opacity: 0}}, {{opacity: 1, duration: 1.4}}, 4.6);")
-    elif motif == "streetgrid":
-        lines = "".join(f'<line x1="{-400 + i * 90}" y1="-200" x2="{-400 + i * 90 + 600}" y2="1300"/>' for i in range(30))
-        lines += "".join(f'<line x1="-400" y1="{-200 + i * 120}" x2="2400" y2="{-200 + i * 120 - 1500}"/>' for i in range(30))
-        css = f"#{sid}-grid line {{ stroke: {P3}; stroke-width: 1; }}"
-        body = f'<svg id="{sid}-grid" class="abs" width="1920" height="1080" style="left:0;top:0;opacity:0">{lines}</svg>'
-        js = f"tl.fromTo('#{sid}-grid', {{opacity: 0, scale: 1.08}}, {{opacity: .5, scale: 1, duration: 5, ease: 'sine.out'}}, .8);"
-    else:  # columns
-        cols = "".join(f'<div class="{sid}-col" style="left:{1040 + c * 150}px;top:{200 + (c % 2) * 40}px;height:{560 - (c % 3) * 80}px"></div>' for c in range(5))
-        tvs = "".join(f'<div class="{sid}-tv" style="left:{1180 + k * 160}px;top:{300 + k * 110}px"></div>' for k in range(2))
-        css = f""".{sid}-col {{ position: absolute; width: 120px; opacity: .08;
-  background: repeating-linear-gradient(180deg, {PAPER} 0 6px, transparent 6px 16px); }}
-.{sid}-tv {{ position: absolute; width: 360px; height: 270px; border: 2px solid {P3}; border-radius: 18px; }}"""
-        body = cols + tvs
-        js = (f"tl.fromTo('.{sid}-col', {{opacity: 0, y: 40}}, {{opacity: .08, y: 0, duration: 2, stagger: .2}}, .8);"
-              f"tl.fromTo('.{sid}-tv', {{opacity: 0}}, {{opacity: 1, duration: 1.5, stagger: .4}}, 1.6);")
-    return css, body, js
 
+# ---------------------------------------------------------------- chapter card
 
 def card(sid, dur, p, ctx, xfade=0.5):
-    mcss, mbody, mjs = _motif(sid, p.get("motif", "filmstrip"), dur)
+    title = p["title"].upper()
+    size = int(min(300, 1560 / (0.52 * max(4, len(title)))))
     css = f"""
-#{sid}-w {{ background: radial-gradient(ellipse 80% 70% at 60% 50%, #13171a 0%, {OBS} 70%); }}
-#{sid}-num {{ position: absolute; right: 120px; top: 150px; font: 900 620px/1 'Inter', sans-serif; color: {PAPER};
-  letter-spacing: -.04em; opacity: 0; }}
-#{sid}-txt {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 192px 540px; }}
-#{sid}-chap {{ position: absolute; left: 192px; top: 352px; font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .6em; color: {P2}; }}
-#{sid}-title {{ position: absolute; left: 186px; top: 392px; font: 400 132px/1.1 'Playfair Display', serif; color: {PAPER};
+#{sid}-w {{ background: radial-gradient(ellipse 60% 70% at 28% 44%, #2b2621 0%, #141516 52%, {OBS} 100%); }}
+#{sid}-num {{ position: absolute; right: 60px; top: 40px; font: 700 1000px/.82 'Oswald', sans-serif; color: transparent;
+  -webkit-text-stroke: 2px rgba(236,230,218,.08); opacity: 0; }}
+#{sid}-txt {{ position: absolute; left: 150px; top: 0; height: 1080px; display: flex; flex-direction: column; justify-content: center;
+  transform-origin: 0 50%; }}
+#{sid}-chap {{ display: flex; align-items: center; gap: 26px; font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .3em; color: {AMBER}; }}
+#{sid}-rule {{ width: 90px; height: 3px; background: {RED}; transform-origin: 0 50%; }}
+#{sid}-title {{ font: 700 {size}px/.92 'Oswald', sans-serif; letter-spacing: .005em; color: #efe8dc; margin-top: 22px;
   white-space: nowrap; clip-path: inset(0 100% 0 0); }}
-#{sid}-sub {{ position: absolute; left: 192px; top: 560px; font: 400 40px 'Inter', sans-serif; color: {P2}; }}
-#{sid}-place {{ position: absolute; left: 192px; top: 640px; font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .14em; color: {RED}; }}
-{mcss}"""
+#{sid}-sub {{ font: 500 58px 'Oswald', sans-serif; letter-spacing: .14em; color: {PAPER}; text-transform: uppercase; margin-top: 18px; }}
+#{sid}-place {{ font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .2em; color: #948c80; margin-top: 44px; }}"""
     body = f"""
-      {mbody}
+      {light_beam(sid)}
       <div id="{sid}-num">{esc(p['num'])}</div>
       <div id="{sid}-txt">
-        <div id="{sid}-chap">{esc(p['chapter'])}</div>
-        <div id="{sid}-title">{esc(p['title'])}</div>
+        <div id="{sid}-chap"><div id="{sid}-rule"></div>{esc(p['chapter'])}</div>
+        <div id="{sid}-title">{esc(title)}</div>
         <div id="{sid}-sub">{esc(p['sub'])}</div>
-        <div id="{sid}-place">{esc(p['place'])}</div>
+        <div id="{sid}-place">{esc(p['place'].replace(' / ', ' · '))}</div>
       </div>"""
     js = f"""
-      {mjs}
-      tl.fromTo('#{sid}-num', {{opacity: 0, y: 40}}, {{opacity: .12, y: 0, duration: 1.5, ease: 'sine.out'}}, 1.5);
-      tl.fromTo('#{sid}-chap', {{opacity: 0, x: -14}}, {{opacity: 1, x: 0, duration: 1, ease: 'power3.out'}}, 3);
-      tl.fromTo('#{sid}-title', {{clipPath: 'inset(0 100% 0 0)'}}, {{clipPath: 'inset(0 0% 0 0)', duration: 1.5, ease: 'power3.inOut'}}, 4);
-      {fade_in(f'#{sid}-sub', 5.5)}
-      {fade_in(f'#{sid}-place', 5.8)}
-      tl.fromTo('#{sid}-txt', {{scale: 1}}, {{scale: 1.03, duration: D - 5.5, ease: 'sine.inOut'}}, 5.5);
-      tl.to('#{sid}-w', {{opacity: 0, duration: 1.4, ease: 'power2.in'}}, Math.max(7.5, D - 1.5));"""
-    return scene(sid, dur, css, body, js, xfade=1.5 if xfade else 0)
+      tl.fromTo('#{sid}-beam', {{x: -260, opacity: 0}}, {{x: 140, opacity: 1, duration: D, ease: 'sine.inOut'}}, 0);
+      tl.fromTo('#{sid}-num', {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: 2.2, ease: 'sine.out'}}, .8);
+      tl.fromTo('#{sid}-rule', {{scaleX: 0}}, {{scaleX: 1, duration: .8, ease: 'power3.out'}}, 1.6);
+      tl.fromTo('#{sid}-chap', {{opacity: 0}}, {{opacity: 1, duration: .8, ease: 'sine.out'}}, 1.6);
+      tl.fromTo('#{sid}-title', {{clipPath: 'inset(0 100% 0 0)'}}, {{clipPath: 'inset(0 0% 0 0)', duration: 1.3, ease: 'power3.inOut'}}, 2.3);
+      {fade_in(f'#{sid}-sub', 3.4, .9, 16)}
+      {fade_in(f'#{sid}-place', 3.8, .9, 16)}
+      tl.fromTo('#{sid}-txt', {{scale: 1}}, {{scale: 1.035, duration: D, ease: 'sine.inOut'}}, 0);
+      tl.to('#{sid}-w', {{opacity: 0, duration: 1.2, ease: 'power2.in'}}, Math.max(6.5, D - 1.3));"""
+    return scene(sid, dur, css, body, js, xfade=1.2 if xfade else 0, band=False)
 
 
-# ---------------------------------------------------------------- MG02 court pages
+# ---------------------------------------------------------------- court pages
 
-FOCUS_Y = 470     # where a lit passage sits on screen: clear of the label band
-MAX_LIT_H = 520   # tallest lit area held in one framing (px); lights further apart get a pan between them
+FOCUS_Y = 520     # where a lit passage sits on screen: between the label and the subtitles
+MAX_LIT_H = 500   # tallest lit area held in one framing (px); lights further apart get a pan between them
 PAN = 1.4         # seconds for the camera to travel between two lit passages
+TILT = "perspective(2600px) rotateX(7deg) rotateZ(-1.6deg)"  # the page lies on a desk, not flat to the lens
 
 
 def _union(rects):
@@ -196,17 +269,18 @@ def _union(rects):
 def _framing(rects, aspect):
     """Page width (px) and focal point (page fractions) that frame these rects."""
     x0, y0, x1, y1 = _union(rects)
-    pw = 1920 / min(0.95, max(0.5, (x1 - x0) * 1.5))
-    pw = max(1300, min(2700, pw))
+    pw = 1920 / min(0.92, max(0.5, (x1 - x0) * 1.45))
+    pw = max(1400, min(2700, pw))
     if (y1 - y0) * pw / aspect > MAX_LIT_H:
-        pw = max(1300, MAX_LIT_H * aspect / (y1 - y0))
+        pw = max(1400, MAX_LIT_H * aspect / (y1 - y0))
     return pw, (x0 + x1) / 2, (y0 + y1) / 2
 
 
 def doc(sid, dur, p, ctx, xfade=0.5):
-    """A court page. Lights are phrases on the page ("light": ["...", {"t": "...", "at": <cue>}]).
-    isolate: everything but the lights is covered from the first frame (pages with violent detail);
-    highlight: the rest of the page dims; reading: a light dim; sweep: the page is lit left to right."""
+    """A court page on a desk under a lamp. Lights are phrases on the page ("light": ["...", {"t": "...", "at": <cue>}]),
+    marked with a highlighter as the narration reaches them.
+    isolate: only the lights can be read, from the first frame (pages with violent detail: see smeared());
+    highlight: the rest of the page sits in shadow; reading: a light shadow; sweep: the lamp moves across the page."""
     mode, page, tag = p.get("mode", "highlight"), p.get("page", 1), p.get("tag", "")
     lights = [x if isinstance(x, dict) else {"t": x} for x in p.get("light", [])]
     probe = ctx.page(p["src"], page, [x["t"] for x in lights], view_px=1600)
@@ -226,6 +300,7 @@ def doc(sid, dur, p, ctx, xfade=0.5):
     pw0 = max(g[0] for g in groups)
     ph0 = pw0 / aspect
     info = ctx.page(p["src"], page, [x["t"] for x in lights], view_px=pw0)
+    png = smeared(ctx, info, allr) if mode == "isolate" else info["png"]
     starts = []
     for gi, g in enumerate(groups):
         given = [lights[k]["at"] for k in g[3] if isinstance(lights[k].get("at"), (int, float))]
@@ -237,33 +312,42 @@ def doc(sid, dur, p, ctx, xfade=0.5):
 
     pad_x, pad_y = 0.006, 0.0045
     holes = "".join(f"M{r[0] - pad_x:.4f} {r[1] - pad_y:.4f}h{r[2] + 2 * pad_x:.4f}v{r[3] + 2 * pad_y:.4f}h{-(r[2] + 2 * pad_x):.4f}Z" for r in allr)
-    rules, rule_js = [], []
+    marks, mark_js = [], []
     for k, x in enumerate(lights):
         gi = next(i for i, g in enumerate(groups) if k in g[3])
-        t0 = starts[gi] + (PAN if gi else 0) + .7
+        t0 = x["at"] if isinstance(x.get("at"), (int, float)) else starts[gi] + (PAN if gi else 0) + .6
         for j, r in enumerate(R[x["t"]]):
-            rid = f"{sid}-r{k}-{j}"
-            rules.append(f'<div id="{rid}" class="abs" style="left:{r[0] * pw0:.1f}px;top:{(r[1] + r[3] + .004) * ph0:.1f}px;'
-                         f'width:{r[2] * pw0:.1f}px;height:{max(3, 4 * pw0 / 2400):.1f}px;background:{RED};transform-origin:0 50%"></div>')
-            rule_js.append(f"tl.fromTo('#{rid}', {{scaleX: 0}}, {{scaleX: 1, duration: .6, ease: 'power3.out'}}, {t0 + .3 * j:.2f});")
+            mid = f"{sid}-m{k}-{j}"
+            marks.append(f'<div id="{mid}" class="abs {sid}-hl" style="left:{(r[0] - .002) * pw0:.1f}px;top:{(r[1] - .003) * ph0:.1f}px;'
+                         f'width:{(r[2] + .004) * pw0:.1f}px;height:{(r[3] + .006) * ph0:.1f}px"></div>')
+            mark_js.append(f"tl.fromTo('#{mid}', {{scaleX: 0}}, {{scaleX: 1, duration: {min(.9, .25 + r[2] * 1.2):.2f}, ease: 'power2.inOut'}}, {t0 + .35 * j:.2f});")
     css = f"""
+#{sid}-w {{ background: radial-gradient(ellipse 60% 55% at 50% 50%, #2a2520 0%, #141312 55%, {OBS} 100%); }}
+#{sid}-stage {{ position: absolute; inset: 0; transform: {TILT}; transform-origin: 960px {FOCUS_Y}px; }}
 #{sid}-cam {{ position: absolute; left: 0; top: 0; width: {pw0:.1f}px; height: {ph0:.1f}px; overflow: hidden;
-  transform-origin: 0 0; box-shadow: 0 40px 120px rgba(0,0,0,.7); }}
-#{sid}-tint {{ position: absolute; inset: 0; background: {PAPER}; mix-blend-mode: multiply; }}
+  transform-origin: 0 0; box-shadow: 0 50px 110px rgba(0,0,0,.75), 0 4px 12px rgba(0,0,0,.5); }}
+#{sid}-tint {{ position: absolute; inset: 0; background: #f1e8d6; mix-blend-mode: multiply; }}
+.{sid}-hl {{ background: rgba(240,184,40,.58); mix-blend-mode: multiply; border-radius: 4px; transform-origin: 0 50%; }}
 #{sid}-sweep {{ position: absolute; top: 0; left: {-pw0:.1f}px; width: {2 * pw0:.1f}px; height: 100%;
-  background: linear-gradient(90deg, rgba(21,25,27,0) 0%, rgba(21,25,27,0) 44%, rgba(21,25,27,.96) 56%, rgba(21,25,27,.96) 100%); }}"""
+  background: linear-gradient(90deg, rgba(11,10,9,0) 0%, rgba(11,10,9,0) 44%, rgba(11,10,9,.9) 56%, rgba(11,10,9,.9) 100%); }}
+#{sid}-lamp {{ position: absolute; inset: 0; background: radial-gradient(ellipse 52% 36% at 50% {FOCUS_Y / 10.8:.1f}%,
+  rgba(255,214,160,.06) 0%, rgba(10,8,6,.22) 48%, rgba(6,6,6,.84) 100%); }}"""
     sweep = f'<div id="{sid}-sweep"></div>' if mode == "sweep" else ""
+    mask = (f'<svg id="{sid}-mask" class="abs" style="left:0;top:0" width="{pw0:.1f}" height="{ph0:.1f}" viewBox="0 0 1 1" '
+            f'preserveAspectRatio="none"><path fill="{INK}" fill-rule="evenodd" d="M0 0H1V1H0Z{holes}"/></svg>') if mode != "isolate" else ""
     body = f"""
-      <div id="{sid}-cam" data-layout-allow-overflow>
-        <img id="{sid}-pg" src="{info['png']}" class="abs" style="left:0;top:0;width:100%;height:100%" alt="">
-        <div id="{sid}-tint"></div>
-        <svg id="{sid}-mask" class="abs" style="left:0;top:0" width="{pw0:.1f}" height="{ph0:.1f}" viewBox="0 0 1 1" preserveAspectRatio="none">
-          <path fill="{MASK}" fill-rule="evenodd" d="M0 0H1V1H0Z{holes}"/></svg>
-        {''.join(rules)}{sweep}
+      <div id="{sid}-stage" data-layout-allow-overflow>
+        <div id="{sid}-cam" data-layout-allow-overflow>
+          <img id="{sid}-pg" src="{png}" class="abs" style="left:0;top:0;width:100%;height:100%" alt="">
+          <div id="{sid}-tint"></div>
+          {mask}
+          {''.join(marks)}{sweep}
+        </div>
       </div>
-      <div class="band"></div>
-      <div id="{sid}-lbl" class="lbl">{esc(tag)}</div>"""
-    js = [fade_in(f"#{sid}-lbl", 0.5, 0.6, 0)]
+      <div id="{sid}-lamp"></div>
+      <div class="top deep"></div>
+      {label(sid, tag)}"""
+    js = [label_js(sid, .4)]
     for gi, g in enumerate(groups):
         end = starts[gi + 1] if gi + 1 < len(groups) else dur
         if gi == 0:
@@ -272,37 +356,42 @@ def doc(sid, dur, p, ctx, xfade=0.5):
             prev = groups[gi - 1]
             js.append(f"tl.fromTo('#{sid}-cam', {{{pose(prev, 1)}}}, {{{pose(g, .95)}, duration: {PAN}, ease: 'sine.inOut', immediateRender: false}}, {starts[gi]:.2f});")
             js.append(f"tl.fromTo('#{sid}-cam', {{{pose(g, .95)}}}, {{{pose(g, 1)}, duration: {max(.5, end - starts[gi] - PAN):.2f}, ease: 'sine.inOut', immediateRender: false}}, {starts[gi] + PAN:.2f});")
-    op = {"isolate": 1, "highlight": .58, "reading": .25, "sweep": 0}[mode]
-    if mode == "isolate":
-        js.append(f"tl.set('#{sid}-mask', {{opacity: {op}}}, 0);")
-    elif op:
+    op = {"isolate": 0, "highlight": .5, "reading": .22, "sweep": 0}[mode]
+    if op:
         js.append(f"tl.fromTo('#{sid}-mask', {{opacity: 0}}, {{opacity: {op}, duration: .8, ease: 'power2.inOut'}}, .6);")
-    else:
+    elif mode != "isolate":
         js.append(f"tl.set('#{sid}-mask', {{opacity: 0}}, 0);")
-    js += rule_js
+    js += mark_js
     if mode == "sweep":
         js.append(f"tl.fromTo('#{sid}-sweep', {{x: 0}}, {{x: {pw0 * 1.1:.1f}, duration: Math.max(1.5, D - .5), ease: 'sine.inOut'}}, 0);")
     return scene(sid, dur, css, body, "\n".join("      " + j for j in js), xfade)
 
 
+def _desk_page(sid, k, info, x, y, w, h, rot, extra=""):
+    return (f'<div id="{sid}-p{k}" class="abs" style="left:{x:.1f}px;top:{y:.1f}px;width:{w:.1f}px;height:{h:.1f}px;'
+            f'transform:rotate({rot}deg);box-shadow:0 40px 90px rgba(0,0,0,.75),0 3px 10px rgba(0,0,0,.5)">'
+            f'<img src="{info["png"]}" class="abs" style="left:0;top:0;width:100%;height:100%" alt="">'
+            f'<div class="abs" style="inset:0;background:#f1e8d6;mix-blend-mode:multiply"></div>{extra}</div>')
+
+
 def docpair(sid, dur, p, ctx, xfade=0.5):
-    pages = []
+    pages, js = [], []
     for k, pg in enumerate(p["pages"]):
         info = ctx.page(pg["src"], pg.get("page", 1), [], view_px=760)
         if not info:
             return placeholder(sid, dur, f"{pg['src']} not yet obtained", "", xfade)
-        h = 800
+        h = 690
         w = h * info["aspect"]
-        x = 960 + (k - .5) * (w + 90) - w / 2
-        pages.append(f"""
-      <div id="{sid}-p{k}" class="abs" style="left:{x:.1f}px;top:110px;width:{w:.1f}px;height:{h}px;box-shadow:0 30px 90px rgba(0,0,0,.7)">
-        <img src="{info['png']}" class="abs" style="left:0;top:0;width:100%;height:100%" alt="">
-        <div class="abs" style="inset:0;background:{PAPER};mix-blend-mode:multiply"></div></div>
-      <div id="{sid}-t{k}" class="abs mono" style="left:{x:.1f}px;top:930px;width:{w:.1f}px;text-align:center;font-size:28px;color:{P2}">{esc(pg.get('tag', ''))}</div>""")
-    js = "\n".join(f"      tl.fromTo('#{sid}-p{k}', {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: 1.2, ease: 'power3.out'}}, {.3 + k * .5});"
-                   f"\n      {fade_in(f'#{sid}-t{k}', 1 + k * .5, .6, 0)}" for k in range(len(pages)))
-    js += f"\n      tl.fromTo('#{sid}-w', {{scale: 1}}, {{scale: 1.03, duration: D, ease: 'sine.inOut'}}, 0);"
-    return scene(sid, dur, "", "".join(pages), js, xfade)
+        x = 960 + (k - .5) * (w + 120) - w / 2
+        pages.append(_desk_page(sid, k, info, x, 205, w, h, -1.8 + 3.2 * k))
+        pages.append(f'<div id="{sid}-t{k}" class="abs" style="left:{x:.1f}px;top:128px;width:{w:.1f}px;text-align:center;'
+                     f'font:500 28px \'IBM Plex Mono\',monospace;letter-spacing:.2em;color:{AMBER}">{esc(pg.get("tag", ""))}</div>')
+        js.append(f"tl.fromTo('#{sid}-p{k}', {{opacity: 0, y: 40}}, {{opacity: 1, y: 0, duration: 1.2, ease: 'power3.out'}}, {.3 + k * .6});")
+        js.append(fade_in(f"#{sid}-t{k}", .9 + k * .6, .6, 0))
+    css = f"""#{sid}-lamp {{ position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(255,214,160,.04), rgba(6,6,6,.55) 100%); }}"""
+    js.append(f"tl.fromTo('#{sid}-desk', {{scale: 1}}, {{scale: 1.035, duration: D, ease: 'sine.inOut'}}, 0);")
+    body = f'<div id="{sid}-desk" class="abs" style="inset:0">{"".join(pages)}</div><div id="{sid}-lamp"></div>'
+    return scene(sid, dur, css, body, "\n".join("      " + j for j in js), xfade)
 
 
 def docstack(sid, dur, p, ctx, xfade=0.5):
@@ -310,92 +399,101 @@ def docstack(sid, dur, p, ctx, xfade=0.5):
     for k, (src, page) in enumerate(p["pages"]):
         info = ctx.page(src, page, [], view_px=700)
         if not info:
-            items.append(f'<div id="{sid}-p{k}" class="abs mono" style="left:{560 + k * 260}px;top:300px;width:420px;height:540px;border:1px solid {P3};color:{P3};font-size:18px;padding:24px">{esc(src)} pending</div>')
+            items.append(f'<div id="{sid}-p{k}" class="abs mono" style="left:{560 + k * 260}px;top:300px;width:420px;height:540px;border:1px solid {P3};color:{P2};font-size:28px;padding:24px">{esc(src)} pending</div>')
             continue
-        h = 760
+        h = 700
         w = h * info["aspect"]
-        items.append(f"""<div id="{sid}-p{k}" class="abs" style="left:{420 + k * 300:.0f}px;top:{160 + k * 30}px;width:{w:.0f}px;height:{h}px;box-shadow:0 30px 90px rgba(0,0,0,.75)">
-        <img src="{info['png']}" class="abs" style="left:0;top:0;width:100%;height:100%" alt="">
-        <div class="abs" style="inset:0;background:{PAPER};mix-blend-mode:multiply"></div></div>""")
-    js = "\n".join(f"      tl.fromTo('#{sid}-p{k}', {{opacity: 0, x: {-60 - k * 20}, rotation: {-4 + k * 3}}}, {{opacity: {.55 + .15 * k}, x: 0, rotation: {-2 + k * 2}, duration: 2.2, ease: 'sine.out'}}, {.4 + k * .7});" for k in range(len(items)))
-    js += f"\n      tl.fromTo('#{sid}-w', {{scale: 1.04}}, {{scale: 1, duration: D, ease: 'sine.inOut'}}, 0);"
-    return scene(sid, dur, "", "\n      ".join(items), js, xfade)
+        items.append(_desk_page(sid, k, info, 420 + k * 300, 170 + k * 30, w, h, -3 + k * 2.5))
+    js = "\n".join(f"      tl.fromTo('#{sid}-p{k}', {{opacity: 0, x: {-60 - k * 20}}}, {{opacity: {.6 + .15 * k}, x: 0, duration: 2.2, ease: 'sine.out'}}, {.4 + k * .7});" for k in range(len(items)))
+    js += f"\n      tl.fromTo('#{sid}-desk', {{scale: 1.04}}, {{scale: 1, duration: D, ease: 'sine.inOut'}}, 0);"
+    css = f"""#{sid}-lamp {{ position: absolute; inset: 0; background: radial-gradient(ellipse 55% 50% at 50% 50%, rgba(255,214,160,.04), rgba(6,6,6,.6) 100%); }}"""
+    return scene(sid, dur, css, f'<div id="{sid}-desk" class="abs" style="inset:0">{"".join(items)}</div><div id="{sid}-lamp"></div>', js, xfade)
 
 
 def doctext(sid, dur, p, ctx, xfade=0.5):
     """Court-authored text typeset on paper, for opinions we hold as text (D07, D08 from the Caselaw Access Project)."""
     passage = p.get("passage", "")
-    css = f"""#{sid}-sheet {{ position: absolute; left: 360px; top: 150px; width: 1200px; height: 760px; background: {PAPER};
-  box-shadow: 0 40px 120px rgba(0,0,0,.7); padding: 90px 110px; }}
-#{sid}-body {{ font: 400 40px/1.5 'EB Garamond', serif; color: #1d2022; }}
-#{sid}-date {{ font: 400 22px 'IBM Plex Mono', monospace; color: #555; letter-spacing: .08em; margin-bottom: 40px; }}"""
+    css = f"""#{sid}-sheet {{ position: absolute; left: 380px; top: 250px; width: 1160px; height: 640px; background: #efe8da;
+  transform: {TILT}; box-shadow: 0 50px 110px rgba(0,0,0,.75); padding: 70px 100px; }}
+#{sid}-body {{ font: 400 40px/1.5 'Liberation Serif', 'DejaVu Serif', serif; color: #1d1b19; }}
+#{sid}-date {{ font: 500 28px 'IBM Plex Mono', monospace; color: #6a6258; letter-spacing: .1em; margin-bottom: 34px; }}
+#{sid}-lamp {{ position: absolute; inset: 0; background: radial-gradient(ellipse 55% 45% at 50% 55%, rgba(255,214,160,.05), rgba(6,6,6,.6) 100%); }}"""
     body = f"""<div id="{sid}-sheet"><div id="{sid}-date">{esc(p.get('date', ''))}</div><div id="{sid}-body">{esc(passage)}</div></div>
-      <div class="band"></div><div id="{sid}-lbl" class="lbl">{esc(p.get('tag', ''))}</div>"""
-    js = (f"tl.fromTo('#{sid}-sheet', {{scale: .96, opacity: 0}}, {{scale: 1, opacity: 1, duration: 1.4, ease: 'power3.out'}}, .2);\n"
-          f"      {fade_in(f'#{sid}-lbl', .6, .6, 0)}")
+      <div id="{sid}-lamp"></div><div class="top deep"></div>{label(sid, p.get('tag', ''))}"""
+    js = (f"tl.fromTo('#{sid}-sheet', {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: 1.4, ease: 'power3.out'}}, .2);\n"
+          f"      {label_js(sid, .6)}")
     return scene(sid, dur, css, body, js, xfade)
 
 
 # ---------------------------------------------------------------- type
 
 ROLE = {
-    "maintitle": f"font: 400 112px/1.1 'Playfair Display', serif; color: {PAPER};",
-    "title": f"font: 400 88px/1.15 'Playfair Display', serif; color: {PAPER};",
-    "subtitle": f"font: 400 32px 'Inter', sans-serif; color: {P2};",
-    "heading": f"font: 700 58px 'Inter', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: {PAPER};",
-    "date": f"font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: {P2};",
-    "body": f"font: 400 34px/1.4 'Inter', sans-serif; color: {P2};",
-    "name": f"font: 400 84px/1.15 'Playfair Display', serif; color: {PAPER};",
-    "number": f"font: 400 230px/1 'IBM Plex Mono', monospace; color: {PAPER}; letter-spacing: .02em;",
-    "quote": f"font: italic 400 50px/1.35 'Playfair Display', serif; color: {PAPER};",
-    "footer": f"font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .08em; color: {P2};",
-    "small": f"font: 400 24px/1.5 'Inter', sans-serif; color: {P2};",
-    "logo": f"font: 900 40px 'Inter', sans-serif; letter-spacing: .45em; color: {PAPER};",
+    "maintitle": f"font: 700 170px/.95 'Oswald', sans-serif; text-transform: uppercase; color: {PAPER};",
+    "title": f"font: 600 104px/1.02 'Oswald', sans-serif; text-transform: uppercase; color: {PAPER};",
+    "subtitle": f"font: 500 42px 'Oswald', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: {P2};",
+    "heading": f"font: 600 64px 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: {PAPER};",
+    "date": f"font: 500 30px 'IBM Plex Mono', monospace; letter-spacing: .26em; text-transform: uppercase; color: {AMBER};",
+    "body": f"font: 400 36px/1.42 'Inter', sans-serif; color: {P2};",
+    "name": f"font: 400 96px/1.1 'Oswald', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: {PAPER};",
+    "number": f"font: 700 280px/1 'Oswald', sans-serif; color: {PAPER};",
+    "quote": f"font: 500 52px/1.32 'Inter', sans-serif; color: {PAPER};",
+    "footer": f"font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .1em; color: {P2};",
+    "small": f"font: 400 28px/1.5 'Inter', sans-serif; color: {P2};",
+    "logo": f"font: 700 44px 'Oswald', sans-serif; letter-spacing: .42em; color: {PAPER};",
 }
 
 
 def type(sid, dur, p, ctx, xfade=0.5):  # noqa: A001 (template name from the shot list)
     lines, layout = p.get("lines", []), p.get("layout", "title")
-    align = "left" if layout == "left" else "center"
-    box = ("left:192px;top:0;width:1536px;height:1080px;justify-content:center;align-items:flex-start"
-           if layout == "left" else "left:192px;top:0;width:1536px;height:1080px;justify-content:center;align-items:center")
-    css = f"""#{sid}-col {{ position: absolute; {box.replace(';', '; ')}; display: flex; flex-direction: column; gap: 26px; text-align: {align}; }}"""
-    if layout == "screen":
-        css += f"""#{sid}-scr {{ position: absolute; left: 260px; top: 170px; width: 1400px; height: 700px;
-  background: radial-gradient(ellipse at 50% 40%, rgba(228,224,215,.10), rgba(228,224,215,.03) 70%); border: 1px solid {P3}; }}"""
+    align = "left" if layout in ("left", "screen") else "center"
+    if layout in ("left", "screen"):
+        box = "left:150px;top:0;width:1620px;height:1080px;justify-content:center;align-items:flex-start"
+    else:
+        box = "left:192px;top:0;width:1536px;height:1080px;justify-content:center;align-items:center"
+    css = f"""#{sid}-col {{ position: absolute; {box.replace(';', '; ')}; display: flex; flex-direction: column; gap: 24px; text-align: {align}; transform-origin: {'0 50%' if align == 'left' else '50% 50%'}; }}"""
     if layout == "memorial-pair":
         css = f"#{sid}-col {{ position: absolute; left: 192px; top: 0; width: 1536px; height: 1080px; display: flex; justify-content: space-around; align-items: center; }}"
     if layout == "layers":
         css = f"#{sid}-col {{ position: absolute; inset: 0; }}"
+    if layout in ("memorial", "memorial-pair"):
+        css += f"\n#{sid}-w {{ background: radial-gradient(ellipse 50% 45% at 50% 50%, #1f1c19 0%, #0d0d0d 60%, {OBS} 100%); }}"
+        css += f"\n#{sid}-rule {{ width: 120px; height: 2px; background: {AMBER}; opacity: .8; margin: 0 auto; transform-origin: 50% 50%; }}"
     items = []
     for i, ln in enumerate(lines):
-        style = ROLE.get(ln.get("role", "body"), ROLE["body"])
+        role = ln.get("role", "body")
+        style = ROLE.get(role, ROLE["body"])
+        if layout == "screen" and role == "heading":
+            style = "font: 700 220px/.9 'Oswald', sans-serif; text-transform: uppercase; color: #efe8dc;"
         pos = ""
         if layout == "layers":
             pos = f"position:absolute;left:{300 + i * 380}px;top:{300 + i * 170}px;opacity:0;"
+        if layout in ("memorial", "memorial-pair") and i == 1 and role != "name":
+            items.append(f'<div id="{sid}-rule"></div>')
         items.append(f'<div id="{sid}-l{i}" style="{pos}{style}">{esc(ln["t"])}</div>')
-    scr = f'<div id="{sid}-scr"></div>' if layout == "screen" else ""
-    body = f"{scr}<div id=\"{sid}-col\">{''.join(items)}</div>"
+    extra = light_beam(sid) if layout in ("screen", "title", "quote", "number") else ""
+    body = f"{extra}<div id=\"{sid}-col\">{''.join(items)}</div>"
     js = []
-    if layout == "screen":
-        js.append(f"tl.fromTo('#{sid}-scr', {{opacity: 0}}, {{opacity: 1, duration: 1.2, ease: 'sine.out'}}, .2);")
+    if extra:
+        js.append(f"tl.fromTo('#{sid}-beam', {{x: -200, opacity: 0}}, {{x: 120, opacity: 1, duration: D, ease: 'sine.inOut'}}, 0);")
     slow = layout in ("memorial", "memorial-pair", "credits")
     for i, ln in enumerate(lines):
-        at = (.6 if slow else .3) + i * (.8 if slow else .25)
+        at = (.6 if slow else .3) + i * (.9 if slow else .3)
         if layout == "layers":
             js.append(f"tl.fromTo('#{sid}-l{i}', {{opacity: 0, x: -40}}, {{opacity: {1 - i * .2}, x: 0, duration: 1.2, ease: 'power3.out'}}, {.4 + i * 1.1});")
         else:
-            js.append(fade_in(f"#{sid}-l{i}", at, 1.6 if slow else .9, 0 if slow else 24))
+            js.append(fade_in(f"#{sid}-l{i}", at, 1.8 if slow else .9, 0 if slow else 24))
+    if layout in ("memorial", "memorial-pair") and len(lines) > 1:
+        js.append(f"tl.fromTo('#{sid}-rule', {{scaleX: 0}}, {{scaleX: 1, duration: 1.2, ease: 'power2.inOut'}}, 1.2);")
     fo = p.get("fadeout")
     if fo:
         targets = [f"#{sid}-l{i}" for i, ln in enumerate(lines) if not ln.get("keep")] if fo == "name" else [f"#{sid}-col"]
-        js.append(f"tl.to({json.dumps(targets)}, {{opacity: 0, duration: 2, ease: 'sine.inOut'}}, Math.max(1, D - 2.4));")
-    if layout in ("title", "memorial", "quote", "number", "screen"):
-        js.append(f"tl.fromTo('#{sid}-col', {{scale: 1}}, {{scale: 1.025, duration: D, ease: 'sine.inOut'}}, 0);")
+        js.append(f"tl.to({json.dumps(targets)}, {{opacity: 0, duration: 2.4, ease: 'sine.inOut'}}, Math.max(1, D - 2.8));")
+    if layout in ("title", "memorial", "quote", "number", "screen", "left"):
+        js.append(f"tl.fromTo('#{sid}-col', {{scale: 1}}, {{scale: 1.03, duration: D, ease: 'sine.inOut'}}, 0);")
     return scene(sid, dur, css, body, "\n".join("      " + j for j in js), xfade)
 
 
-# ---------------------------------------------------------------- MG03 timeline
+# ---------------------------------------------------------------- timeline
 
 def timeline(sid, dur, p, ctx, xfade=0.5):
     ev = p["events"]
@@ -405,28 +503,32 @@ def timeline(sid, dur, p, ctx, xfade=0.5):
         xs = [520 + (v - lo) / (hi - lo or 1) * 880 for v in p["space"]]
     else:
         xs = [192 + 1536 * (i + .5) / n for i in range(n)]
-    css = f"""#{sid}-line {{ position: absolute; left: 192px; top: 539px; width: 1536px; height: 2px; background: {P3}; transform-origin: 0 50%; }}
-.{sid}-tick {{ position: absolute; top: 527px; width: 2px; height: 26px; background: {PAPER}; }}
-.{sid}-date {{ position: absolute; top: 452px; width: 420px; text-align: center; font: 400 32px 'IBM Plex Mono', monospace; letter-spacing: .1em; color: {PAPER}; }}
-.{sid}-txt {{ position: absolute; top: 580px; width: 420px; text-align: center; font: 400 30px/1.35 'Inter', sans-serif; color: {P2}; }}
-.{sid}-dot {{ position: absolute; top: 531px; width: 18px; height: 18px; border-radius: 50%; background: {RED}; }}"""
-    body = [f'<div id="{sid}-line"></div>']
+    css = f"""#{sid}-line {{ position: absolute; left: 150px; top: 539px; width: 1620px; height: 2px; background: rgba(236,230,218,.3); transform-origin: 0 50%; }}
+.{sid}-tick {{ position: absolute; top: 525px; width: 2px; height: 30px; background: {PAPER}; }}
+.{sid}-date {{ position: absolute; top: 420px; width: 440px; text-align: center; font: 600 64px/1 'Oswald', sans-serif; letter-spacing: .04em; color: {PAPER}; }}
+.{sid}-txt {{ position: absolute; top: 590px; width: 440px; text-align: center; font: 400 32px/1.35 'Inter', sans-serif; color: {P2}; }}
+.{sid}-dot {{ position: absolute; top: 529px; width: 22px; height: 22px; border-radius: 50%; background: {AMBER}; box-shadow: 0 0 24px {AMBER}; }}
+.{sid}-lit .{sid}-date {{ color: {AMBER}; }}"""
+    body = [light_beam(sid, 30, 112, .05), f'<div id="{sid}-line"></div>']
     js = [f"tl.fromTo('#{sid}-line', {{scaleX: 0}}, {{scaleX: 1, duration: 1.1, ease: 'power2.inOut'}}, .3);"]
     step = min(1.3, max(.6, (dur - 3) / max(n, 1)))
     for i, (e, x) in enumerate(zip(ev, xs)):
-        body.append(f'<div id="{sid}-g{i}"><div class="{sid}-tick" style="left:{x - 1:.0f}px"></div>'
-                    f'<div class="{sid}-date" style="left:{x - 210:.0f}px">{esc(e["date"])}</div>'
-                    f'<div class="{sid}-txt" style="left:{x - 210:.0f}px">{esc(e["text"])}</div>'
-                    + (f'<div class="{sid}-dot" style="left:{x - 9:.0f}px"></div>' if e.get("lit") else "") + "</div>")
+        lit = f"{sid}-lit" if e.get("lit") else ""
+        body.append(f'<div id="{sid}-g{i}" class="{lit}"><div class="{sid}-tick" style="left:{x - 1:.0f}px"></div>'
+                    f'<div class="{sid}-date" style="left:{x - 220:.0f}px">{esc(e["date"])}</div>'
+                    f'<div class="{sid}-txt" style="left:{x - 220:.0f}px">{esc(e["text"])}</div>'
+                    + (f'<div class="{sid}-dot" style="left:{x - 11:.0f}px"></div>' if e.get("lit") else "") + "</div>")
         js.append(fade_in(f"#{sid}-g{i}", e.get("at", 1.0 + i * step), .8, 16))
     if p.get("hold_dim"):
         dim = [f"#{sid}-g{i}" for i, e in enumerate(ev) if not e.get("lit")]
         js.append(f"tl.to({json.dumps(dim)}, {{opacity: .3, duration: .9, ease: 'sine.inOut'}}, {1.0 + n * step + 1.2});")
-    js.append(f"tl.fromTo('#{sid}-w', {{scale: 1}}, {{scale: 1.02, duration: D, ease: 'sine.inOut'}}, 0);")
-    return scene(sid, dur, css, "\n      ".join(body), "\n".join("      " + j for j in js), xfade)
+    js.append(f"tl.fromTo('#{sid}-beam', {{x: -160}}, {{x: 160, duration: D, ease: 'sine.inOut'}}, 0);")
+    js.append(f"tl.fromTo('#{sid}-tl', {{scale: 1}}, {{scale: 1.025, duration: D, ease: 'sine.inOut'}}, 0);")
+    return scene(sid, dur, css, f'<div id="{sid}-tl" class="abs" style="inset:0">' + "\n      ".join(body) + "</div>",
+                 "\n".join("      " + j for j in js), xfade)
 
 
-# ---------------------------------------------------------------- MG01 map
+# ---------------------------------------------------------------- map
 
 def map(sid, dur, p, ctx, xfade=0.5):  # noqa: A001
     m = ctx.map(p["place"], p["state"])
@@ -437,43 +539,57 @@ def map(sid, dur, p, ctx, xfade=0.5):  # noqa: A001
         return s, 960 - s * (x + w / 2), 540 - s * (y + h / 2)
 
     s0, x0, y0 = fit(m["us_bounds"], .94)
-    s1, x1, y1 = fit(m["state_bounds"], .62)
+    s1, x1, y1 = fit(m["state_bounds"], .66)
     px, py = m["point"]
     sx, sy = x1 + s1 * px, y1 + s1 * py
-    s2 = s1 * 1.22
+    if sy > 600:  # keep the pin and its name clear of the subtitles
+        y1 -= sy - 600
+        sy = 600
+    if sx > 1200:
+        x1 -= sx - 1200
+        sx = 1200
+    s2 = s1 * 1.18
     x2, y2 = sx - s2 * px, sy - s2 * py
-    r = 7 / s1
 
     def tr(x, y, k):  # SVG transform attribute: GSAP tweens its numbers, and vectors stay sharp at any zoom
         return f"translate({x:.2f} {y:.2f}) scale({k:.5f})"
 
-    css = f"""#{sid}-svg path {{ vector-effect: non-scaling-stroke; }}
-#{sid}-co path {{ fill: #121618; stroke: rgba(228,224,215,.10); stroke-width: 1; }}
-#{sid}-st path {{ fill: #1c2123; stroke: rgba(228,224,215,.16); stroke-width: 1; }}
-#{sid}-fo path {{ fill: #1c2123; stroke: {PAPER}; stroke-width: 1.6; }}
-#{sid}-rv path {{ fill: none; stroke: rgba(150,170,185,.35); stroke-width: 1.2; }}
-#{sid}-city {{ position: absolute; left: {sx + 26:.0f}px; top: {sy - 22:.0f}px; font: 700 30px 'Inter', sans-serif; letter-spacing: .12em; color: {PAPER}; white-space: nowrap; }}
-#{sid}-crd {{ position: absolute; left: {sx + 28:.0f}px; top: {sy + 16:.0f}px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .08em; color: {P2}; white-space: nowrap; }}"""
+    css = f"""#{sid}-w {{ background: #0b0d0e; }}
+#{sid}-svg path {{ vector-effect: non-scaling-stroke; }}
+#{sid}-co path {{ fill: #0e1011; stroke: #22272a; stroke-width: 1; }}
+#{sid}-st path {{ fill: #15181a; stroke: #30363a; stroke-width: 1.2; }}
+#{sid}-fo path {{ fill: #15181a; stroke: {AMBER}; stroke-width: 2.6; }}
+#{sid}-rv path {{ fill: none; stroke: #2c4250; stroke-width: 1.6; }}
+#{sid}-glow {{ position: absolute; inset: 0; background: radial-gradient(ellipse 34% 40% at {sx / 19.2:.1f}% {sy / 10.8:.1f}%, rgba(255,214,150,.10), transparent 70%); }}
+.{sid}-ring {{ position: absolute; border-radius: 50%; border: 2px solid {AMBER}; }}
+#{sid}-dot {{ position: absolute; left: {sx - 10:.0f}px; top: {sy - 10:.0f}px; width: 20px; height: 20px; border-radius: 50%; background: {AMBER}; box-shadow: 0 0 24px {AMBER}; }}
+#{sid}-lead {{ position: absolute; left: {sx + 74:.0f}px; top: {sy - 1:.0f}px; width: 150px; height: 2px; background: rgba(236,230,218,.6); transform-origin: 0 50%; }}
+#{sid}-city {{ position: absolute; left: {sx + 244:.0f}px; top: {sy - 54:.0f}px; white-space: nowrap; }}
+#{sid}-city .n {{ font: 600 80px/1 'Oswald', sans-serif; letter-spacing: .03em; color: {PAPER}; text-transform: uppercase; }}
+#{sid}-city .c {{ font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: #a59d90; margin-top: 10px; text-transform: uppercase; }}"""
     body = f"""<svg id="{sid}-svg" class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
-        <g id="{sid}-g" transform="{tr(x0, y0, s0)}"><g id="{sid}-co">{m['countries']}</g><g id="{sid}-st">{m['states']}</g><g id="{sid}-fo">{m['focus']}</g>
-          <g id="{sid}-rv">{m['rivers']}</g>
-          <circle id="{sid}-ring" cx="{px:.2f}" cy="{py:.2f}" r="{r:.3f}" fill="none" stroke="{RED}" stroke-width="{2 / s1:.3f}"/>
-          <circle id="{sid}-pin" cx="{px:.2f}" cy="{py:.2f}" r="{r:.3f}" fill="{RED}"/></g></svg>
-      <div id="{sid}-city">{esc(p['place'].upper())}</div>
-      <div id="{sid}-crd" data-layout-ignore>{esc(m['coords'])}</div>
-      <div class="band"></div>
-      <div id="{sid}-lbl" class="lbl">{esc(p.get('label', ''))}</div>
-      <div class="cred" data-layout-ignore>MAP DATA: NATURAL EARTH</div>"""
+        <g id="{sid}-g" transform="{tr(x0, y0, s0)}"><g id="{sid}-co">{m['countries']}</g><g id="{sid}-st">{m['states']}</g>
+          <g id="{sid}-rv">{m['rivers']}</g><g id="{sid}-fo">{m['focus']}</g></g></svg>
+      <div id="{sid}-glow"></div>
+      <div id="{sid}-r1" class="{sid}-ring" style="left:{sx - 34:.0f}px;top:{sy - 34:.0f}px;width:68px;height:68px"></div>
+      <div id="{sid}-r2" class="{sid}-ring" style="left:{sx - 64:.0f}px;top:{sy - 64:.0f}px;width:128px;height:128px"></div>
+      <div id="{sid}-dot"></div><div id="{sid}-lead"></div>
+      <div id="{sid}-city"><div class="n">{esc(p['place'])}</div><div class="c">{esc(p['state'])} · {esc(m['coords'])}</div></div>
+      <div class="top"></div>
+      {label(sid, p.get('label', ''), kick='MAP')}
+      <div class="cred" data-layout-ignore>Made with Natural Earth</div>"""
     t1 = min(4.2, dur * .55)
     js = f"""
       tl.fromTo('#{sid}-g', {{attr: {{transform: '{tr(x0, y0, s0)}'}}}}, {{attr: {{transform: '{tr(x1, y1, s1)}'}}, duration: {t1 - .9:.2f}, ease: 'power2.inOut'}}, .9);
       tl.fromTo('#{sid}-g', {{attr: {{transform: '{tr(x1, y1, s1)}'}}}}, {{attr: {{transform: '{tr(x2, y2, s2)}'}}, duration: Math.max(1, D - {t1:.2f}), ease: 'sine.inOut', immediateRender: false}}, {t1:.2f});
-      tl.fromTo('#{sid}-fo path', {{fill: '#1c2123'}}, {{fill: '#343b3e', duration: .8, ease: 'sine.inOut'}}, .5);
-      tl.fromTo('#{sid}-pin', {{opacity: 0}}, {{opacity: 1, duration: .4}}, {t1 - .3:.2f});
-      tl.fromTo('#{sid}-ring', {{attr: {{r: {r:.3f}}}, opacity: 1}}, {{attr: {{r: {r * 4:.3f}}}, opacity: 0, duration: 1.6, ease: 'power2.out'}}, {t1 - .1:.2f});
-      {fade_in(f'#{sid}-city', t1, .8, 10)}
-      {fade_in(f'#{sid}-crd', t1 + .3, .8, 10)}
-      {fade_in(f'#{sid}-lbl', .5, .6, 0)}"""
+      tl.fromTo('#{sid}-fo path', {{fill: '#15181a'}}, {{fill: '#2c2722', duration: .8, ease: 'sine.inOut'}}, .5);
+      tl.fromTo('#{sid}-glow', {{opacity: 0}}, {{opacity: 1, duration: 1.2}}, {t1 - .6:.2f});
+      tl.fromTo('#{sid}-dot', {{opacity: 0, scale: .2}}, {{opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)'}}, {t1 - .3:.2f});
+      tl.fromTo('#{sid}-r1', {{opacity: 0, scale: .3}}, {{opacity: .8, scale: 1, duration: .9, ease: 'power2.out'}}, {t1 - .1:.2f});
+      tl.fromTo('#{sid}-r2', {{opacity: 0, scale: .3}}, {{opacity: .4, scale: 1, duration: 1.2, ease: 'power2.out'}}, {t1:.2f});
+      tl.fromTo('#{sid}-lead', {{scaleX: 0}}, {{scaleX: 1, duration: .6, ease: 'power3.out'}}, {t1 + .2:.2f});
+      {fade_in(f'#{sid}-city', t1 + .5, .8, 10)}
+      {label_js(sid, .5)}"""
     return scene(sid, dur, css, body, js, xfade)
 
 
@@ -489,98 +605,113 @@ def photo(sid, dur, p, ctx, xfade=0.5):
     rel = ctx.asset(p["src"])
     if not rel:
         return placeholder(sid, dur, f"{p['src']}: not downloaded yet", p.get("label"), xfade)
+    rel = graded(ctx, rel)
     w, h = Image.open(os.path.join(ctx.chdir, rel)).size
-    fit, push = p.get("fit", "full"), p.get("push", .03)
+    fit, push = p.get("fit", "full"), p.get("push", .04)
+    print_ = fit in ("framed", "vertical", "banner")
     if fit == "banner":
-        W = 1920; H = W * h / w; X, Y = 0, (1080 - H) / 2 - 30
+        W = 1700; H = W * h / w; X, Y = 110, (1080 - H) / 2 + 40
     elif fit == "framed":
-        k = min(900 / w, 600 / h, 1.4); W, H = w * k, h * k; X, Y = (1920 - W) / 2, (1080 - H) / 2 - 40
+        k = min(1100 / w, 640 / h); W, H = w * k, h * k; X, Y = (1920 - W) / 2 + 120, (1080 - H) / 2 + 50
     elif fit == "vertical":
-        H = 820; W = H * w / h; X, Y = (1920 - W) / 2, 90
+        H = 720; W = H * w / h; X, Y = (1920 - W) / 2 + 200, 220
     else:
-        k = max(1920 / w, 1080 / h); W, H = w * k, h * k; X, Y = (1920 - W) / 2, (1080 - H) / 2
-    frame = fit in ("framed", "vertical")
-    css = f"""#{sid}-ph {{ position: absolute; left: {X:.1f}px; top: {Y:.1f}px; width: {W:.1f}px; height: {H:.1f}px;
-  {'outline: 1px solid ' + P3 + '; outline-offset: 22px;' if frame else ''} }}"""
-    body = f"""<img id="{sid}-ph" src="{rel}" alt="">
-      <div class="band"></div>
-      <div id="{sid}-lbl" class="lbl">{esc(p.get('label', ''))}</div>
+        k = max(1920 / w, 1080 / h) * 1.02; W, H = w * k, h * k; X, Y = (1920 - W) / 2, (1080 - H) / 2
+    if print_:
+        css = f"""#{sid}-w {{ background: radial-gradient(ellipse 60% 60% at 55% 55%, #2a2520 0%, #121110 60%, {OBS} 100%); }}
+#{sid}-ph {{ position: absolute; left: {X:.1f}px; top: {Y:.1f}px; width: {W:.1f}px; height: {H:.1f}px; transform: rotate(-1.5deg);
+  border: 16px solid #e9e2d4; box-shadow: 0 40px 90px rgba(0,0,0,.75), 0 3px 10px rgba(0,0,0,.5); box-sizing: content-box; }}
+#{sid}-lamp {{ position: absolute; inset: 0; background: radial-gradient(ellipse 55% 50% at 55% 55%, rgba(255,214,160,.05), rgba(6,6,6,.5) 100%); }}"""
+        body = f"""<img id="{sid}-ph" src="{rel}" alt=""><div id="{sid}-lamp"></div>"""
+    else:
+        css = f"""#{sid}-ph {{ position: absolute; left: {X:.1f}px; top: {Y:.1f}px; width: {W:.1f}px; height: {H:.1f}px; }}"""
+        body = f"""<img id="{sid}-ph" src="{rel}" alt="">"""
+    body += f"""
+      <div class="top"></div>
+      {label(sid, p.get('label', ''), big=not print_)}
       <div id="{sid}-cr" class="cred" data-layout-ignore>{esc(_credit(ctx, p['src']))}</div>"""
     js = (f"tl.fromTo('#{sid}-ph', {{scale: 1}}, {{scale: {1 + push}, duration: D, ease: 'sine.inOut'}}, 0);\n"
-          f"      {fade_in(f'#{sid}-lbl', .6, .6, 0)}\n      {fade_in(f'#{sid}-cr', .8, .6, 0)}")
+          f"      {label_js(sid, .5)}\n      {fade_in(f'#{sid}-cr', .9, .6, 0)}")
     return scene(sid, dur, css, body, js, xfade)
 
 
 def footage(sid, dur, p, ctx, xfade=0.5):
     rel = ctx.asset(p["src"])
     lic = ctx.license(p["src"]) if rel else {}
-    label = p.get("label") or ("ARCHIVE FOOTAGE · " + (lic.get("file", p["src"]).rsplit(".", 1)[0].replace("_", " ")).upper())
+    lbl = p.get("label") or ("ARCHIVE FOOTAGE · " + (lic.get("file", p["src"]).rsplit(".", 1)[0].replace("_", " ")).upper())
     if not rel:
-        return placeholder(sid, dur, f"{p['src']}: not downloaded yet", label, xfade)
+        return placeholder(sid, dur, f"{p['src']}: not downloaded yet", lbl, xfade)
     frame = p.get("frame", "full")
     vids = []
-    boxes = {"full": [(0, 0, 1920, 1080)], "tv": [(480, 180, 960, 720)],
-             "tv3": [(300, 200, 640, 480), (700, 300, 640, 480), (1040, 160, 640, 480)]}[frame]
+    boxes = {"full": [(0, 0, 1920, 1080)], "tv": [(480, 200, 960, 720)],
+             "tv3": [(300, 220, 640, 480), (700, 320, 640, 480), (1040, 180, 640, 480)]}[frame]
     for k, (x, y, w, h) in enumerate(boxes):
-        bezel = "" if frame == "full" else f"border: 22px solid #1a1d1f; border-radius: 26px; box-shadow: 0 0 0 1px {P3}, 0 30px 90px rgba(0,0,0,.7);"
+        bezel = "" if frame == "full" else "border: 22px solid #1a1a1a; border-radius: 26px; box-shadow: 0 0 0 1px rgba(236,230,218,.12), 0 40px 90px rgba(0,0,0,.75);"
         vids.append(f'<div class="abs" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;overflow:hidden;{bezel}">'
                     f'<video id="{sid}-v{k}" class="clip" data-start="0" data-duration="{round(dur, 3)}" data-media-start="{p.get("in", 0)}" '
                     f'src="{rel}" muted playsinline style="width:100%;height:100%;object-fit:cover"></video></div>')
     body = "\n      ".join(vids) + f"""
-      <div class="band"></div>
-      <div id="{sid}-lbl" class="lbl">{esc(label)}</div>
-      <div class="cred" data-layout-ignore>{esc((lic.get('creator') or '') + ' · ' + (lic.get('license') or ''))}</div>"""
-    return scene(sid, dur, "", body, fade_in(f"#{sid}-lbl", .6, .6, 0), xfade)
+      <div class="top"></div>
+      {label(sid, lbl)}
+      <div class="cred" data-layout-ignore>{esc(((lic.get('creator') or '') + ' · ' + (lic.get('license') or '')).upper())}</div>"""
+    return scene(sid, dur, "", body, label_js(sid, .5), xfade)
 
 
-# ---------------------------------------------------------------- MG06 illustrations (2.5D, labelled)
+# ---------------------------------------------------------------- illustrations (labelled)
 
-def _camcorder(sid):
-    bars = "".join(f'<rect class="{sid}-bar" x="{x}" y="0" width="10" height="1" rx="5"/>' for x in range(0, 1920, 24))
-    svg = f"""<svg id="{sid}-wave" class="abs" style="left:0;top:340px" width="1920" height="400" viewBox="0 -200 1920 400" preserveAspectRatio="none">
-        <g fill="{P3}">{bars}</g></svg>
-      <svg id="{sid}-cam" class="abs" style="left:560px;top:290px" width="800" height="500" viewBox="0 0 800 500">
-        <defs>
-          <linearGradient id="{sid}-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3436"/><stop offset="1" stop-color="#15191b"/></linearGradient>
-          <radialGradient id="{sid}-glass" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#3b4a55"/><stop offset=".6" stop-color="#0c1012"/><stop offset="1" stop-color="#050708"/></radialGradient>
-        </defs>
-        <rect x="120" y="150" width="470" height="240" rx="38" fill="url(#{sid}-body)" stroke="{P3}"/>
-        <rect x="170" y="96" width="260" height="62" rx="18" fill="#1d2224" stroke="{P3}"/>
-        <rect x="590" y="190" width="120" height="160" rx="22" fill="#1a1f21" stroke="{P3}"/>
-        <circle cx="650" cy="270" r="108" fill="#121618" stroke="{P3}" stroke-width="2"/>
-        <circle cx="650" cy="270" r="84" fill="none" stroke="rgba(228,224,215,.28)" stroke-width="3"/>
-        <circle cx="650" cy="270" r="62" fill="url(#{sid}-glass)"/>
-        <circle cx="628" cy="248" r="14" fill="rgba(228,224,215,.22)"/>
-        <rect x="70" y="200" width="60" height="120" rx="12" fill="#1a1f21" stroke="{P3}"/>
-        <circle id="{sid}-rec" cx="200" cy="190" r="9" fill="{RED}"/>
-        <rect x="200" y="330" width="300" height="10" rx="5" fill="rgba(228,224,215,.08)"/>
-      </svg>"""
-    js = (f"tl.fromTo('#{sid}-cam', {{scale: 1, x: 0, y: 0}}, {{scale: 2.1, x: -560, y: -10, duration: D, ease: 'sine.in', transformOrigin: '650px 270px'}}, 0);\n"
-          f"      tl.fromTo('#{sid}-wave', {{opacity: 0}}, {{opacity: 1, duration: 1.5}}, .3);\n"
-          f"      tl.fromTo('.{sid}-bar', {{attr: {{height: 2, y: -1}}}}, {{attr: {{height: (i) => 30 + 150 * Math.abs(Math.sin(i * 0.37) * Math.cos(i * 0.11)), "
-          f"y: (i) => -(15 + 75 * Math.abs(Math.sin(i * 0.37) * Math.cos(i * 0.11)))}}, duration: 2.4, ease: 'sine.inOut', stagger: {{each: .01, from: 'center'}}}}, .5);")
-    return svg, js
+def _camcorder(sid, dur):
+    """A home video camera's viewfinder: REC, a running counter, audio meters. No picture, no date, no place:
+    it stands for recordings referenced in court, never for what they showed."""
+    dots = "".join(f'<div class="abs" style="left:{x}px;top:{y}px;width:{r}px;height:{r}px;border-radius:50%;'
+                   f'background:radial-gradient(circle, rgba({c},.{a}) 0%, rgba({c},0) 70%)"></div>'
+                   for x, y, r, c, a in [(240, 180, 420, "255,190,120", 22), (1180, 120, 520, "255,170,90", 16), (760, 520, 380, "120,150,190", 14),
+                                         (1450, 560, 300, "255,210,150", 18), (90, 600, 360, "255,160,90", 12), (980, 260, 260, "255,230,190", 12)])
+    meters = "".join(f'<div class="abs {sid}-m" style="left:{172 + i * 16}px;bottom:222px;width:10px;height:120px;background:linear-gradient(0deg,#9ccf7a 0 60%,#e2c34a 60% 85%,#d45a46 85%);transform-origin:50% 100%"></div>'
+                     for i in range(2))
+    br = "".join(f'<div class="abs" style="{pos};width:90px;height:90px;border-{a}:4px solid rgba(255,255,255,.85);border-{b}:4px solid rgba(255,255,255,.85)"></div>'
+                 for pos, a, b in [("left:130px;top:230px", "left", "top"), ("right:130px;top:230px", "right", "top"),
+                                   ("left:130px;bottom:150px", "left", "bottom"), ("right:130px;bottom:150px", "right", "bottom")])
+    art = f"""<div id="{sid}-art" class="abs" style="inset:0;background:#0b0a09">{dots}</div>
+      <div id="{sid}-vf" class="abs" style="inset:0">{br}
+        <div class="abs" style="left:250px;top:300px;display:flex;align-items:center;gap:18px;font:600 40px 'Inter',sans-serif;color:#fff;letter-spacing:.08em">
+          <div id="{sid}-rec" style="width:28px;height:28px;border-radius:50%;background:#e0402f;box-shadow:0 0 18px #e0402f"></div>REC</div>
+        <div id="{sid}-tc" class="abs" style="right:250px;top:300px;font:500 40px 'IBM Plex Mono',monospace;color:#fff;letter-spacing:.06em">00:00:00</div>
+        <div class="abs" style="left:172px;bottom:178px;font:500 28px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.8)">AUDIO</div>{meters}
+        <div class="abs" style="left:930px;top:550px;width:60px;height:60px;border:2px solid rgba(255,255,255,.5)"></div>
+      </div>"""
+    blinks = "\n      ".join(
+        f"tl.fromTo('#{sid}-rec', {{opacity: 1}}, {{opacity: .15, duration: .05, immediateRender: false}}, {t + .6:.2f});"
+        f"tl.fromTo('#{sid}-rec', {{opacity: .15}}, {{opacity: 1, duration: .05, immediateRender: false}}, {t + 1.0:.2f});"
+        for t in [i * 1.2 for i in range(int(dur / 1.2))])
+    js = (f"tl.fromTo('#{sid}-art', {{scale: 1.1}}, {{scale: 1, duration: D, ease: 'sine.out'}}, 0);\n"
+          f"      tl.fromTo('#{sid}-vf', {{opacity: 0}}, {{opacity: 1, duration: .6}}, .4);\n"
+          f"      const tc = {{s: 0}};\n"
+          f"      tl.fromTo(tc, {{s: 0}}, {{s: D, duration: D, ease: 'none', onUpdate: () => {{ const s = Math.floor(tc.s); "
+          f"document.querySelector('#{sid}-tc').textContent = '00:' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }}}}, 0);\n"
+          f"      tl.fromTo('.{sid}-m', {{scaleY: .2}}, {{scaleY: (i) => .5 + .4 * i, duration: .35, ease: 'sine.inOut', yoyo: true, repeat: {int(dur / .35)}}}, .4);\n"
+          f"      {blinks}")
+    return art, js
 
 
 def _screen_box(sid, kind, p):
-    """Cinema screen, TV or monitor: a lit rectangle in a dark room, drawn flat with depth cues."""
+    """Cinema screen, TV or monitor: a lit rectangle in a dark room."""
     if kind == "cinema":
         shape = f"""<svg id="{sid}-art" class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
-        <defs><radialGradient id="{sid}-g" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#d9d4ca"/><stop offset="1" stop-color="#9c978e"/></radialGradient></defs>
-        <polygon id="{sid}-scr" points="470,150 1450,150 1420,620 500,620" fill="url(#{sid}-g)"/>
-        <polygon points="470,150 1450,150 1420,620 500,620" fill="none" stroke="rgba(0,0,0,.6)" stroke-width="10"/>
-        {''.join(f'<path d="M{160 - r * 40} {760 + r * 70} Q960 {700 + r * 70} {1760 + r * 40} {760 + r * 70}" stroke="#05070a" stroke-width="58" fill="none" opacity=".95"/>' for r in range(5))}
+        <defs><radialGradient id="{sid}-g" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#e6dccb"/><stop offset="1" stop-color="#9a8f7e"/></radialGradient></defs>
+        <polygon id="{sid}-scr" points="470,190 1450,190 1420,640 500,640" fill="url(#{sid}-g)"/>
+        <polygon points="470,190 1450,190 1420,640 500,640" fill="none" stroke="rgba(0,0,0,.6)" stroke-width="10"/>
+        {''.join(f'<path d="M{160 - r * 40} {780 + r * 70} Q960 {720 + r * 70} {1760 + r * 40} {780 + r * 70}" stroke="#050505" stroke-width="58" fill="none" opacity=".95"/>' for r in range(5))}
         </svg>"""
     elif kind == "tv":
-        shape = f"""<div id="{sid}-art" class="abs" style="left:560px;top:190px;width:800px;height:620px;border-radius:46px;background:#1b1f21;box-shadow:0 0 0 1px {P3},0 40px 120px rgba(0,0,0,.8)">
-          <div id="{sid}-scr" class="abs" style="left:60px;top:60px;width:560px;height:440px;border-radius:60px/40px;background:radial-gradient(ellipse at 45% 40%,#9aa3a6,#3a4246 75%)"></div>
+        shape = f"""<div id="{sid}-art" class="abs" style="left:560px;top:210px;width:800px;height:620px;border-radius:46px;background:#1a1918;box-shadow:0 0 0 1px {P3},0 40px 120px rgba(0,0,0,.8)">
+          <div id="{sid}-scr" class="abs" style="left:60px;top:60px;width:560px;height:440px;border-radius:60px/40px;background:radial-gradient(ellipse at 45% 40%,#b7ad9c,#3f3a34 75%)"></div>
           <div class="abs" style="left:660px;top:90px;width:90px;height:90px;border-radius:50%;border:2px solid {P3}"></div>
           <div class="abs" style="left:660px;top:220px;width:90px;height:90px;border-radius:50%;border:2px solid {P3}"></div></div>"""
     else:  # monitor
-        shape = f"""<div id="{sid}-art" class="abs" style="left:390px;top:170px;width:1140px;height:660px">
-          <div id="{sid}-scr" class="abs" style="left:0;top:0;width:1140px;height:620px;border:18px solid #14181a;border-radius:14px;background:radial-gradient(ellipse at 50% 45%,#4a575e,#11171a 80%);box-shadow:0 0 0 1px {P3}"></div>
-          <div class="abs" style="left:520px;top:620px;width:100px;height:90px;background:#14181a"></div>
-          <div class="abs" style="left:400px;top:700px;width:340px;height:18px;border-radius:9px;background:#14181a"></div></div>"""
+        shape = f"""<div id="{sid}-art" class="abs" style="left:390px;top:200px;width:1140px;height:660px">
+          <div id="{sid}-scr" class="abs" style="left:0;top:0;width:1140px;height:600px;border:18px solid #141312;border-radius:14px;background:radial-gradient(ellipse at 50% 45%,#5a5249,#141210 80%);box-shadow:0 0 0 1px {P3}"></div>
+          <div class="abs" style="left:520px;top:600px;width:100px;height:70px;background:#141312"></div>
+          <div class="abs" style="left:400px;top:665px;width:340px;height:18px;border-radius:9px;background:#141312"></div></div>"""
     txt = p.get("text")
     words = ""
     if txt:
@@ -599,13 +730,13 @@ def _city(sid, p):
     for gx in range(-5, 6):
         for gy in range(-5, 6):
             hgt = 30 + (abs(gx * 7 + gy * 13) % 9) * 22
-            x, y = 960 + (gx - gy) * 70, 620 + (gx + gy) * 40
+            x, y = 960 + (gx - gy) * 70, 640 + (gx + gy) * 40
             top = f"{x},{y - hgt} {x + 60},{y - 34 - hgt} {x},{y - 68 - hgt} {x - 60},{y - 34 - hgt}"
             left = f"{x - 60},{y - 34 - hgt} {x},{y - hgt} {x},{y} {x - 60},{y - 34}"
             right = f"{x},{y - hgt} {x + 60},{y - 34 - hgt} {x + 60},{y - 34} {x},{y}"
-            win = f'<rect class="{sid}-win" x="{x + 18}" y="{y - hgt + 6}" width="10" height="{max(8, hgt - 30)}" fill="{PAPER}" opacity=".5"/>'
-            blocks.append((gx + gy, f'<g class="{sid}-b"><polygon points="{left}" fill="#15191b"/><polygon points="{right}" fill="#1d2224"/>'
-                                    f'<polygon points="{top}" fill="#2a3033" stroke="{P3}" stroke-width="1"/>{win}</g>'))
+            win = f'<rect class="{sid}-win" x="{x + 18}" y="{y - hgt + 6}" width="10" height="{max(8, hgt - 30)}" fill="{AMBER}" opacity=".55"/>'
+            blocks.append((gx + gy, f'<g class="{sid}-b"><polygon points="{left}" fill="#141312"/><polygon points="{right}" fill="#1c1a18"/>'
+                                    f'<polygon points="{top}" fill="#2a2724" stroke="{P3}" stroke-width="1"/>{win}</g>'))
     blocks.sort(key=lambda b: b[0])
     svg = f'<svg id="{sid}-art" class="abs" style="left:0;top:0" width="1920" height="1080">{"".join(b for _, b in blocks)}</svg>'
     js = [f"tl.fromTo('.{sid}-b', {{opacity: 0, y: 30}}, {{opacity: {'.35' if p.get('soft') else '1'}, y: 0, duration: .8, stagger: {{each: .015, from: 'center'}}}}, .2);",
@@ -619,54 +750,59 @@ def _city(sid, p):
 def illus(sid, dur, p, ctx, xfade=0.5):
     kind = p.get("kind")
     if kind == "camcorder":
-        art, js = _camcorder(sid)
+        art, js = _camcorder(sid, dur)
     elif kind in ("cinema", "tv", "monitor"):
         art, js = _screen_box(sid, kind, p)
     elif kind == "city":
         art, js = _city(sid, p)
     elif kind == "marquee":
         txt = p.get("text", [])
-        art = (f'<div id="{sid}-art" class="abs" style="left:460px;top:250px;width:1000px;height:420px;border:2px solid {P3};'
-               f'background:repeating-radial-gradient(circle at 12px 12px,{P3} 0 3px,transparent 3px 24px) 0 0/24px 24px;padding:70px;text-align:center">'
+        art = (f'<div id="{sid}-art" class="abs" style="left:460px;top:270px;width:1000px;height:420px;border:2px solid {P3};'
+               f'background:repeating-radial-gradient(circle at 12px 12px,rgba(226,169,72,.35) 0 3px,transparent 3px 24px) 0 0/24px 24px;padding:70px;text-align:center">'
                + "".join(f'<div style="{ROLE["heading"] if i == 0 else ROLE["date"]};margin-top:{0 if i == 0 else 22}px">{esc(t)}</div>' for i, t in enumerate(txt)) + "</div>")
         js = fade_in(f"#{sid}-art", .3, 1.2, 0)
     else:  # controller, book-to-screen, anything not drawn yet
-        art = f'<div id="{sid}-art" class="abs mono" style="left:192px;top:500px;width:1536px;text-align:center;color:{P3};font-size:22px">{esc(kind)} (drawing to come)</div>'
+        art = f'<div id="{sid}-art" class="abs mono" style="left:192px;top:500px;width:1536px;text-align:center;color:{P2};font-size:28px">{esc(kind)} (drawing to come)</div>'
         js = fade_in(f"#{sid}-art", .3, .8, 0)
     body = f"""{art}
-      <div class="band"></div>
-      <div id="{sid}-lbl" class="lbl">{esc(p.get('label', 'ILLUSTRATION'))}</div>"""
-    return scene(sid, dur, "", body, "      " + js + "\n      " + fade_in(f"#{sid}-lbl", .5, .6, 0), xfade)
+      <div class="top"></div>
+      {label(sid, p.get('label', 'ILLUSTRATION'))}"""
+    return scene(sid, dur, "", body, "      " + js + "\n      " + label_js(sid, .5), xfade)
 
 
-# ---------------------------------------------------------------- MG04 comparisons and chains
+# ---------------------------------------------------------------- comparisons and chains
 
 def _panel(sid, k, x, y, w, h, text, extra=""):
-    return (f'<div id="{sid}-n{k}" class="abs" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;border:1px solid {P3};'
-            f'background:rgba(40,45,47,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">'
-            f'<div style="{ROLE["heading"]};font-size:36px;text-align:center;padding:0 24px">{esc(text)}</div>{extra}</div>')
+    return (f'<div id="{sid}-n{k}" class="abs" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;border:1px solid rgba(236,230,218,.22);'
+            f'background:linear-gradient(180deg,#1b1a19,#121212);box-shadow:0 30px 70px rgba(0,0,0,.6);display:flex;flex-direction:column;'
+            f'align-items:center;justify-content:center;gap:16px">'
+            f'<div style="font:500 42px/1.1 \'Oswald\',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:{PAPER};text-align:center;padding:0 24px">{esc(text)}</div>{extra}</div>')
 
 
 def flow(sid, dur, p, ctx, xfade=0.5):
     nodes = p["nodes"]
     n = len(nodes)
-    w, gap = 420, 110
+    w, gap = 440, 110
     total = n * w + (n - 1) * gap
     x0 = (1920 - total) / 2
-    body, js = [], []
+    body, js = [light_beam(sid, 30, 112, .05)], []
     for k, t in enumerate(nodes):
         x = x0 + k * (w + gap)
-        body.append(_panel(sid, k, round(x), 450, w, 180, t))
+        body.append(f'<div id="{sid}-i{k}" class="abs mono" style="left:{round(x)}px;top:385px;width:{w}px;text-align:center;font-size:28px;color:{AMBER};letter-spacing:.3em">{k + 1:02d}</div>')
+        body.append(_panel(sid, k, round(x), 440, w, 200, t))
         js.append(fade_in(f"#{sid}-n{k}", .5 + k * 1.1, .9, 20))
+        js.append(fade_in(f"#{sid}-i{k}", .7 + k * 1.1, .6, 0))
         if k:
             ax = round(x - gap + 14)
-            body.append(f'<div id="{sid}-a{k}" class="abs" style="left:{ax}px;top:539px;width:{gap - 28}px;height:2px;background:{PAPER};transform-origin:0 50%"></div>'
-                        f'<div id="{sid}-h{k}" class="abs" style="left:{ax + gap - 40}px;top:531px;width:0;height:0;border-left:14px solid {PAPER};border-top:9px solid transparent;border-bottom:9px solid transparent"></div>')
+            body.append(f'<div id="{sid}-a{k}" class="abs" style="left:{ax}px;top:539px;width:{gap - 28}px;height:2px;background:{AMBER};transform-origin:0 50%"></div>'
+                        f'<div id="{sid}-h{k}" class="abs" style="left:{ax + gap - 40}px;top:531px;width:0;height:0;border-left:14px solid {AMBER};border-top:9px solid transparent;border-bottom:9px solid transparent"></div>')
             js.append(f"tl.fromTo('#{sid}-a{k}', {{scaleX: 0}}, {{scaleX: 1, duration: .5, ease: 'power2.out'}}, {.1 + k * 1.1});")
             js.append(f"tl.fromTo('#{sid}-h{k}', {{opacity: 0}}, {{opacity: 1, duration: .2}}, {.5 + k * 1.1});")
-    js.append(f"tl.to('#{sid}-n{n - 1}', {{borderColor: '{RED}', duration: .6}}, {.5 + n * 1.1});")
-    js.append(f"tl.fromTo('#{sid}-w', {{scale: 1.12}}, {{scale: 1, duration: D, ease: 'sine.out'}}, 0);")
-    return scene(sid, dur, "", "\n      ".join(body), "\n".join("      " + j for j in js), xfade)
+    js.append(f"tl.to('#{sid}-n{n - 1}', {{borderColor: '{AMBER}', boxShadow: '0 0 40px rgba(226,169,72,.35), 0 30px 70px rgba(0,0,0,.6)', duration: .8}}, {.5 + n * 1.1});")
+    js.append(f"tl.fromTo('#{sid}-beam', {{x: -160}}, {{x: 160, duration: D, ease: 'sine.inOut'}}, 0);")
+    js.append(f"tl.fromTo('#{sid}-row', {{scale: 1.08}}, {{scale: 1, duration: D, ease: 'sine.out'}}, 0);")
+    return scene(sid, dur, "", f'<div id="{sid}-row" class="abs" style="inset:0">' + "\n      ".join(body) + "</div>",
+                 "\n".join("      " + j for j in js), xfade)
 
 
 def compare(sid, dur, p, ctx, xfade=0.5):
@@ -675,58 +811,60 @@ def compare(sid, dur, p, ctx, xfade=0.5):
     if p.get("items"):
         items = p["items"]
         for k, t in enumerate(items):
-            body.append(_panel(sid, k, 192 + k * 540, 450, 456, 180, t))
+            body.append(_panel(sid, k, 192 + k * 540, 440, 456, 200, t))
             js.append(fade_in(f"#{sid}-n{k}", .5 + k * 1.2, .9, 20))
     elif link == "divider":
         body.append(f'<div id="{sid}-div" class="abs" style="left:959px;top:240px;width:2px;height:600px;background:{PAPER};transform-origin:50% 0"></div>')
-        body.append(f'<div id="{sid}-L" class="abs" style="left:192px;top:500px;width:680px;text-align:right;{ROLE["heading"]}">{esc(p["left"])}</div>')
-        body.append(f'<div id="{sid}-R" class="abs" style="left:1048px;top:500px;width:680px;{ROLE["heading"]}">{esc(p["right"])}</div>')
-        body.append(f'<div id="{sid}-M" class="abs mono" style="left:660px;top:880px;width:600px;text-align:center;font-size:28px;color:{RED};letter-spacing:.4em">{esc(p["middle"])}</div>')
+        body.append(f'<div id="{sid}-L" class="abs" style="left:192px;top:490px;width:680px;text-align:right;{ROLE["heading"]}">{esc(p["left"])}</div>')
+        body.append(f'<div id="{sid}-R" class="abs" style="left:1048px;top:490px;width:680px;{ROLE["heading"]}">{esc(p["right"])}</div>')
+        body.append(f'<div id="{sid}-M" class="abs mono" style="left:660px;top:850px;width:600px;text-align:center;font-size:28px;color:{AMBER};letter-spacing:.4em">{esc(p["middle"])}</div>')
         js += [f"tl.fromTo('#{sid}-div', {{scaleY: 0}}, {{scaleY: 1, duration: 1.2, ease: 'power2.inOut'}}, .3);",
                fade_in(f"#{sid}-L", 1.0), fade_in(f"#{sid}-R", 1.3), fade_in(f"#{sid}-M", 2.6, 1.4, 0)]
     else:
         notes = p.get("notes", ["", ""])
         for k, (t, x) in enumerate(((p["left"], 192), (p["right"], 1088))):
-            extra = f'<div style="{ROLE["body"]};font-size:28px;text-align:center">{esc(notes[k])}</div>' if notes[k] else ""
-            body.append(_panel(sid, k, x, 380, 640, 300, t, extra))
+            extra = f'<div style="{ROLE["body"]};font-size:30px;text-align:center">{esc(notes[k])}</div>' if notes[k] else ""
+            body.append(_panel(sid, k, x, 370, 640, 300, t, extra))
         js += [fade_in(f"#{sid}-n0", .5), fade_in(f"#{sid}-n1", 1.4)]
         if link == "incomplete":
-            body.append(f'<div id="{sid}-ln" class="abs" style="left:832px;top:529px;width:150px;height:2px;background:{RED};transform-origin:0 50%"></div>')
+            body.append(f'<div id="{sid}-ln" class="abs" style="left:832px;top:519px;width:150px;height:2px;background:{AMBER};transform-origin:0 50%"></div>')
             js.append(f"tl.fromTo('#{sid}-ln', {{scaleX: 0}}, {{scaleX: 1, duration: 1.6, ease: 'power2.out'}}, 2.4);")
         elif link == "right-unlit":
             js.append(f"tl.to('#{sid}-n1', {{opacity: .28, duration: .8}}, 2.6);")
-            js.append(f"tl.to('#{sid}-n0', {{borderColor: '{RED}', duration: .6}}, 2.6);")
+            js.append(f"tl.to('#{sid}-n0', {{borderColor: '{AMBER}', duration: .6}}, 2.6);")
         elif link == "sequence":
-            js.append(f"tl.to('#{sid}-n1', {{borderColor: '{RED}', duration: .6}}, 2.6);")
+            js.append(f"tl.to('#{sid}-n1', {{borderColor: '{AMBER}', duration: .6}}, 2.6);")
         elif link in ("scale", "balance"):
-            body.append(f'<div id="{sid}-beam" class="abs" style="left:412px;top:760px;width:1096px;height:2px;background:{PAPER};transform-origin:50% 50%"></div>'
-                        f'<div class="abs" style="left:944px;top:762px;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:30px solid {PAPER}"></div>')
-            js.append(f"tl.fromTo('#{sid}-beam', {{rotation: {-3 if link == 'scale' else 0}}}, {{rotation: {3 if link == 'scale' else 0}, duration: 4, ease: 'sine.inOut', yoyo: true, repeat: 1}}, 1);")
+            body.append(f'<div id="{sid}-beamr" class="abs" style="left:412px;top:750px;width:1096px;height:2px;background:{PAPER};transform-origin:50% 50%"></div>'
+                        f'<div class="abs" style="left:944px;top:752px;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:30px solid {PAPER}"></div>')
+            js.append(f"tl.fromTo('#{sid}-beamr', {{rotation: {-3 if link == 'scale' else 0}}}, {{rotation: {3 if link == 'scale' else 0}, duration: 4, ease: 'sine.inOut', yoyo: true, repeat: 1}}, 1);")
         elif link == "overlap":
             js.append(f"tl.to('#{sid}-n1', {{x: -380, duration: 2.4, ease: 'sine.inOut'}}, 2.2);")
-    js.append(f"tl.fromTo('#{sid}-w', {{scale: 1}}, {{scale: 1.02, duration: D, ease: 'sine.inOut'}}, 0);")
-    return scene(sid, dur, "", "\n      ".join(body), "\n".join("      " + j for j in js), xfade)
+    js.append(f"tl.fromTo('#{sid}-row', {{scale: 1}}, {{scale: 1.02, duration: D, ease: 'sine.inOut'}}, 0);")
+    return scene(sid, dur, "", f'<div id="{sid}-row" class="abs" style="inset:0">' + "\n      ".join(body) + "</div>",
+                 "\n".join("      " + j for j in js), xfade)
 
 
 def frames(sid, dur, p, ctx, xfade=0.5):
     n, lit = p.get("count", 4), p.get("lit", 3)
-    body = [f'<div id="{sid}-f{k}" class="abs" style="left:{276 + k * 350}px;top:380px;width:320px;height:240px;border:2px solid {P3};background:#101416"></div>' for k in range(n)]
+    body = [f'<div id="{sid}-f{k}" class="abs" style="left:{276 + k * 350}px;top:380px;width:320px;height:240px;border:2px solid {P3};background:#121110"></div>' for k in range(n)]
     body.append(f'<div class="abs" style="left:240px;top:350px;width:1440px;height:300px;background:repeating-linear-gradient(90deg,{P3} 0 14px,transparent 14px 34px) 0 0/100% 14px no-repeat,repeating-linear-gradient(90deg,{P3} 0 14px,transparent 14px 34px) 0 286px/100% 14px no-repeat"></div>')
     js = [fade_in(f"#{sid}-f{k}", .3 + k * .3, .6, 0) for k in range(n)]
-    js += [f"tl.to('#{sid}-f{k}', {{background: 'rgba(228,224,215,.82)', duration: .5}}, {2 + k * .8});" for k in range(lit)]
+    js += [f"tl.to('#{sid}-f{k}', {{background: 'rgba(236,222,190,.85)', duration: .5}}, {2 + k * .8});" for k in range(lit)]
     return scene(sid, dur, "", "\n      ".join(body), "\n".join("      " + j for j in js), xfade)
 
 
 def folders(sid, dur, p, ctx, xfade=0.5):
-    body = [f'<div id="{sid}-f{k}" class="abs" style="left:{252 + k * 290}px;top:420px;width:260px;height:300px;border:1px solid {P3};background:#14181a;padding:20px">'
-            f'<div class="mono" style="font-size:16px;color:{P2}">{esc(c)}</div></div>' for k, c in enumerate(p["cases"])]
+    body = [f'<div id="{sid}-f{k}" class="abs" style="left:{252 + k * 290}px;top:400px;width:260px;height:300px;border:1px solid {P3};background:linear-gradient(180deg,#d9cdb4,#c4b597);padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.6)">'
+            f'<div style="font:500 22px \'IBM Plex Mono\',monospace;letter-spacing:.06em;color:#2a2620">{esc(c)}</div></div>' for k, c in enumerate(p["cases"])]
     js = [fade_in(f"#{sid}-f{k}", .3 + k * .3, .8, 20) for k in range(len(body))]
-    js.append(f"tl.fromTo('#{sid}-w', {{scale: 1}}, {{scale: .55, opacity: 0, duration: D - .5, ease: 'power2.in'}}, 2.5);")
-    return scene(sid, dur, "", "\n      ".join(body), "\n".join("      " + j for j in js), xfade)
+    js.append(f"tl.fromTo('#{sid}-row', {{scale: 1, opacity: 1}}, {{scale: .55, opacity: 0, duration: D - 2.5, ease: 'power2.in'}}, 2.5);")
+    return scene(sid, dur, "", f'<div id="{sid}-row" class="abs" style="inset:0">' + "\n      ".join(body) + "</div>",
+                 "\n".join("      " + j for j in js), xfade)
 
 
 def fragments(sid, dur, p, ctx, xfade=0.5):
-    body = f'<div id="{sid}-word" class="abs mono" style="left:192px;top:500px;width:1536px;text-align:center;font-size:60px;letter-spacing:.5em;color:{PAPER}">{esc(p.get("word", ""))}</div>'
+    body = f'<div id="{sid}-word" class="abs cond" style="left:192px;top:470px;width:1536px;text-align:center;font-size:96px;font-weight:500;letter-spacing:.3em;color:{PAPER}">{esc(p.get("word", ""))}</div>'
     return scene(sid, dur, "", body, fade_in(f"#{sid}-word", .5, 2, 0), xfade)
 
 
@@ -735,7 +873,7 @@ def matrix(sid, dur, p, ctx, xfade=0.5):
     body, js = [], []
     for k, (a, b) in enumerate(rows):
         y = 230 + k * 130
-        body.append(f'<div id="{sid}-r{k}" class="abs" style="left:192px;top:{y}px;width:1536px;height:100px;border-bottom:1px solid {P3};display:flex;align-items:center">'
-                    f'<div style="{ROLE["heading"]};font-size:34px;width:760px">{esc(a)}</div><div style="{ROLE["body"]}">{esc(b)}</div></div>')
+        body.append(f'<div id="{sid}-r{k}" class="abs" style="left:150px;top:{y}px;width:1620px;height:100px;border-bottom:1px solid {P3};display:flex;align-items:center">'
+                    f'<div style="{ROLE["heading"]};font-size:40px;width:760px">{esc(a)}</div><div style="{ROLE["body"]}">{esc(b)}</div></div>')
         js.append(fade_in(f"#{sid}-r{k}", .5 + k * every, .9, 16))
     return scene(sid, dur, "", "\n      ".join(body), "\n".join("      " + j for j in js), xfade)

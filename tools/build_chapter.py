@@ -241,7 +241,7 @@ def resolve_beats(p, cue, start):
 
 # ---------------------------------------------------------------- music bed and captions
 
-OPEN_LUFS, UNDER_DB, XF_MUSIC = -27.0, 17.0, 3.0  # music in holds; how far under the voice it sits; crossfade (s)
+OPEN_LUFS, UNDER_DB, XF_MUSIC = -25.0, 12.0, 3.0  # music in holds; how far under the voice it sits; crossfade (s)
 
 
 def _decode(path, start, dur):
@@ -557,6 +557,15 @@ def main():
         hosts.append((s["id"], start, dur, 1 + i % 2, i + 1))
     fx = T.fx("fx", length, {}, ctx)
     open(os.path.join(chdir, "compositions", "fx.html"), "w", encoding="utf-8").write(fx)
+    caps = captions(vo)
+    write_srt(caps, os.path.join(chdir, "captions.srt"))
+    capj = [{"start": round(a, 3), "end": round(b, 3), "lines": ln} for a, b, ln in caps]
+    json.dump(capj, open(os.path.join(chdir, "captions.json"), "w"), indent=1, ensure_ascii=False)
+    report.append(f"captions: {len(caps)} cues -> captions.srt")
+    burn = getattr(T, "BURN_CAPTIONS", False) and hasattr(T, "subs")
+    if burn:
+        open(os.path.join(chdir, "compositions", "subs.html"), "w", encoding="utf-8").write(T.subs("subs", length, {"cues": capj}, ctx))
+        report.append("captions burned in (templates.BURN_CAPTIONS)")
 
     host_html = "\n".join(
         f'      <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" '
@@ -566,16 +575,15 @@ def main():
     host_html += (f'\n      <div id="fx" data-composition-id="fx" data-composition-src="compositions/fx.html" data-start="0" '
                   f'data-duration="{length}" data-track-index="3" data-track-kind="graphics" data-width="1920" '
                   f'data-height="1080" style="z-index:500"></div>')
+    if burn:
+        host_html += (f'\n      <div id="subs" data-composition-id="subs" data-composition-src="compositions/subs.html" data-start="0" '
+                      f'data-duration="{length}" data-track-index="6" data-track-kind="graphics" data-width="1920" '
+                      f'data-height="1080" style="z-index:600"></div>')
     bed_info = None
     if spec.get("music") or spec.get("sfx"):
         os.makedirs(os.path.join(chdir, "assets", "music"), exist_ok=True)
         bed_info = mix_bed(film, spec, cue, vo, length, chdir, os.path.join(chdir, "assets", "music", "bed.wav"))
         report.append("music: " + ", ".join(f"{m} at {t:.1f} s" for m, t in bed_info))
-    caps = captions(vo)
-    write_srt(caps, os.path.join(chdir, "captions.srt"))
-    json.dump([{"start": round(a, 3), "end": round(b, 3), "lines": l} for a, b, l in caps],
-              open(os.path.join(chdir, "captions.json"), "w"), indent=1, ensure_ascii=False)
-    report.append(f"captions: {len(caps)} cues -> captions.srt")
     audio_html = "\n".join(
         f'      <audio id="vo-{bid.replace(".", "-")}" class="clip" src="{v["src"]}" data-start="{round(v["start"], 3)}" '
         f'data-duration="{round(v["dur"], 3)}" data-track-index="4" data-volume="1"></audio>'

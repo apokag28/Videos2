@@ -70,7 +70,7 @@
    "p": {
     "src": "P12",
     "fit": "full",
-    "label": "RISING SUN, INDIANA · MAIN STREET · ARCHIVE PHOTO, UNDATED",
+    "label": "ARCHIVE PHOTO · RISING SUN, INDIANA · OHIO COUNTY COURTHOUSE, MAIN STREET · UNDATED",
     "push": 0.05
    },
    "src": [
@@ -105,7 +105,7 @@
    "p": {
     "src": "P12",
     "fit": "framed",
-    "label": "OHIO COUNTY COURTHOUSE, RISING SUN · ARCHIVE PHOTO, UNDATED"
+    "label": "ARCHIVE PHOTO · OHIO COUNTY COURTHOUSE · RISING SUN, INDIANA · UNDATED"
    },
    "src": [
     "P12"
@@ -192,7 +192,7 @@
     "src": "P12",
     "fit": "framed",
     "push": 0.02,
-    "label": "OHIO COUNTY COURTHOUSE, RISING SUN · ARCHIVE PHOTO, UNDATED"
+    "label": "ARCHIVE PHOTO · OHIO COUNTY COURTHOUSE · RISING SUN, INDIANA · UNDATED"
    },
    "src": [
     "P12"

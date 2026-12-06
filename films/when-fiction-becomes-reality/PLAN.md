@@ -20,6 +20,7 @@ Chosen: the **Standard** ElevenLabs scenario (2 takes per block, about 34,000 cr
 | Voice auditions ★ | Robert, Michael, Magnus, Simone, 2 takes each on 00.2 + 00.3 (3,544 credits). You chose **Ryan – American Documentary Narrator** instead. |
 | Final read | 25 of 31 blocks recorded with Ryan, 2 takes each (plus a slower pair for 00.3). 00.2 and Chapter III wait for D05. |
 | Shot lists and templates (2026-12-06) | Done: `shots/NN-*.json` for all seven parts (100 shots), `SPEC.md`, `build/templates.py` (all templates), `tools/build_chapter.py`. Chapter I built and checked (`hyperframes check` ok); draft render for the sample-sequence approval ★. Shots on missing photos and clips show a labelled placeholder until the files arrive. |
+| Review round 1 (2026-12-06) | You asked for music, subtitles, photos and new graphics. Music: six CC BY 3.0 tracks (M01–M06), mixed under the voice. Photos: Library of Congress and Openverse replacements (P08–P13) for the Commons files that were blocked. Graphics: three style-frame directions; you chose **A · Evidence Room**, burned-in subtitles and louder music (about 12 dB under the voice). Chapter I rebuilt in that look. |
 
 ## Decisions
 

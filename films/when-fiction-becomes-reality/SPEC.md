@@ -1,41 +1,53 @@
 # When Fiction Becomes Reality: look and sound
 
 One spec for all seven chapters. The templates in `build/templates.py` implement it; change a value here and in
-`build/templates.py` (`STYLE`) together. Source: the production script's design system (p. 3), made measurable.
+`build/templates.py` together. Look: **A · Evidence Room** (chosen 2026-12-06 from three style-frame directions in
+`look/styleframes/`): court papers under a desk lamp, amber highlighter, condensed headlines.
 
 ## Frame
 
-- 1920×1080, 24 fps, Rec.709 SDR. Title-safe 80 % (192 px left and right, 108 px top and bottom): all type sits
-  inside it. Action-safe 90 % for everything else that matters.
-- Ground: obsidian `#090c0e`, never pure black except the cold open and the last two seconds.
-- A soft vignette on every graphic shot (edges −18 % luminance). Film grain on top of everything at 5 % opacity,
-  re-seeded 12 times a second. Footage gets its grade and grain through `media-treatment`, never CSS filters.
+- 1920×1080, 24 fps, Rec.709 SDR. Title-safe 80 % for narration-critical type; labels sit at the top left
+  (x 96, y 64), inside action-safe.
+- Ground: obsidian `#08090a`, never pure black except the cold open and the last two seconds.
+- A vignette on every shot and film grain over everything at 10 % opacity. Photos are graded in Python (PIL) when
+  the chapter is built, never with CSS filters.
+- Documents lie on a desk: tilted (`perspective 2600px, rotateX 7°, rotateZ −1.6°`), lit by a warm lamp pool.
 
 ## Palette
 
 | Token | Value | Use |
 |---|---|---|
-| `--obsidian` | `#090c0e` | ground |
-| `--charcoal` | `#282d2f` | panels, document shadows. Masks are `#15191b`: opaque where they isolate a passage (pages with violent detail: nothing else on the page may be legible at full resolution), 58 % where they only dim |
-| `--paper` | `#e4e0d7` | type, documents, lines |
-| `--paper-2` | paper at 62 % | secondary type, labels |
-| `--paper-3` | paper at 18 % | rules, grid lines, inactive timeline marks |
-| `--red` | `#a9544d` | one accent per shot: the lit passage's rule, the active marker, the map pin |
+| `OBS` | `#08090a` | ground |
+| `CHAR` | `#161718` | panels, desk, shadows |
+| `PAPER` | `#ece6da` | type, documents, lines |
+| `P2` | paper at 64 % | secondary type |
+| `P3` | paper at 20 % | rules, grid lines, inactive marks |
+| `AMBER` | `#e2a948` | label kicks, highlighter, map outline and pin, the active node |
+| `RED` | `#b0463a` | one rule per chapter card; REC dot only |
 
-No other hues. No gradients beyond the vignette and document lighting.
+No other hues except the faded ones inside archive photos and the viewfinder's meters.
 
 ## Type
 
+Fonts are bundled in `build/fonts/` (woff2, SIL OFL) and copied into each chapter's `assets/fonts/`, so renders never
+fall back to system faces.
+
 | Role | Face | Size / weight | Case and tracking |
 |---|---|---|---|
-| Main title, chapter titles | Playfair Display | 96–132 px / 400 | as written; −0.01 em |
-| Names in memoriam | Playfair Display | 84 px / 400 | as written |
-| Headings, panel words | Inter | 44–64 px / 700 | uppercase; 0.14 em |
-| Body, descriptions | Inter | 30–34 px / 400 | sentence case |
-| Dates, case numbers, labels, sources | IBM Plex Mono | 28–32 px / 400 (credits 18 px) | uppercase; 0.06–0.1 em |
-| Chapter number (background) | Inter | 620 px / 900 | at 12 % opacity |
+| Chapter titles | Oswald | up to 300 px / 700 | uppercase |
+| Headings, label titles, names | Oswald | 42 px (labels), 84 px (big labels) / 500–600 | uppercase; 0.02–0.06 em |
+| Label kicks, dates, case numbers | IBM Plex Mono | 28 px / 400–500 (credits 18 px) | uppercase; 0.12–0.26 em |
+| Body, subtitles | Inter | 30–46 px / 400–600 | sentence case |
 
-At most two faces in one shot. Never set type over a document's text unless the document sits behind a mask.
+28 px is the floor for anything a viewer must read; only photo and map credits go smaller (18 px, repeated in the
+end credits and the description). Type never sits on a document's text: document scenes carry a deep top scrim
+under their label.
+
+## Masking court pages
+
+Pages with violent detail are isolated: everything outside the quoted passage is replaced by an anisotropic smear
+(the page squeezed to 1/64 width and back), so the lines read as grey bars and no word is recoverable at full
+resolution. The quoted passage stays whole and verbatim, then takes the amber highlighter.
 
 ## Motion
 
@@ -43,36 +55,43 @@ At most two faces in one shot. Never set type over a document's text unless the 
   the narration names the place. No shake, no whip pans, no zoom faster than 10 % a second.
 - Type in: 0.9 s, `power3.out`, opacity 0→1 with 24 px rise or a horizontal mask wipe for titles. Type out: 0.6 s
   fade. Staggers 0.12 s per line.
-- Passage light: the mask darkens the page over 0.8 s, then a muted-red rule draws under the lit lines over 0.6 s.
+- Passage light: the lamp narrows onto the passage, then the amber highlighter sweeps across it (scaleX) at the
+  narration cue.
 - Cuts land on the first word the shot illustrates (cue minus 0.4 s). Dissolves of 0.5 s between shots; hard cuts
   only where the script asks (cold open → D06).
 - Nothing flashes more than 3 times a second.
 
 ## Labels (always visible while their image is)
 
-IBM Plex Mono 28 px (the phone-readable floor), `--paper-2`, bottom left at x 192, baseline y 950. Photo and map
-credits 18 px bottom right, above the label: they are attribution, repeated in the end credits and description.
+Top left: an amber IBM Plex Mono kick (`COURT RECORD`, `LOCATION`, `ARCHIVE PHOTO`, `MAP`, `ILLUSTRATION`), an Oswald
+title, then a Plex Mono detail line. Credits 18 px bottom right.
 
-- Location photos: `LOCATION · POCATELLO, IDAHO · JANUARY 2009 — NOT THE SCENE`
-- Court pages: `COURT RECORD · STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012 · P. 6`
-- Illustrations: `ILLUSTRATION — RECORDINGS REFERENCED IN COURT` (wording from the script per shot)
-- Footage: `ARCHIVE FOOTAGE · HOW A FILM PROJECTOR WORKS · ENGINEERGUY (CC BY 3.0)`
-- Generated or stylised screens and cities: `ILLUSTRATION`
+- Location photos: `LOCATION` · `NEAR POCATELLO, IDAHO` · `2022 — NOT THE SCENE`
+- Court pages: `COURT RECORD` · `STATE V. ADAMCIK` · `IDAHO SUPREME COURT · 2012 · P. 6`
+- Archive photos: `ARCHIVE PHOTO` · `A PROJECTION BOOTH` · `1958`
+- Illustrations: `ILLUSTRATION` · `RECORDINGS REFERENCED IN COURT` (wording from the script per shot)
+- Maps: `MAP` · place; credit `Made with Natural Earth`
+
+## Subtitles
+
+Burned into the picture (the person's choice, 2026-12-06), and an `.srt` sidecar is still written for every
+chapter and the master. Inter 600, 44 px, white on a dark plate (`#08090a` at 72 %), centred, 60 px from the
+bottom. At most two lines of 42 characters, 1.2–6.5 s each, split at sentences first, then at punctuation, the
+narrator's pauses and conjunctions, never inside a name.
 
 ## Chapter cards (MG05), 9 s, no narration
 
-0–1.5 s previous scene to charcoal; 1.5–3 s number at 12 %; 3–4 s `CHAPTER I` letter-spaced 0.6 em; 4–5.5 s
-title through a horizontal mask; 5.5–7.5 s subtitle, place and year, camera push 3 %; 7.5–9 s all out. Motifs:
-I film-strip edges moving vertically; II translucent court-page layers; III a pixel grid that becomes a document
-outline; IV a street grid; V abstract newspaper columns and TV frames (no readable headlines).
+Evidence-room card: amber `CHAPTER I` kick with a red rule, the title in Oswald through a horizontal wipe, the
+subtitle and place in Plex Mono, a large outline numeral behind, a slow lamp beam. One low impact under the title.
 
 ## Sound
 
-Narration: Ryan (ElevenLabs), centred, light compression, sentence gaps of at least 0.65 s, peaks −6 dBFS before
-mastering. Music 15–22 dB under the voice, ducked by the voice. One low impact per chapter card; paper and
-projector textures; no horror stings, heartbeats or screams. Master −14 LUFS integrated, −1 dBTP.
+Narration: Ryan (ElevenLabs), centred, sentence gaps of at least 0.65 s. Music (CC BY tracks, `RIGHTS.md` M01–M06)
+sits about 12 dB under the voice, measured per narration block and ducked with 0.8 s attack and 2 s release; in
+holds without narration it comes up to −25 LUFS. One low impact per chapter card; no horror stings, heartbeats or
+screams. Master −14 LUFS integrated, −1 dBTP.
 
 ## Banned
 
 Fake headlines, invented evidence, victim portraits, actor likenesses, official logos and key art, game
-interfaces, blood, red flashes, glitch transitions, typewriter sound on every word, drop shadows on type.
+interfaces, blood, red flashes, glitch transitions, typewriter sound on every word, heavy drop shadows on type.
