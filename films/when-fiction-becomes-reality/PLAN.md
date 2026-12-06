@@ -19,6 +19,7 @@ Chosen: the **Standard** ElevenLabs scenario (2 takes per block, about 34,000 cr
 | Fact check | 36 of 44 claims verified, no narration change. R01 checked against the APA resolution you supplied (S40 verified). Open: D05 *People v. Henning* (S21–S26, S43, and block 00.2), Draper's conviction year (S42). |
 | Voice auditions ★ | Robert, Michael, Magnus, Simone, 2 takes each on 00.2 + 00.3 (3,544 credits). You chose **Ryan – American Documentary Narrator** instead. |
 | Final read | 25 of 31 blocks recorded with Ryan, 2 takes each (plus a slower pair for 00.3). 00.2 and Chapter III wait for D05. |
+| Shot lists and templates (2026-12-06) | Done: `shots/NN-*.json` for all seven parts (100 shots), `SPEC.md`, `build/templates.py` (all templates), `tools/build_chapter.py`. Chapter I built and checked (`hyperframes check` ok); draft render for the sample-sequence approval ★. Shots on missing photos and clips show a labelled placeholder until the files arrive. |
 
 ## Decisions
 
@@ -35,8 +36,10 @@ Chosen: the **Standard** ElevenLabs scenario (2 takes per block, about 34,000 cr
 
 About 8 parameterised templates: chapter card (MG05), court page with lit passages (MG02), map zoom (MG01),
 timeline (MG03), claim/proof panel (MG04), labelled photo, footage in a TV or projector frame, titles and credits.
-Each chapter is a shot list in `SCRIPT.md` (shot, template, source ID, page, dates, label, cue word); a script
-turns it into the chapter's HyperFrames HTML and re-times it when the narration changes. Scripts check every
+Each chapter is a shot list in `shots/NN-name.json` (shot, template, parameters, source IDs, cue word);
+`python3 tools/build_chapter.py films/when-fiction-becomes-reality NN --check` turns it into the chapter's
+HyperFrames project and re-times it whenever a take, the text or the list changes. Cues are words in the
+chosen take ("01.3@A transcript"), found through its Whisper word timings, so cuts land on the words. Scripts check every
 on-screen name and date against `SOURCES.md`, title-safe margins and loudness; I review one contact sheet per
 chapter. Four approvals: facts, voice, a sample sequence, the final cut.
 

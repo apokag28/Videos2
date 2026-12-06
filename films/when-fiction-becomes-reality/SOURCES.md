@@ -22,6 +22,7 @@ editorial headnotes are not. Files are in `research/` (fetched by `tools/fetch_a
 | D08 | Byers v. Edmondson | Louisiana Court of Appeal, 1st Cir., June 5, 2002, No. 2001 CA 1184, 826 So. 2d 551; writ denied, La. Supreme Court, October 4, 2002, No. 2002-C-1811 | text from Harvard Caselaw Access Project, OCR | read |
 | R01 | APA Resolution on Violent Video Games, February 2020 revision to the 2015 resolution (approved by the APA Council of Representatives, February 2020; the PDF behind the March 3, 2020 announcement "APA reaffirms position on violent video games and violent behavior") | American Psychological Association, © 2020 APA, 3 pp. | PDF supplied by the user 2026-12-05, kept in `research/restricted/` (copyrighted: not committed). The press release itself was not read | read |
 | W1 | Wikipedia summaries: *Scream (1996 film)*, *Dexter (TV series)*, *Grand Theft Auto: San Andreas* | en.wikipedia.org, accessed 2026-12-05 | release facts only | read |
+| W2 | Wikipedia place coordinates: Pocatello, Idaho; Rising Sun, Indiana; Rocklin, California; Queens, New York; Ponchatoula, Louisiana | en.wikipedia.org REST summary API, accessed 2026-12-05 | map pins only (city centres, never a crime scene); in `build/places.json` | read |
 
 For D07 and D08 the visual is the court's own text, typeset, never the West headnotes or the database layout.
 The OCR misreads a few words (e.g. "Ponehatoula", "Natural Bom Killers"); quote from a corrected reading.
@@ -82,7 +83,7 @@ and mask violent detail that the story does not need.
 
 | ID | Speaker | Passage | Source | Status |
 |---|---|---|---|---|
-| Q1 | Brian Draper, video transcript reproduced by the court | "We're gonna be just like Scream except real life" | D01 p. 6 | verified; show this line only, mask the surrounding lines |
+| Q1 | Brian Draper, video transcript reproduced by the court | "We're gonna be just like Scream except real life terms." | D01 p. 6 | verified (the sentence runs onto the next printed line; quote and light it whole); show this sentence only, mask every other line |
 | Q2 | Indiana Court of Appeals | "Conley likes crime shows, like Dexter and CSI, and that Conley 'wanted to be just like [Dexter].'" | D03 p. 14 | verified |
 | Q3 | Second Circuit | "played three of four The Town movie clips admitted by the district court (lasting a total of one minute and seven seconds)" | D06 p. 5 | verified |
 | Q4 | Louisiana Court of Appeal | "Based on our viewing of the film, we conclude that nothing in it constitutes incitement." | D08 | verified |
@@ -108,3 +109,4 @@ them, show no portraits, and say nothing about them beyond the record.
   record's spelling). Open: D05 (Chapter III, 5 blocks), Draper's conviction year (on-screen card).
 - 2026-12-05: R01 checked against the APA resolution (2020 revision) supplied by the user. Block 06.2 is a fair
   summary; no change. Q5 added for the on-screen quotation.
+- 2026-12-05: Q1 completed: the sentence ends "real life terms." on the next printed line of D01 p. 6.

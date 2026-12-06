@@ -1,0 +1,64 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: #090c0e; overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 192px; top: 918px; font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .06em;
+       color: rgba(228,224,215,.62); text-transform: uppercase; white-space: nowrap; }
+.cred { position: absolute; right: 192px; top: 872px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .05em;
+        color: rgba(228,224,215,.42); text-align: right; white-space: nowrap; }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px;
+        background: linear-gradient(180deg, rgba(9,12,14,0), rgba(9,12,14,.88) 70%); }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+.sans { font-family: 'Inter', sans-serif; }
+.serif { font-family: 'Playfair Display', serif; }
+
+.nobg { background: none; }
+
+#card-w { background: radial-gradient(ellipse 80% 70% at 60% 50%, #13171a 0%, #090c0e 70%); }
+#card-num { position: absolute; right: 120px; top: 150px; font: 900 620px/1 'Inter', sans-serif; color: #e4e0d7;
+  letter-spacing: -.04em; opacity: 0; }
+#card-txt { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 192px 540px; }
+#card-chap { position: absolute; left: 192px; top: 352px; font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .6em; color: rgba(228,224,215,.62); }
+#card-title { position: absolute; left: 186px; top: 392px; font: 400 132px/1.1 'Playfair Display', serif; color: #e4e0d7;
+  white-space: nowrap; clip-path: inset(0 100% 0 0); }
+#card-sub { position: absolute; left: 192px; top: 560px; font: 400 40px 'Inter', sans-serif; color: rgba(228,224,215,.62); }
+#card-place { position: absolute; left: 192px; top: 640px; font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .14em; color: #a9544d; }
+
+.card-strip { position: absolute; top: -1200px; width: 132px; height: 3600px; opacity: .2;
+  background: repeating-linear-gradient(180deg, transparent 0 10px, #e4e0d7 10px 34px, transparent 34px 52px) 10px 0 / 18px 100% no-repeat,
+              repeating-linear-gradient(180deg, transparent 0 10px, #e4e0d7 10px 34px, transparent 34px 52px) 104px 0 / 18px 100% no-repeat,
+              repeating-linear-gradient(180deg, rgba(228,224,215,.18) 0 2px, transparent 2px 180px) 36px 0 / 60px 100% no-repeat; }
+  </style>
+  <div id="root" data-composition-id="card" data-width="1920" data-height="1080">
+    <div id="card-w" class="w" data-layout-allow-overflow>
+
+      <div id="card-s1" class="card-strip" style="left:40px"></div><div id="card-s2" class="card-strip" style="left:1748px"></div>
+      <div id="card-num">01</div>
+      <div id="card-txt">
+        <div id="card-chap">CHAPTER I</div>
+        <div id="card-title">Scream</div>
+        <div id="card-sub">The Recorded Evidence</div>
+        <div id="card-place">POCATELLO, IDAHO / 2006</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 9.0;
+      
+
+      tl.fromTo('#card-s1', {y: 0}, {y: 720, duration: D, ease: 'none'}, 0);tl.fromTo('#card-s2', {y: 720}, {y: 0, duration: D, ease: 'none'}, 0);
+      tl.fromTo('#card-num', {opacity: 0, y: 40}, {opacity: .12, y: 0, duration: 1.5, ease: 'sine.out'}, 1.5);
+      tl.fromTo('#card-chap', {opacity: 0, x: -14}, {opacity: 1, x: 0, duration: 1, ease: 'power3.out'}, 3);
+      tl.fromTo('#card-title', {clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)', duration: 1.5, ease: 'power3.inOut'}, 4);
+      tl.fromTo('#card-sub', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 5.5);
+      tl.fromTo('#card-place', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 5.8);
+      tl.fromTo('#card-txt', {scale: 1}, {scale: 1.03, duration: D - 5.5, ease: 'sine.inOut'}, 5.5);
+      tl.to('#card-w', {opacity: 0, duration: 1.4, ease: 'power2.in'}, Math.max(7.5, D - 1.5));
+      window.__timelines["card"] = tl;
+    })();
+  </script>
+</template>

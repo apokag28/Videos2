@@ -1,0 +1,305 @@
+{
+ "title": "I — Scream: The recorded evidence",
+ "start": "01:20",
+ "end": "04:30",
+ "blocks": [
+  "01.1",
+  "01.2",
+  "01.3",
+  "01.4",
+  "01.5"
+ ],
+ "shots": [
+  {
+   "id": "card",
+   "at": "01:20",
+   "tpl": "card",
+   "p": {
+    "num": "01",
+    "chapter": "CHAPTER I",
+    "title": "Scream",
+    "sub": "The Recorded Evidence",
+    "place": "POCATELLO, IDAHO / 2006",
+    "motif": "filmstrip"
+   }
+  },
+  {
+   "id": "projector",
+   "at": "01.1@In 1996",
+   "tpl": "footage",
+   "p": {
+    "src": "V01",
+    "frame": "full",
+    "grade": "desaturate"
+   },
+   "src": [
+    "V01"
+   ]
+  },
+  {
+   "id": "film-info",
+   "at": "01.1@Its characters",
+   "tpl": "type",
+   "p": {
+    "layout": "screen",
+    "lines": [
+     {
+      "t": "SCREAM",
+      "role": "heading"
+     },
+     {
+      "t": "1996",
+      "role": "date"
+     },
+     {
+      "t": "Directed by Wes Craven",
+      "role": "body"
+     }
+    ]
+   },
+   "src": [
+    "S1",
+    "W1"
+   ]
+  },
+  {
+   "id": "decade",
+   "at": "01.1@The distinction",
+   "tpl": "timeline",
+   "p": {
+    "events": [
+     {
+      "date": "1996",
+      "text": "Scream released"
+     },
+     {
+      "date": "2006",
+      "text": "Idaho murder investigation",
+      "at": "01.1@Ten years later",
+      "lit": true
+     }
+    ]
+   },
+   "src": [
+    "S1",
+    "S3"
+   ]
+  },
+  {
+   "id": "map",
+   "at": "01.1@investigation+0.9",
+   "tpl": "map",
+   "p": {
+    "place": "Pocatello",
+    "state": "Idaho",
+    "label": "POCATELLO, IDAHO"
+   },
+   "src": [
+    "G1",
+    "W2"
+   ]
+  },
+  {
+   "id": "pocatello",
+   "at": "01.2@Cassie Jo",
+   "tpl": "photo",
+   "p": {
+    "src": "P01",
+    "fit": "banner",
+    "label": "LOCATION · POCATELLO, IDAHO · JANUARY 2009 — NOT THE SCENE"
+   },
+   "src": [
+    "P01"
+   ]
+  },
+  {
+   "id": "cassie",
+   "at": "01.2@In September 2006",
+   "tpl": "type",
+   "p": {
+    "layout": "memorial",
+    "lines": [
+     {
+      "t": "Cassie Jo Stoddart",
+      "role": "name"
+     },
+     {
+      "t": "16 YEARS OLD",
+      "role": "date"
+     }
+    ]
+   },
+   "src": [
+    "S2"
+   ]
+  },
+  {
+   "id": "d01-victim",
+   "at": "01.2@were subsequently charged",
+   "tpl": "doc",
+   "p": {
+    "src": "D01",
+    "page": 1,
+    "light": [
+     "TOREY MICHAEL ADAMCIK",
+     {
+      "t": "the victim, Cassie Jo Stoddart (Stoddart)",
+      "at": "01.2@The investigation uncovered"
+     }
+    ],
+    "mode": "isolate",
+    "tag": "COURT RECORD · STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012 · P. 1"
+   },
+   "src": [
+    "D01",
+    "S4"
+   ]
+  },
+  {
+   "id": "camcorder",
+   "at": "02:36",
+   "tpl": "illus",
+   "p": {
+    "kind": "camcorder",
+    "label": "ILLUSTRATION — RECORDINGS REFERENCED IN COURT"
+   }
+  },
+  {
+   "id": "d01-docket",
+   "at": "01.3@The recordings were",
+   "tpl": "doc",
+   "p": {
+    "src": "D01",
+    "page": 1,
+    "light": [
+     "Docket No. 34639",
+     "Filed: January 25, 2012"
+    ],
+    "mode": "highlight",
+    "tag": "COURT RECORD · STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012 · P. 1"
+   },
+   "src": [
+    "D01"
+   ]
+  },
+  {
+   "id": "d01-scream",
+   "at": "01.3@A transcript",
+   "tpl": "doc",
+   "p": {
+    "src": "D01",
+    "page": 6,
+    "light": [
+     "We're gonna be just like Scream except real life terms."
+    ],
+    "mode": "isolate",
+    "tag": "COURT RECORD · STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012 · P. 6"
+   },
+   "src": [
+    "D01",
+    "Q1",
+    "S6"
+   ]
+  },
+  {
+   "id": "chain",
+   "at": "01.3@Unlike a resemblance",
+   "tpl": "flow",
+   "p": {
+    "nodes": [
+     "RECORDING",
+     "COURT TRANSCRIPT",
+     "EVIDENCE"
+    ]
+   }
+  },
+  {
+   "id": "two-rulings",
+   "at": "01.4@Both teenagers",
+   "tpl": "docpair",
+   "p": {
+    "pages": [
+     {
+      "src": "D02",
+      "page": 1,
+      "tag": "STATE v. DRAPER · 2011"
+     },
+     {
+      "src": "D01",
+      "page": 1,
+      "tag": "STATE v. ADAMCIK · 2012"
+     }
+    ]
+   },
+   "src": [
+    "D01",
+    "D02",
+    "S7"
+   ]
+  },
+  {
+   "id": "appeals",
+   "at": "01.4@Their cases",
+   "tpl": "timeline",
+   "p": {
+    "events": [
+     {
+      "date": "JUNE 2007",
+      "text": "Adamcik convicted",
+      "at": "01.4@Their cases"
+     },
+     {
+      "date": "SEPT 2011",
+      "text": "Draper appeal decided",
+      "at": "01.4@reached the Idaho"
+     },
+     {
+      "date": "JAN 2012",
+      "text": "Adamcik appeal decided",
+      "at": "01.4@Supreme Court+0.3"
+     }
+    ]
+   },
+   "src": [
+    "S8",
+    "S9",
+    "S42"
+   ]
+  },
+  {
+   "id": "d01-affirmed",
+   "at": "01.4@Adamcik's convictions",
+   "tpl": "doc",
+   "p": {
+    "src": "D01",
+    "page": 1,
+    "light": [
+     "SUBSTITUTE OPINION",
+     "Judgment of conviction for first-degree murder and conspiracy to commit first- degree murder is affirmed."
+    ],
+    "mode": "highlight",
+    "tag": "COURT RECORD · STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012 · P. 1"
+   },
+   "src": [
+    "D01",
+    "S9"
+   ]
+  },
+  {
+   "id": "cassie-end",
+   "at": "01.5@The film is remembered",
+   "tpl": "type",
+   "p": {
+    "layout": "memorial",
+    "lines": [
+     {
+      "t": "Cassie Jo Stoddart",
+      "role": "name"
+     }
+    ],
+    "fadeout": true
+   }
+  }
+ ],
+ "chapter": "01-scream"
+}

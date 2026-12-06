@@ -1,0 +1,45 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: #090c0e; overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 192px; top: 918px; font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .06em;
+       color: rgba(228,224,215,.62); text-transform: uppercase; white-space: nowrap; }
+.cred { position: absolute; right: 192px; top: 872px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .05em;
+        color: rgba(228,224,215,.42); text-align: right; white-space: nowrap; }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px;
+        background: linear-gradient(180deg, rgba(9,12,14,0), rgba(9,12,14,.88) 70%); }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+.sans { font-family: 'Inter', sans-serif; }
+.serif { font-family: 'Playfair Display', serif; }
+
+.nobg { background: none; }
+#appeals-line { position: absolute; left: 192px; top: 539px; width: 1536px; height: 2px; background: rgba(228,224,215,.18); transform-origin: 0 50%; }
+.appeals-tick { position: absolute; top: 527px; width: 2px; height: 26px; background: #e4e0d7; }
+.appeals-date { position: absolute; top: 452px; width: 420px; text-align: center; font: 400 32px 'IBM Plex Mono', monospace; letter-spacing: .1em; color: #e4e0d7; }
+.appeals-txt { position: absolute; top: 580px; width: 420px; text-align: center; font: 400 30px/1.35 'Inter', sans-serif; color: rgba(228,224,215,.62); }
+.appeals-dot { position: absolute; top: 531px; width: 18px; height: 18px; border-radius: 50%; background: #a9544d; }
+  </style>
+  <div id="root" data-composition-id="appeals" data-width="1920" data-height="1080">
+    <div id="appeals-w" class="w" data-layout-allow-overflow>
+<div id="appeals-line"></div>
+      <div id="appeals-g0"><div class="appeals-tick" style="left:447px"></div><div class="appeals-date" style="left:238px">JUNE 2007</div><div class="appeals-txt" style="left:238px">Adamcik convicted</div></div>
+      <div id="appeals-g1"><div class="appeals-tick" style="left:959px"></div><div class="appeals-date" style="left:750px">SEPT 2011</div><div class="appeals-txt" style="left:750px">Draper appeal decided</div></div>
+      <div id="appeals-g2"><div class="appeals-tick" style="left:1471px"></div><div class="appeals-date" style="left:1262px">JAN 2012</div><div class="appeals-txt" style="left:1262px">Adamcik appeal decided</div></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 12.69;
+      tl.fromTo('#appeals-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#appeals-line', {scaleX: 0}, {scaleX: 1, duration: 1.1, ease: 'power2.inOut'}, .3);
+      tl.fromTo('#appeals-g0', {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 0.9);
+      tl.fromTo('#appeals-g1', {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 2.02);
+      tl.fromTo('#appeals-g2', {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 3.26);
+      tl.fromTo('#appeals-w', {scale: 1}, {scale: 1.02, duration: D, ease: 'sine.inOut'}, 0);
+      window.__timelines["appeals"] = tl;
+    })();
+  </script>
+</template>

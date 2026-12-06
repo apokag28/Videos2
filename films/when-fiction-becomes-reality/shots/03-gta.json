@@ -1,0 +1,246 @@
+{
+ "title": "III — GTA: A defence built around a game",
+ "start": "07:40",
+ "end": "10:50",
+ "blocks": [
+  "03.1",
+  "03.2",
+  "03.3",
+  "03.4",
+  "03.5"
+ ],
+ "pending": "D05: People v. Henning not yet obtained; narration and D05 shots wait for it",
+ "shots": [
+  {
+   "id": "card",
+   "at": "07:40",
+   "tpl": "card",
+   "p": {
+    "num": "03",
+    "chapter": "CHAPTER III",
+    "title": "Grand Theft Auto",
+    "sub": "A Defence Built Around a Game",
+    "place": "ROCKLIN, CALIFORNIA / 2007",
+    "motif": "pixelgrid"
+   }
+  },
+  {
+   "id": "controller",
+   "at": "03.1@Grand Theft Auto changed",
+   "tpl": "illus",
+   "p": {
+    "kind": "controller",
+    "label": "ILLUSTRATION"
+   }
+  },
+  {
+   "id": "city",
+   "at": "03.1@Instead of watching",
+   "tpl": "illus",
+   "p": {
+    "kind": "city",
+    "label": "ILLUSTRATION"
+   }
+  },
+  {
+   "id": "release",
+   "at": "03.1@In 2007, an incident",
+   "tpl": "type",
+   "p": {
+    "layout": "screen",
+    "lines": [
+     {
+      "t": "GRAND THEFT AUTO: SAN ANDREAS",
+      "role": "heading"
+     },
+     {
+      "t": "RELEASED 2004",
+      "role": "date"
+     }
+    ]
+   },
+   "src": [
+    "S43"
+   ],
+   "pending": "D05"
+  },
+  {
+   "id": "map",
+   "at": "03.1@The defendant",
+   "tpl": "map",
+   "p": {
+    "place": "Rocklin",
+    "state": "California",
+    "label": "ROCKLIN, CALIFORNIA"
+   },
+   "src": [
+    "G1"
+   ]
+  },
+  {
+   "id": "rocklin",
+   "at": "03.2@In July 2007",
+   "tpl": "photo",
+   "p": {
+    "src": "P04",
+    "fit": "full",
+    "label": "LOCATION · ROCKLIN, CALIFORNIA · OCTOBER 2012 — NOT THE SCENE"
+   },
+   "src": [
+    "P04"
+   ]
+  },
+  {
+   "id": "d05-caption",
+   "at": "03.2@He was subsequently",
+   "tpl": "doc",
+   "p": {
+    "src": "D05",
+    "page": 1,
+    "light": [
+     "C060371"
+    ],
+    "mode": "highlight"
+   },
+   "src": [
+    "D05"
+   ],
+   "pending": "D05"
+  },
+  {
+   "id": "offences",
+   "at": "03.2@Henning was convicted",
+   "tpl": "type",
+   "p": {
+    "layout": "left",
+    "lines": [
+     {
+      "t": "JULY 2007",
+      "role": "date"
+     },
+     {
+      "t": "CRIMINAL OFFENCES",
+      "role": "heading"
+     }
+    ]
+   },
+   "src": [
+    "S22",
+    "S24"
+   ],
+   "pending": "D05"
+  },
+  {
+   "id": "d05-room",
+   "at": "08:58",
+   "tpl": "doc",
+   "p": {
+    "src": "D05",
+    "page": 1,
+    "mode": "reading"
+   },
+   "src": [
+    "D05"
+   ],
+   "pending": "D05"
+  },
+  {
+   "id": "d05-game",
+   "at": "03.3@Henning maintained",
+   "tpl": "doc",
+   "p": {
+    "src": "D05",
+    "mode": "isolate",
+    "light": [
+     "Grand Theft Auto"
+    ]
+   },
+   "src": [
+    "D05",
+    "S25"
+   ],
+   "pending": "D05"
+  },
+  {
+   "id": "questions",
+   "at": "03.3@The appellate court",
+   "tpl": "compare",
+   "p": {
+    "left": "PROCEDURAL QUESTION",
+    "right": "FACTUAL BASIS",
+    "link": "none",
+    "icons": "documents"
+   }
+  },
+  {
+   "id": "d05-date",
+   "at": "03.4@In October 2009",
+   "tpl": "doc",
+   "p": {
+    "src": "D05",
+    "page": 1,
+    "light": [
+     "2009"
+    ],
+    "mode": "highlight"
+   },
+   "src": [
+    "D05",
+    "S26"
+   ],
+   "pending": "D05"
+  },
+  {
+   "id": "errors",
+   "at": "03.4@However",
+   "tpl": "compare",
+   "p": {
+    "left": "PROCEDURAL ERRORS FOUND",
+    "right": "ERRORS DEEMED HARMLESS",
+    "link": "sequence"
+   },
+   "src": [
+    "S26"
+   ],
+   "pending": "D05"
+  },
+  {
+   "id": "d05-affirmed",
+   "at": "03.4@The conviction was affirmed",
+   "tpl": "doc",
+   "p": {
+    "src": "D05",
+    "mode": "highlight",
+    "light": [
+     "affirmed"
+    ]
+   },
+   "src": [
+    "D05",
+    "S26"
+   ],
+   "pending": "D05"
+  },
+  {
+   "id": "city-soft",
+   "at": "03.5@The court record",
+   "tpl": "illus",
+   "p": {
+    "kind": "city",
+    "soft": true,
+    "label": "ILLUSTRATION"
+   }
+  },
+  {
+   "id": "lights-out",
+   "at": "10:40",
+   "tpl": "illus",
+   "p": {
+    "kind": "city",
+    "lightsout": true,
+    "label": "ILLUSTRATION"
+   }
+  }
+ ],
+ "chapter": "03-gta"
+}

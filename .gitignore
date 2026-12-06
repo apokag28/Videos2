@@ -35,3 +35,7 @@ films/**/research/maps/
 
 # Copyrighted research copies: read here, never published in this public repo
 films/**/research/restricted/
+films/**/chapters/*/assets/
+
+# HyperFrames caches, check reports and project history (machine-local)
+films/**/chapters/*/.hyperframes/

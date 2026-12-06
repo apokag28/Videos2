@@ -1,0 +1,155 @@
+{
+ "chapter": "01-scream",
+ "length": 190.0,
+ "vo": {
+  "01.1": {
+   "start": 9.4,
+   "text": "In 1996, Wes Craven's Scream introduced audiences to a horror film that was unusually aware of its own genre. Its characters understood horror movies and discussed the rules that supposedly governed them. The distinction between fictional entertainment and real danger became part of the story itself. Ten years later, the film's title appeared in an Idaho murder investigation.",
+   "src": "assets/vo/01.1.wav",
+   "dur": 25.599958333333333,
+   "take": "01.1-a.mp3"
+  },
+  "01.2": {
+   "start": 44.4,
+   "text": "Cassie Jo Stoddart was sixteen years old. She attended high school in Pocatello, a city in southeastern Idaho. In September 2006, she was murdered. Two teenagers from her school, Brian Draper and Torey Adamcik, were subsequently charged in connection with her death. The investigation uncovered something that would become central to their criminal trials: recordings made by the defendants themselves.",
+   "src": "assets/vo/01.2.wav",
+   "dur": 28.5199375,
+   "take": "01.2-a.mp3"
+  },
+  "01.3": {
+   "start": 90.4,
+   "text": "The recordings were significant because they existed before the murder. They allowed investigators and prosecutors to examine what the defendants had discussed in advance. A transcript reproduced in a later Idaho Supreme Court opinion contains an explicit reference to Scream. Unlike a resemblance noticed by a journalist after the event, this connection came from material examined during the criminal proceedings.",
+   "src": "assets/vo/01.3.wav",
+   "dur": 26.609958333333335,
+   "take": "01.3-a.mp3"
+  },
+  "01.4": {
+   "start": 124.4,
+   "text": "Both teenagers were convicted of first-degree murder in separate trials and sentenced to life imprisonment without parole. Their cases subsequently reached the Idaho Supreme Court. Draper's murder conviction was upheld in 2011, although his conspiracy conviction was overturned at that stage. Adamcik's convictions and sentences were affirmed in a substitute opinion issued in January 2012. The court records establish their legal responsibility. They do not establish that the film, by itself, caused the murder.",
+   "src": "assets/vo/01.4.wav",
+   "dur": 35.9399375,
+   "take": "01.4-a.mp3"
+  },
+  "01.5": {
+   "start": 163.4,
+   "text": "The film is remembered as a milestone in horror cinema. But Cassie was not a character in a horror story. Her life, and the loss experienced by those who loved her, belonged entirely to reality.",
+   "src": "assets/vo/01.5.wav",
+   "dur": 13.789979166666667,
+   "take": "01.5-a.mp3"
+  }
+ },
+ "shots": [
+  {
+   "id": "card",
+   "tpl": "card",
+   "start": 0.0,
+   "end": 9.0,
+   "at": "01:20"
+  },
+  {
+   "id": "projector",
+   "tpl": "footage",
+   "start": 9.0,
+   "end": 17.91,
+   "at": "01.1@In 1996"
+  },
+  {
+   "id": "film-info",
+   "tpl": "type",
+   "start": 17.91,
+   "end": 23.78,
+   "at": "01.1@Its characters"
+  },
+  {
+   "id": "decade",
+   "tpl": "timeline",
+   "start": 23.78,
+   "end": 34.4,
+   "at": "01.1@The distinction"
+  },
+  {
+   "id": "map",
+   "tpl": "map",
+   "start": 34.4,
+   "end": 44.0,
+   "at": "01.1@investigation+0.9"
+  },
+  {
+   "id": "pocatello",
+   "tpl": "photo",
+   "start": 44.0,
+   "end": 53.01,
+   "at": "01.2@Cassie Jo"
+  },
+  {
+   "id": "cassie",
+   "tpl": "type",
+   "start": 53.01,
+   "end": 60.74,
+   "at": "01.2@In September 2006"
+  },
+  {
+   "id": "d01-victim",
+   "tpl": "doc",
+   "start": 60.74,
+   "end": 76.0,
+   "at": "01.2@were subsequently charged"
+  },
+  {
+   "id": "camcorder",
+   "tpl": "illus",
+   "start": 76.0,
+   "end": 90.0,
+   "at": "02:36"
+  },
+  {
+   "id": "d01-docket",
+   "tpl": "doc",
+   "start": 90.0,
+   "end": 101.4,
+   "at": "01.3@The recordings were"
+  },
+  {
+   "id": "d01-scream",
+   "tpl": "doc",
+   "start": 101.4,
+   "end": 108.91,
+   "at": "01.3@A transcript"
+  },
+  {
+   "id": "chain",
+   "tpl": "flow",
+   "start": 108.91,
+   "end": 124.0,
+   "at": "01.3@Unlike a resemblance"
+  },
+  {
+   "id": "two-rulings",
+   "tpl": "docpair",
+   "start": 124.0,
+   "end": 132.07,
+   "at": "01.4@Both teenagers"
+  },
+  {
+   "id": "appeals",
+   "tpl": "timeline",
+   "start": 132.07,
+   "end": 144.26,
+   "at": "01.4@Their cases"
+  },
+  {
+   "id": "d01-affirmed",
+   "tpl": "doc",
+   "start": 144.26,
+   "end": 163.0,
+   "at": "01.4@Adamcik's convictions"
+  },
+  {
+   "id": "cassie-end",
+   "tpl": "type",
+   "start": 163.0,
+   "end": 190.0,
+   "at": "01.5@The film is remembered"
+  }
+ ]
+}

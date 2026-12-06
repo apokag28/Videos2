@@ -1,0 +1,210 @@
+{
+ "title": "Epilogue and closing credits",
+ "start": "17:10",
+ "end": "19:00",
+ "blocks": [
+  "06.1",
+  "06.2",
+  "06.3"
+ ],
+ "shots": [
+  {
+   "id": "evidence",
+   "at": "17:10",
+   "tpl": "fragments",
+   "p": {
+    "word": "EVIDENCE",
+    "pages": [
+     [
+      "D01",
+      6
+     ],
+     [
+      "D03",
+      14
+     ],
+     [
+      "D05",
+      1
+     ],
+     [
+      "D06",
+      5
+     ],
+     [
+      "D08",
+      0
+     ]
+    ]
+   },
+   "src": [
+    "D01",
+    "D03",
+    "D05",
+    "D06",
+    "D08"
+   ]
+  },
+  {
+   "id": "matrix",
+   "at": "06.1@Five cases",
+   "tpl": "matrix",
+   "p": {
+    "rows": [
+     [
+      "SCREAM",
+      "Recorded references"
+     ],
+     [
+      "DEXTER",
+      "Witness testimony"
+     ],
+     [
+      "GTA",
+      "Defendant's legal argument"
+     ],
+     [
+      "THE TOWN",
+      "Evidence admitted at trial"
+     ],
+     [
+      "NATURAL BORN KILLERS",
+      "Disputed civil allegations"
+     ]
+    ],
+    "every": 6
+   }
+  },
+  {
+   "id": "apa",
+   "at": "06.2@In 2020",
+   "tpl": "type",
+   "p": {
+    "layout": "quote",
+    "lines": [
+     {
+      "t": "AMERICAN PSYCHOLOGICAL ASSOCIATION",
+      "role": "heading"
+     },
+     {
+      "t": "2020",
+      "role": "date"
+     },
+     {
+      "t": "“Attributing violence to violent video gaming is not scientifically sound.”",
+      "role": "quote"
+     },
+     {
+      "t": "APA, RESOLUTION ON VIOLENT VIDEO GAMES, FEBRUARY 2020 REVISION",
+      "role": "footer"
+     }
+    ]
+   },
+   "src": [
+    "R01",
+    "S40",
+    "Q5"
+   ]
+  },
+  {
+   "id": "no-arrows",
+   "at": "06.2@Research into aggression",
+   "tpl": "compare",
+   "p": {
+    "items": [
+     "EXPOSURE",
+     "AGGRESSION",
+     "CRIMINAL VIOLENCE"
+    ],
+    "link": "none"
+   },
+   "src": [
+    "S40"
+   ]
+  },
+  {
+   "id": "not-causation",
+   "at": "06.2@Individual circumstances",
+   "tpl": "type",
+   "p": {
+    "layout": "title",
+    "lines": [
+     {
+      "t": "Influence is not the same as causation",
+      "role": "title"
+     }
+    ]
+   }
+  },
+  {
+   "id": "screen-off",
+   "at": "06.3@Fiction allows",
+   "tpl": "illus",
+   "p": {
+    "kind": "cinema",
+    "off": true,
+    "label": "ILLUSTRATION"
+   }
+  },
+  {
+   "id": "remembrance",
+   "at": "18:35",
+   "tpl": "type",
+   "p": {
+    "layout": "credits",
+    "lines": [
+     {
+      "t": "In remembrance of Cassie Jo Stoddart, Conner Conley and William Savage,",
+      "role": "body"
+     },
+     {
+      "t": "and in recognition of Patsy Byers and everyone affected by these crimes.",
+      "role": "body"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sources",
+   "at": "18:43",
+   "tpl": "type",
+   "p": {
+    "layout": "credits",
+    "lines": [
+     {
+      "t": "RESEARCH SOURCES",
+      "role": "date"
+     },
+     {
+      "t": "Idaho, Indiana, California, federal and Louisiana courts",
+      "role": "body"
+     }
+    ]
+   }
+  },
+  {
+   "id": "credits",
+   "at": "18:51",
+   "tpl": "type",
+   "p": {
+    "layout": "credits",
+    "lines": [
+     {
+      "t": "Narration: ElevenLabs voice Ryan · Photographs and footage: Wikimedia Commons contributors (licenses in the description) · Map data: Natural Earth",
+      "role": "small"
+     },
+     {
+      "t": "Full credits and sources in the description",
+      "role": "small"
+     },
+     {
+      "t": "SILOTT",
+      "role": "logo"
+     }
+    ],
+    "silence_last": 2
+   }
+  }
+ ],
+ "chapter": "06-epilogue"
+}

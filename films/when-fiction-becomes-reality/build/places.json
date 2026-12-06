@@ -1,0 +1,33 @@
+{
+ "_source": "W2: Wikipedia page coordinates (REST summary API), accessed 2026-12-05. City centres, not crime scenes.",
+ "Pocatello": {
+  "lat": 42.8622,
+  "lon": -112.4506,
+  "wikipedia": "https://en.wikipedia.org/wiki/Pocatello%2C_Idaho",
+  "src": "W2"
+ },
+ "Rising Sun": {
+  "lat": 38.9531,
+  "lon": -84.8544,
+  "wikipedia": "https://en.wikipedia.org/wiki/Rising_Sun%2C_Indiana",
+  "src": "W2"
+ },
+ "Rocklin": {
+  "lat": 38.8,
+  "lon": -121.2467,
+  "wikipedia": "https://en.wikipedia.org/wiki/Rocklin%2C_California",
+  "src": "W2"
+ },
+ "Ponchatoula": {
+  "lat": 30.4403,
+  "lon": -90.4425,
+  "wikipedia": "https://en.wikipedia.org/wiki/Ponchatoula%2C_Louisiana",
+  "src": "W2"
+ },
+ "Queens": {
+  "lat": 40.7136,
+  "lon": -73.8281,
+  "wikipedia": "https://en.wikipedia.org/wiki/Queens",
+  "src": "W2"
+ }
+}

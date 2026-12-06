@@ -1,0 +1,38 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: #090c0e; overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 192px; top: 918px; font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .06em;
+       color: rgba(228,224,215,.62); text-transform: uppercase; white-space: nowrap; }
+.cred { position: absolute; right: 192px; top: 872px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .05em;
+        color: rgba(228,224,215,.42); text-align: right; white-space: nowrap; }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px;
+        background: linear-gradient(180deg, rgba(9,12,14,0), rgba(9,12,14,.88) 70%); }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+.sans { font-family: 'Inter', sans-serif; }
+.serif { font-family: 'Playfair Display', serif; }
+
+.nobg { background: none; }
+
+#fx-v { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.38) 100%); }
+#fx-g { position: absolute; inset: 0; background-image: url(assets/fx/grain.png); background-size: 256px 256px; opacity: .07; mix-blend-mode: overlay; }
+
+  </style>
+  <div id="root" data-composition-id="fx" data-width="1920" data-height="1080">
+    <div id="fx-w" class="w nobg" data-layout-allow-overflow>
+      <div id="fx-v"></div>
+      <div id="fx-g"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 190.0;
+      
+tl.fromTo('#fx-g', {backgroundPosition: '0px 0px'}, {backgroundPosition: '-221160px -139080px', duration: D, ease: 'steps(2280)'}, 0);
+      window.__timelines["fx"] = tl;
+    })();
+  </script>
+</template>

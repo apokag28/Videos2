@@ -1,0 +1,267 @@
+{
+ "title": "IV — The Town: Hollywood in court",
+ "start": "10:50",
+ "end": "14:00",
+ "blocks": [
+  "04.1",
+  "04.2",
+  "04.3",
+  "04.4",
+  "04.5"
+ ],
+ "shots": [
+  {
+   "id": "card",
+   "at": "10:50",
+   "tpl": "card",
+   "p": {
+    "num": "04",
+    "chapter": "CHAPTER IV",
+    "title": "The Town",
+    "sub": "Hollywood in Court",
+    "place": "QUEENS, NEW YORK / 2010–2017",
+    "motif": "streetgrid"
+   }
+  },
+  {
+   "id": "marquee",
+   "at": "04.1@In September 2010",
+   "tpl": "illus",
+   "p": {
+    "kind": "marquee",
+    "text": [
+     "THE TOWN",
+     "SEPTEMBER 2010"
+    ],
+    "label": "ILLUSTRATION"
+   },
+   "src": [
+    "S27"
+   ]
+  },
+  {
+   "id": "projector",
+   "at": "04.1@Set in Boston",
+   "tpl": "footage",
+   "p": {
+    "src": "V01",
+    "frame": "full",
+    "grade": "desaturate",
+    "end": "beam-to-line"
+   },
+   "src": [
+    "V01"
+   ]
+  },
+  {
+   "id": "d06-heading",
+   "at": "04.1@Seven years later",
+   "tpl": "doc",
+   "p": {
+    "src": "D06",
+    "page": 1,
+    "light": [
+     "United States Court of Appeals",
+     "March 8, 2017"
+    ],
+    "mode": "highlight",
+    "tag": "COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 1"
+   },
+   "src": [
+    "D06",
+    "S32"
+   ]
+  },
+  {
+   "id": "queens",
+   "at": "04.2@The criminal investigation",
+   "tpl": "photo",
+   "p": {
+    "src": "P05",
+    "fit": "full",
+    "label": "LOCATION · QUEENS, NEW YORK · OCTOBER 2012 — NOT THE SCENE"
+   },
+   "src": [
+    "P05"
+   ]
+  },
+  {
+   "id": "robberies",
+   "at": "04.2@The first occurred",
+   "tpl": "timeline",
+   "p": {
+    "events": [
+     {
+      "date": "FEB 2010",
+      "text": "First robbery"
+     },
+     {
+      "date": "FEB 2012",
+      "text": "Second robbery"
+     }
+    ],
+    "space": [
+     0,
+     2
+    ]
+   },
+   "src": [
+    "S28"
+   ]
+  },
+  {
+   "id": "release",
+   "at": "04.2@And there was",
+   "tpl": "timeline",
+   "p": {
+    "events": [
+     {
+      "date": "FEB 2010",
+      "text": "First robbery"
+     },
+     {
+      "date": "SEP 2010",
+      "text": "Film released",
+      "lit": true
+     },
+     {
+      "date": "FEB 2012",
+      "text": "Second robbery"
+     }
+    ],
+    "hold_dim": true
+   },
+   "src": [
+    "S28",
+    "S29"
+   ]
+  },
+  {
+   "id": "d06-clips",
+   "at": "04.3@During the 2013",
+   "tpl": "doc",
+   "p": {
+    "src": "D06",
+    "page": 5,
+    "light": [
+     "played three of four The Town movie clips admitted by the district court (lasting a total of one minute and seven seconds)"
+    ],
+    "mode": "highlight",
+    "tag": "COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 5"
+   },
+   "src": [
+    "D06",
+    "Q3",
+    "S30",
+    "S31"
+   ]
+  },
+  {
+   "id": "frames",
+   "at": "04.3@Four excerpts",
+   "tpl": "frames",
+   "p": {
+    "count": 4,
+    "lit": 3
+   },
+   "src": [
+    "S31"
+   ]
+  },
+  {
+   "id": "runtime",
+   "at": "04.3@The film was not",
+   "tpl": "type",
+   "p": {
+    "layout": "number",
+    "lines": [
+     {
+      "t": "01:07",
+      "role": "number"
+     },
+     {
+      "t": "TOTAL FOOTAGE SHOWN TO THE JURY",
+      "role": "date"
+     }
+    ]
+   },
+   "src": [
+    "S31"
+   ]
+  },
+  {
+   "id": "scale",
+   "at": "04.4@The defence challenged",
+   "tpl": "compare",
+   "p": {
+    "left": "RELEVANCE",
+    "right": "UNFAIR PREJUDICE",
+    "link": "scale"
+   }
+  },
+  {
+   "id": "d06-issue",
+   "at": "04.4@In March 2017",
+   "tpl": "doc",
+   "p": {
+    "src": "D06",
+    "mode": "isolate",
+    "light": [
+     "abuse of discretion"
+    ]
+   },
+   "src": [
+    "D06",
+    "S32"
+   ],
+   "check": "pick the page and passage at build"
+  },
+  {
+   "id": "opinions",
+   "at": "04.4@One judge disagreed",
+   "tpl": "compare",
+   "p": {
+    "left": "MAJORITY OPINION",
+    "right": "CONCURRING OPINION",
+    "notes": [
+     "Within the judge's discretion",
+     "Error, but harmless"
+    ],
+    "link": "none"
+   },
+   "src": [
+    "S32"
+   ]
+  },
+  {
+   "id": "d06-outcome",
+   "at": "04.5@The convictions",
+   "tpl": "doc",
+   "p": {
+    "src": "D06",
+    "page": 2,
+    "mode": "highlight",
+    "light": [
+     "Monsalvatge",
+     "Byam",
+     "Dunkley"
+    ]
+   },
+   "src": [
+    "D06",
+    "S33"
+   ],
+   "check": "outcome per name, not one shared result"
+  },
+  {
+   "id": "book",
+   "at": "13:50",
+   "tpl": "illus",
+   "p": {
+    "kind": "book-to-screen",
+    "label": "ILLUSTRATION"
+   }
+  }
+ ],
+ "chapter": "04-the-town"
+}

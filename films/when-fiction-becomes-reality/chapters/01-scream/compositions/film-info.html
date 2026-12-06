@@ -1,0 +1,39 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: #090c0e; overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 192px; top: 918px; font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .06em;
+       color: rgba(228,224,215,.62); text-transform: uppercase; white-space: nowrap; }
+.cred { position: absolute; right: 192px; top: 872px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .05em;
+        color: rgba(228,224,215,.42); text-align: right; white-space: nowrap; }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px;
+        background: linear-gradient(180deg, rgba(9,12,14,0), rgba(9,12,14,.88) 70%); }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+.sans { font-family: 'Inter', sans-serif; }
+.serif { font-family: 'Playfair Display', serif; }
+
+.nobg { background: none; }
+#film-info-col { position: absolute; left:192px; top:0; width:1536px; height:1080px; justify-content:center; align-items:center; display: flex; flex-direction: column; gap: 26px; text-align: center; }#film-info-scr { position: absolute; left: 260px; top: 170px; width: 1400px; height: 700px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(228,224,215,.10), rgba(228,224,215,.03) 70%); border: 1px solid rgba(228,224,215,.18); }
+  </style>
+  <div id="root" data-composition-id="film-info" data-width="1920" data-height="1080">
+    <div id="film-info-w" class="w" data-layout-allow-overflow>
+<div id="film-info-scr"></div><div id="film-info-col"><div id="film-info-l0" style="font: 700 58px 'Inter', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #e4e0d7;">SCREAM</div><div id="film-info-l1" style="font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: rgba(228,224,215,.62);">1996</div><div id="film-info-l2" style="font: 400 34px/1.4 'Inter', sans-serif; color: rgba(228,224,215,.62);">Directed by Wes Craven</div></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 6.37;
+      tl.fromTo('#film-info-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#film-info-scr', {opacity: 0}, {opacity: 1, duration: 1.2, ease: 'sine.out'}, .2);
+      tl.fromTo('#film-info-l0', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 0.3);
+      tl.fromTo('#film-info-l1', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 0.55);
+      tl.fromTo('#film-info-l2', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 0.8);
+      tl.fromTo('#film-info-col', {scale: 1}, {scale: 1.025, duration: D, ease: 'sine.inOut'}, 0);
+      window.__timelines["film-info"] = tl;
+    })();
+  </script>
+</template>

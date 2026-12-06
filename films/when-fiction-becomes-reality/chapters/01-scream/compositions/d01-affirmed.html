@@ -1,0 +1,53 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: #090c0e; overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 192px; top: 918px; font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .06em;
+       color: rgba(228,224,215,.62); text-transform: uppercase; white-space: nowrap; }
+.cred { position: absolute; right: 192px; top: 872px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .05em;
+        color: rgba(228,224,215,.42); text-align: right; white-space: nowrap; }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px;
+        background: linear-gradient(180deg, rgba(9,12,14,0), rgba(9,12,14,.88) 70%); }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+.sans { font-family: 'Inter', sans-serif; }
+.serif { font-family: 'Playfair Display', serif; }
+
+.nobg { background: none; }
+
+#d01-affirmed-cam { position: absolute; left: 0; top: 0; width: 2021.1px; height: 2615.5px; overflow: hidden;
+  transform-origin: 0 0; box-shadow: 0 40px 120px rgba(0,0,0,.7); }
+#d01-affirmed-tint { position: absolute; inset: 0; background: #e4e0d7; mix-blend-mode: multiply; }
+#d01-affirmed-sweep { position: absolute; top: 0; left: -2021.1px; width: 4042.1px; height: 100%;
+  background: linear-gradient(90deg, rgba(21,25,27,0) 0%, rgba(21,25,27,0) 44%, rgba(21,25,27,.96) 56%, rgba(21,25,27,.96) 100%); }
+  </style>
+  <div id="root" data-composition-id="d01-affirmed" data-width="1920" data-height="1080">
+    <div id="d01-affirmed-w" class="w" data-layout-allow-overflow>
+
+      <div id="d01-affirmed-cam" data-layout-allow-overflow>
+        <img id="d01-affirmed-pg" src="assets/pages/D01-p1-238.png" class="abs" style="left:0;top:0;width:100%;height:100%" alt="">
+        <div id="d01-affirmed-tint"></div>
+        <svg id="d01-affirmed-mask" class="abs" style="left:0;top:0" width="2021.1" height="2615.5" viewBox="0 0 1 1" preserveAspectRatio="none">
+          <path fill="#15191b" fill-rule="evenodd" d="M0 0H1V1H0ZM0.5891 0.2991h0.2414v0.0226h-0.2414ZM0.1705 0.4371h0.6593v0.0226h-0.6593ZM0.1705 0.4545h0.2210v0.0226h-0.2210Z"/></svg>
+        <div id="d01-affirmed-r0-0" class="abs" style="left:1202.7px;top:840.1px;width:463.6px;height:3.4px;background:#a9544d;transform-origin:0 50%"></div><div id="d01-affirmed-r1-0" class="abs" style="left:356.7px;top:1201.0px;width:1308.2px;height:3.4px;background:#a9544d;transform-origin:0 50%"></div><div id="d01-affirmed-r1-1" class="abs" style="left:356.7px;top:1246.5px;width:422.4px;height:3.4px;background:#a9544d;transform-origin:0 50%"></div>
+      </div>
+      <div class="band"></div>
+      <div id="d01-affirmed-lbl" class="lbl">COURT RECORD · STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012 · P. 1</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 19.24;
+      tl.fromTo('#d01-affirmed-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#d01-affirmed-lbl', {opacity: 0, y: 0}, {opacity: 1, y: 0, duration: 0.6, ease: 'power3.out'}, 0.5);
+      tl.fromTo('#d01-affirmed-cam', {x: -1.0, y: -494.3, scale: 0.9500}, {x: -51.5, y: -545.1, scale: 1.0000, duration: 19.24, ease: 'sine.inOut'}, 0);
+      tl.fromTo('#d01-affirmed-mask', {opacity: 0}, {opacity: 0.58, duration: .8, ease: 'power2.inOut'}, .6);
+      tl.fromTo('#d01-affirmed-r0-0', {scaleX: 0}, {scaleX: 1, duration: .6, ease: 'power3.out'}, 0.70);
+      tl.fromTo('#d01-affirmed-r1-0', {scaleX: 0}, {scaleX: 1, duration: .6, ease: 'power3.out'}, 0.70);
+      tl.fromTo('#d01-affirmed-r1-1', {scaleX: 0}, {scaleX: 1, duration: .6, ease: 'power3.out'}, 1.00);
+      window.__timelines["d01-affirmed"] = tl;
+    })();
+  </script>
+</template>

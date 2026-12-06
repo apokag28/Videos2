@@ -1,0 +1,36 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: #090c0e; overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 192px; top: 918px; font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .06em;
+       color: rgba(228,224,215,.62); text-transform: uppercase; white-space: nowrap; }
+.cred { position: absolute; right: 192px; top: 872px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .05em;
+        color: rgba(228,224,215,.42); text-align: right; white-space: nowrap; }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px;
+        background: linear-gradient(180deg, rgba(9,12,14,0), rgba(9,12,14,.88) 70%); }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+.sans { font-family: 'Inter', sans-serif; }
+.serif { font-family: 'Playfair Display', serif; }
+
+.nobg { background: none; }
+#cassie-end-col { position: absolute; left:192px; top:0; width:1536px; height:1080px; justify-content:center; align-items:center; display: flex; flex-direction: column; gap: 26px; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="cassie-end" data-width="1920" data-height="1080">
+    <div id="cassie-end-w" class="w" data-layout-allow-overflow>
+<div id="cassie-end-col"><div id="cassie-end-l0" style="font: 400 84px/1.15 'Playfair Display', serif; color: #e4e0d7;">Cassie Jo Stoddart</div></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 27.5;
+      tl.fromTo('#cassie-end-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#cassie-end-l0', {opacity: 0, y: 0}, {opacity: 1, y: 0, duration: 1.6, ease: 'power3.out'}, 0.6);
+      tl.to(["#cassie-end-col"], {opacity: 0, duration: 2, ease: 'sine.inOut'}, Math.max(1, D - 2.4));
+      tl.fromTo('#cassie-end-col', {scale: 1}, {scale: 1.025, duration: D, ease: 'sine.inOut'}, 0);
+      window.__timelines["cassie-end"] = tl;
+    })();
+  </script>
+</template>

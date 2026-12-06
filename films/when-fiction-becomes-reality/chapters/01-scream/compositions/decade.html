@@ -1,0 +1,43 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: #090c0e; overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 192px; top: 918px; font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .06em;
+       color: rgba(228,224,215,.62); text-transform: uppercase; white-space: nowrap; }
+.cred { position: absolute; right: 192px; top: 872px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .05em;
+        color: rgba(228,224,215,.42); text-align: right; white-space: nowrap; }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px;
+        background: linear-gradient(180deg, rgba(9,12,14,0), rgba(9,12,14,.88) 70%); }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+.sans { font-family: 'Inter', sans-serif; }
+.serif { font-family: 'Playfair Display', serif; }
+
+.nobg { background: none; }
+#decade-line { position: absolute; left: 192px; top: 539px; width: 1536px; height: 2px; background: rgba(228,224,215,.18); transform-origin: 0 50%; }
+.decade-tick { position: absolute; top: 527px; width: 2px; height: 26px; background: #e4e0d7; }
+.decade-date { position: absolute; top: 452px; width: 420px; text-align: center; font: 400 32px 'IBM Plex Mono', monospace; letter-spacing: .1em; color: #e4e0d7; }
+.decade-txt { position: absolute; top: 580px; width: 420px; text-align: center; font: 400 30px/1.35 'Inter', sans-serif; color: rgba(228,224,215,.62); }
+.decade-dot { position: absolute; top: 531px; width: 18px; height: 18px; border-radius: 50%; background: #a9544d; }
+  </style>
+  <div id="root" data-composition-id="decade" data-width="1920" data-height="1080">
+    <div id="decade-w" class="w" data-layout-allow-overflow>
+<div id="decade-line"></div>
+      <div id="decade-g0"><div class="decade-tick" style="left:575px"></div><div class="decade-date" style="left:366px">1996</div><div class="decade-txt" style="left:366px">Scream released</div></div>
+      <div id="decade-g1"><div class="decade-tick" style="left:1343px"></div><div class="decade-date" style="left:1134px">2006</div><div class="decade-txt" style="left:1134px">Idaho murder investigation</div><div class="decade-dot" style="left:1335px"></div></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 11.12;
+      tl.fromTo('#decade-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#decade-line', {scaleX: 0}, {scaleX: 1, duration: 1.1, ease: 'power2.inOut'}, .3);
+      tl.fromTo('#decade-g0', {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 1.0);
+      tl.fromTo('#decade-g1', {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 6.97);
+      tl.fromTo('#decade-w', {scale: 1}, {scale: 1.02, duration: D, ease: 'sine.inOut'}, 0);
+      window.__timelines["decade"] = tl;
+    })();
+  </script>
+</template>

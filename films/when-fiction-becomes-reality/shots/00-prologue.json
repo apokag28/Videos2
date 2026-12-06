@@ -1,0 +1,200 @@
+{
+ "title": "Prologue — The other side of the screen",
+ "start": "00:00",
+ "end": "01:20",
+ "blocks": [
+  "00.1",
+  "00.2",
+  "00.3"
+ ],
+ "shots": [
+  {
+   "id": "black",
+   "at": "00:00",
+   "tpl": "type",
+   "p": {
+    "lines": []
+   },
+   "sound": "projector fades in"
+  },
+  {
+   "id": "projector",
+   "at": "00:03",
+   "tpl": "footage",
+   "p": {
+    "src": "V01",
+    "frame": "full",
+    "grade": "desaturate"
+   },
+   "src": [
+    "V01"
+   ]
+  },
+  {
+   "id": "static",
+   "at": "00:07",
+   "tpl": "footage",
+   "p": {
+    "src": "V02",
+    "frame": "tv"
+   },
+   "src": [
+    "V02"
+   ]
+  },
+  {
+   "id": "d06-sweep",
+   "at": "00:09",
+   "tpl": "doc",
+   "p": {
+    "src": "D06",
+    "page": 1,
+    "mode": "sweep",
+    "tag": "COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 1"
+   },
+   "cut": "hard",
+   "src": [
+    "D06"
+   ]
+  },
+  {
+   "id": "cinema",
+   "at": "00.1@A movie ends",
+   "tpl": "illus",
+   "p": {
+    "kind": "cinema",
+    "label": "ILLUSTRATION"
+   }
+  },
+  {
+   "id": "tv",
+   "at": "00.1@A television episode",
+   "tpl": "illus",
+   "p": {
+    "kind": "tv",
+    "label": "ILLUSTRATION"
+   }
+  },
+  {
+   "id": "monitor",
+   "at": "00.1@A video game",
+   "tpl": "illus",
+   "p": {
+    "kind": "monitor",
+    "label": "ILLUSTRATION"
+   }
+  },
+  {
+   "id": "pages",
+   "at": "00.1@But criminal investigations",
+   "tpl": "docstack",
+   "p": {
+    "pages": [
+     [
+      "D01",
+      1
+     ],
+     [
+      "D03",
+      1
+     ],
+     [
+      "D06",
+      1
+     ]
+    ]
+   },
+   "src": [
+    "D01",
+    "D03",
+    "D06"
+   ]
+  },
+  {
+   "id": "d01-p1",
+   "at": "00.2@In Idaho",
+   "tpl": "doc",
+   "p": {
+    "src": "D01",
+    "page": 1,
+    "light": [
+     "IN THE SUPREME COURT OF THE STATE OF IDAHO",
+     "Filed: January 25, 2012"
+    ],
+    "mode": "highlight",
+    "tag": "COURT RECORD · STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012 · P. 1"
+   },
+   "src": [
+    "D01",
+    "S5"
+   ]
+  },
+  {
+   "id": "d05-p1",
+   "at": "00.2@In California",
+   "tpl": "doc",
+   "p": {
+    "src": "D05",
+    "page": 1,
+    "light": [
+     "Grand Theft Auto"
+    ],
+    "mode": "highlight",
+    "tag": "COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 1"
+   },
+   "src": [
+    "D05",
+    "S21"
+   ],
+   "pending": "D05"
+  },
+  {
+   "id": "d06-town",
+   "at": "00.2@And in New York",
+   "tpl": "doc",
+   "p": {
+    "src": "D06",
+    "page": 5,
+    "light": [
+     "The Town"
+    ],
+    "mode": "highlight",
+    "tag": "COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 5"
+   },
+   "src": [
+    "D06",
+    "Q3"
+   ]
+  },
+  {
+   "id": "divider",
+   "at": "00.3@But when a crime",
+   "tpl": "compare",
+   "p": {
+    "left": "FICTION",
+    "right": "REALITY",
+    "middle": "EVIDENCE",
+    "link": "divider"
+   }
+  },
+  {
+   "id": "main-title",
+   "at": "01:12",
+   "tpl": "type",
+   "p": {
+    "layout": "title",
+    "lines": [
+     {
+      "t": "When Fiction Becomes Reality",
+      "role": "maintitle"
+     },
+     {
+      "t": "Crimes inspired by movies, television and video games",
+      "role": "subtitle"
+     }
+    ]
+   }
+  }
+ ],
+ "chapter": "00-prologue"
+}

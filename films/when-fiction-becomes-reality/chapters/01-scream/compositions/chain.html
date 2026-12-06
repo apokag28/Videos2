@@ -1,0 +1,46 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: #090c0e; overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 192px; top: 918px; font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .06em;
+       color: rgba(228,224,215,.62); text-transform: uppercase; white-space: nowrap; }
+.cred { position: absolute; right: 192px; top: 872px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .05em;
+        color: rgba(228,224,215,.42); text-align: right; white-space: nowrap; }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px;
+        background: linear-gradient(180deg, rgba(9,12,14,0), rgba(9,12,14,.88) 70%); }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+.sans { font-family: 'Inter', sans-serif; }
+.serif { font-family: 'Playfair Display', serif; }
+
+.nobg { background: none; }
+
+  </style>
+  <div id="root" data-composition-id="chain" data-width="1920" data-height="1080">
+    <div id="chain-w" class="w" data-layout-allow-overflow>
+<div id="chain-n0" class="abs" style="left:220px;top:450px;width:420px;height:180px;border:1px solid rgba(228,224,215,.18);background:rgba(40,45,47,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><div style="font: 700 58px 'Inter', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #e4e0d7;;font-size:36px;text-align:center;padding:0 24px">RECORDING</div></div>
+      <div id="chain-n1" class="abs" style="left:750px;top:450px;width:420px;height:180px;border:1px solid rgba(228,224,215,.18);background:rgba(40,45,47,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><div style="font: 700 58px 'Inter', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #e4e0d7;;font-size:36px;text-align:center;padding:0 24px">COURT TRANSCRIPT</div></div>
+      <div id="chain-a1" class="abs" style="left:654px;top:539px;width:82px;height:2px;background:#e4e0d7;transform-origin:0 50%"></div><div id="chain-h1" class="abs" style="left:724px;top:531px;width:0;height:0;border-left:14px solid #e4e0d7;border-top:9px solid transparent;border-bottom:9px solid transparent"></div>
+      <div id="chain-n2" class="abs" style="left:1280px;top:450px;width:420px;height:180px;border:1px solid rgba(228,224,215,.18);background:rgba(40,45,47,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><div style="font: 700 58px 'Inter', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #e4e0d7;;font-size:36px;text-align:center;padding:0 24px">EVIDENCE</div></div>
+      <div id="chain-a2" class="abs" style="left:1184px;top:539px;width:82px;height:2px;background:#e4e0d7;transform-origin:0 50%"></div><div id="chain-h2" class="abs" style="left:1254px;top:531px;width:0;height:0;border-left:14px solid #e4e0d7;border-top:9px solid transparent;border-bottom:9px solid transparent"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 15.59;
+      tl.fromTo('#chain-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#chain-n0', {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 0.5);
+      tl.fromTo('#chain-n1', {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 1.6);
+      tl.fromTo('#chain-a1', {scaleX: 0}, {scaleX: 1, duration: .5, ease: 'power2.out'}, 1.2000000000000002);
+      tl.fromTo('#chain-h1', {opacity: 0}, {opacity: 1, duration: .2}, 1.6);
+      tl.fromTo('#chain-n2', {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 2.7);
+      tl.fromTo('#chain-a2', {scaleX: 0}, {scaleX: 1, duration: .5, ease: 'power2.out'}, 2.3000000000000003);
+      tl.fromTo('#chain-h2', {opacity: 0}, {opacity: 1, duration: .2}, 2.7);
+      tl.to('#chain-n2', {borderColor: '#a9544d', duration: .6}, 3.8000000000000003);
+      tl.fromTo('#chain-w', {scale: 1.12}, {scale: 1, duration: D, ease: 'sine.out'}, 0);
+      window.__timelines["chain"] = tl;
+    })();
+  </script>
+</template>

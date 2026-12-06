@@ -1,0 +1,275 @@
+{
+ "title": "V — Natural Born Killers: Who is responsible?",
+ "start": "14:00",
+ "end": "17:10",
+ "blocks": [
+  "05.1",
+  "05.2",
+  "05.3",
+  "05.4",
+  "05.5"
+ ],
+ "shots": [
+  {
+   "id": "card",
+   "at": "14:00",
+   "tpl": "card",
+   "p": {
+    "num": "05",
+    "chapter": "CHAPTER V",
+    "title": "Natural Born Killers",
+    "sub": "Who Is Responsible?",
+    "place": "LOUISIANA / 1995–2002",
+    "motif": "columns"
+   }
+  },
+  {
+   "id": "static",
+   "at": "05.1@In 1994",
+   "tpl": "footage",
+   "p": {
+    "src": "V02",
+    "frame": "tv3"
+   },
+   "src": [
+    "V02"
+   ]
+  },
+  {
+   "id": "film-info",
+   "at": "05.1@Its exaggerated",
+   "tpl": "type",
+   "p": {
+    "layout": "screen",
+    "lines": [
+     {
+      "t": "NATURAL BORN KILLERS",
+      "role": "heading"
+     },
+     {
+      "t": "1994",
+      "role": "date"
+     },
+     {
+      "t": "Oliver Stone",
+      "role": "body"
+     }
+    ]
+   },
+   "src": [
+    "S34"
+   ]
+  },
+  {
+   "id": "layers",
+   "at": "05.1@The following year",
+   "tpl": "type",
+   "p": {
+    "layout": "layers",
+    "lines": [
+     {
+      "t": "MEDIA",
+      "role": "heading"
+     },
+     {
+      "t": "VIOLENCE",
+      "role": "heading"
+     },
+     {
+      "t": "RESPONSIBILITY",
+      "role": "heading"
+     }
+    ]
+   }
+  },
+  {
+   "id": "map",
+   "at": "05.2@In March 1995",
+   "tpl": "map",
+   "p": {
+    "place": "Ponchatoula",
+    "state": "Louisiana",
+    "label": "PONCHATOULA, LOUISIANA"
+   },
+   "src": [
+    "G1"
+   ]
+  },
+  {
+   "id": "ponchatoula",
+   "at": "05.2@She suffered",
+   "tpl": "photo",
+   "p": {
+    "src": "P06",
+    "fit": "vertical",
+    "label": "LOCATION · PONCHATOULA, LOUISIANA · JULY 2013 — NOT THE SCENE"
+   },
+   "src": [
+    "P06"
+   ]
+  },
+  {
+   "id": "names",
+   "at": "05.2@The incident involved",
+   "tpl": "type",
+   "p": {
+    "layout": "memorial-pair",
+    "lines": [
+     {
+      "t": "Patsy Byers",
+      "role": "name"
+     },
+     {
+      "t": "William Savage",
+      "role": "name"
+     }
+    ]
+   },
+   "src": [
+    "S35",
+    "S36"
+   ]
+  },
+  {
+   "id": "creek",
+   "at": "15:18",
+   "tpl": "photo",
+   "p": {
+    "src": "P07",
+    "fit": "full",
+    "label": "LANDSCAPE · PONCHATOULA CREEK · MARCH 2016 — NOT A CRIME LOCATION"
+   },
+   "src": [
+    "P07"
+   ]
+  },
+  {
+   "id": "d07-text",
+   "at": "05.3@Byers's lawsuit",
+   "tpl": "doctext",
+   "p": {
+    "src": "D07",
+    "passage": "pick at build: the allegation that the film inspired the crimes",
+    "tag": "COURT RECORD · BYERS v. EDMONDSON · LA. COURT OF APPEAL · 1998"
+   },
+   "src": [
+    "D07",
+    "S37"
+   ]
+  },
+  {
+   "id": "timeline-98",
+   "at": "05.3@In 1998",
+   "tpl": "timeline",
+   "p": {
+    "events": [
+     {
+      "date": "1995",
+      "text": "Criminal incident"
+     },
+     {
+      "date": "1998",
+      "text": "Civil appeal decided"
+     }
+    ]
+   },
+   "src": [
+    "S35",
+    "S38"
+   ]
+  },
+  {
+   "id": "not-liable",
+   "at": "05.3@That ruling did not",
+   "tpl": "compare",
+   "p": {
+    "left": "CLAIM ALLOWED TO PROCEED",
+    "right": "LIABILITY ESTABLISHED",
+    "link": "right-unlit"
+   },
+   "src": [
+    "S38"
+   ]
+  },
+  {
+   "id": "expression",
+   "at": "05.4@The litigation",
+   "tpl": "type",
+   "p": {
+    "layout": "title",
+    "lines": [
+     {
+      "t": "Freedom of Expression",
+      "role": "title"
+     }
+    ]
+   }
+  },
+  {
+   "id": "d08",
+   "at": "05.4@In 2002",
+   "tpl": "doctext",
+   "p": {
+    "src": "D08",
+    "passage": "Based on our viewing of the film, we conclude that nothing in it constitutes incitement.",
+    "date": "JUNE 5, 2002",
+    "tag": "COURT RECORD · BYERS v. EDMONDSON · LA. COURT OF APPEAL · 2002"
+   },
+   "src": [
+    "D08",
+    "Q4",
+    "S39"
+   ]
+  },
+  {
+   "id": "timeline-02",
+   "at": "05.4@The result demonstrated",
+   "tpl": "timeline",
+   "p": {
+    "events": [
+     {
+      "date": "1995",
+      "text": "Criminal incident"
+     },
+     {
+      "date": "1998",
+      "text": "Claim allowed to proceed"
+     },
+     {
+      "date": "2002",
+      "text": "Claims against filmmakers dismissed",
+      "lit": true
+     }
+    ]
+   },
+   "src": [
+    "S39"
+   ]
+  },
+  {
+   "id": "balance",
+   "at": "05.5@A work of fiction",
+   "tpl": "compare",
+   "p": {
+    "left": "EXPRESSION",
+    "right": "RESPONSIBILITY",
+    "link": "balance"
+   }
+  },
+  {
+   "id": "folders",
+   "at": "17:00",
+   "tpl": "folders",
+   "p": {
+    "cases": [
+     "STATE v. ADAMCIK",
+     "CONLEY v. STATE",
+     "PEOPLE v. HENNING",
+     "UNITED STATES v. MONSALVATGE",
+     "BYERS v. EDMONDSON"
+    ]
+   }
+  }
+ ],
+ "chapter": "05-natural-born-killers"
+}

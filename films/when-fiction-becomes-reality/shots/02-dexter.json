@@ -1,0 +1,270 @@
+{
+ "title": "II — Dexter: Identifying with fiction",
+ "start": "04:30",
+ "end": "07:40",
+ "blocks": [
+  "02.1",
+  "02.2",
+  "02.3",
+  "02.4",
+  "02.5"
+ ],
+ "shots": [
+  {
+   "id": "card",
+   "at": "04:30",
+   "tpl": "card",
+   "p": {
+    "num": "02",
+    "chapter": "CHAPTER II",
+    "title": "Dexter",
+    "sub": "Identifying with Fiction",
+    "place": "RISING SUN, INDIANA / 2009",
+    "motif": "doclayers"
+   }
+  },
+  {
+   "id": "tv",
+   "at": "02.1@In 2006",
+   "tpl": "illus",
+   "p": {
+    "kind": "tv",
+    "text": [
+     "DEXTER",
+     "2006",
+     "CRIME DRAMA"
+    ],
+    "label": "ILLUSTRATION"
+   },
+   "src": [
+    "S10"
+   ]
+  },
+  {
+   "id": "identities",
+   "at": "02.1@The series explored",
+   "tpl": "compare",
+   "p": {
+    "left": "PUBLIC IDENTITY",
+    "right": "SECRET IDENTITY",
+    "link": "overlap"
+   }
+  },
+  {
+   "id": "map",
+   "at": "02.1@Three years after",
+   "tpl": "map",
+   "p": {
+    "place": "Rising Sun",
+    "state": "Indiana",
+    "label": "RISING SUN, INDIANA"
+   },
+   "src": [
+    "G1"
+   ]
+  },
+  {
+   "id": "rising-sun",
+   "at": "02.2@Rising Sun is",
+   "tpl": "photo",
+   "p": {
+    "src": "P02",
+    "fit": "full",
+    "label": "LOCATION · RISING SUN, INDIANA · JUNE 2012 — NOT THE SCENE"
+   },
+   "src": [
+    "P02"
+   ]
+  },
+  {
+   "id": "conner",
+   "at": "02.2@In November 2009",
+   "tpl": "type",
+   "p": {
+    "layout": "memorial",
+    "lines": [
+     {
+      "t": "Conner Conley",
+      "role": "name"
+     },
+     {
+      "t": "10 YEARS OLD",
+      "role": "date"
+     }
+    ]
+   },
+   "src": [
+    "S12"
+   ]
+  },
+  {
+   "id": "courthouse",
+   "at": "02.2@The legal proceedings",
+   "tpl": "photo",
+   "p": {
+    "src": "P03",
+    "fit": "framed",
+    "label": "OHIO COUNTY COURTHOUSE, RISING SUN · JULY 2003"
+   },
+   "src": [
+    "P03"
+   ]
+  },
+  {
+   "id": "folder",
+   "at": "05:48",
+   "tpl": "docstack",
+   "p": {
+    "pages": [
+     [
+      "D03",
+      1
+     ],
+     [
+      "D04",
+      1
+     ],
+     [
+      "D03",
+      14
+     ]
+    ],
+    "focus_last": true
+   },
+   "src": [
+    "D03",
+    "D04"
+   ]
+  },
+  {
+   "id": "d03-dexter",
+   "at": "02.3@A 2021 Indiana",
+   "tpl": "doc",
+   "p": {
+    "src": "D03",
+    "page": 14,
+    "light": [
+     "Conley likes crime shows, like Dexter and CSI"
+    ],
+    "mode": "isolate",
+    "tag": "COURT RECORD · CONLEY v. STATE · INDIANA COURT OF APPEALS · 2021 · P. 14"
+   },
+   "src": [
+    "D03",
+    "Q2"
+   ]
+  },
+  {
+   "id": "d03-identify",
+   "at": "02.3@The witness also",
+   "tpl": "doc",
+   "p": {
+    "src": "D03",
+    "page": 14,
+    "light": [
+     "wanted to be just like [Dexter]"
+    ],
+    "mode": "isolate",
+    "tag": "COURT RECORD · CONLEY v. STATE · INDIANA COURT OF APPEALS · 2021 · P. 14"
+   },
+   "src": [
+    "D03",
+    "Q2"
+   ]
+  },
+  {
+   "id": "limits",
+   "at": "02.3@This is a documented",
+   "tpl": "compare",
+   "p": {
+    "left": "DOCUMENTED INTEREST",
+    "right": "PROVEN CAUSE",
+    "link": "incomplete"
+   }
+  },
+  {
+   "id": "courthouse-2",
+   "at": "02.4@Conley was sentenced",
+   "tpl": "photo",
+   "p": {
+    "src": "P03",
+    "fit": "framed",
+    "push": 0.02,
+    "label": "OHIO COUNTY COURTHOUSE, RISING SUN · JULY 2003"
+   },
+   "src": [
+    "P03"
+   ]
+  },
+  {
+   "id": "rulings",
+   "at": "02.4@The Indiana Supreme Court upheld",
+   "tpl": "timeline",
+   "p": {
+    "events": [
+     {
+      "date": "2010",
+      "text": "Life without parole"
+     },
+     {
+      "date": "2012",
+      "text": "Sentence upheld"
+     },
+     {
+      "date": "2021",
+      "text": "New hearing ordered"
+     },
+     {
+      "date": "2022",
+      "text": "Claim rejected; denial of relief upheld"
+     }
+    ]
+   },
+   "src": [
+    "S16",
+    "S17",
+    "S18",
+    "S19"
+   ]
+  },
+  {
+   "id": "d04",
+   "at": "02.4@But in March 2022",
+   "tpl": "doc",
+   "p": {
+    "src": "D04",
+    "page": 1,
+    "light": [
+     "March 23, 2022"
+    ],
+    "mode": "highlight",
+    "tag": "COURT RECORD · CONLEY v. STATE · INDIANA SUPREME COURT · 2022 · P. 1"
+   },
+   "src": [
+    "D04",
+    "S19"
+   ]
+  },
+  {
+   "id": "conner-end",
+   "at": "02.5@Fiction can become",
+   "tpl": "type",
+   "p": {
+    "layout": "memorial",
+    "lines": [
+     {
+      "t": "Conner Conley",
+      "role": "name"
+     },
+     {
+      "t": "2009",
+      "role": "date",
+      "keep": true
+     }
+    ],
+    "fadeout": "name"
+   }
+  }
+ ],
+ "chapter": "02-dexter"
+}

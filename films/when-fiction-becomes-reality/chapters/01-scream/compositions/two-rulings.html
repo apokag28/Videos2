@@ -1,0 +1,46 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: #090c0e; overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 192px; top: 918px; font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .06em;
+       color: rgba(228,224,215,.62); text-transform: uppercase; white-space: nowrap; }
+.cred { position: absolute; right: 192px; top: 872px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .05em;
+        color: rgba(228,224,215,.42); text-align: right; white-space: nowrap; }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px;
+        background: linear-gradient(180deg, rgba(9,12,14,0), rgba(9,12,14,.88) 70%); }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+.sans { font-family: 'Inter', sans-serif; }
+.serif { font-family: 'Playfair Display', serif; }
+
+.nobg { background: none; }
+
+  </style>
+  <div id="root" data-composition-id="two-rulings" data-width="1920" data-height="1080">
+    <div id="two-rulings-w" class="w" data-layout-allow-overflow>
+
+      <div id="two-rulings-p0" class="abs" style="left:296.8px;top:110px;width:618.2px;height:800px;box-shadow:0 30px 90px rgba(0,0,0,.7)">
+        <img src="assets/pages/D02-p1-150.png" class="abs" style="left:0;top:0;width:100%;height:100%" alt="">
+        <div class="abs" style="inset:0;background:#e4e0d7;mix-blend-mode:multiply"></div></div>
+      <div id="two-rulings-t0" class="abs mono" style="left:296.8px;top:930px;width:618.2px;text-align:center;font-size:28px;color:rgba(228,224,215,.62)">STATE v. DRAPER · 2011</div>
+      <div id="two-rulings-p1" class="abs" style="left:1005.0px;top:110px;width:618.2px;height:800px;box-shadow:0 30px 90px rgba(0,0,0,.7)">
+        <img src="assets/pages/D01-p1-150.png" class="abs" style="left:0;top:0;width:100%;height:100%" alt="">
+        <div class="abs" style="inset:0;background:#e4e0d7;mix-blend-mode:multiply"></div></div>
+      <div id="two-rulings-t1" class="abs mono" style="left:1005.0px;top:930px;width:618.2px;text-align:center;font-size:28px;color:rgba(228,224,215,.62)">STATE v. ADAMCIK · 2012</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 8.57;
+      tl.fromTo('#two-rulings-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#two-rulings-p0', {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 1.2, ease: 'power3.out'}, 0.3);
+      tl.fromTo('#two-rulings-t0', {opacity: 0, y: 0}, {opacity: 1, y: 0, duration: 0.6, ease: 'power3.out'}, 1.0);
+      tl.fromTo('#two-rulings-p1', {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 1.2, ease: 'power3.out'}, 0.8);
+      tl.fromTo('#two-rulings-t1', {opacity: 0, y: 0}, {opacity: 1, y: 0, duration: 0.6, ease: 'power3.out'}, 1.5);
+      tl.fromTo('#two-rulings-w', {scale: 1}, {scale: 1.03, duration: D, ease: 'sine.inOut'}, 0);
+      window.__timelines["two-rulings"] = tl;
+    })();
+  </script>
+</template>
