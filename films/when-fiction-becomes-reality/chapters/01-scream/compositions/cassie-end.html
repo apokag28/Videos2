@@ -24,14 +24,26 @@
 .sans { font-family: 'Inter', sans-serif; }
 
 .nobg { background: none; }
-#cassie-end-col { position: absolute; left:192px; top:0; width:1536px; height:1080px; justify-content:center; align-items:center; display: flex; flex-direction: column; gap: 24px; text-align: center; transform-origin: 50% 50%; }
-#cassie-end-col > div { text-wrap: balance; }
-#cassie-end-w { background: radial-gradient(ellipse 50% 45% at 50% 50%, #1f1c19 0%, #0d0d0d 60%, #08090a 100%); }
-#cassie-end-rule { width: 120px; height: 2px; background: #e2a948; opacity: .8; margin: 0 auto; transform-origin: 50% 50%; }
+
+.cassie-end-nk { font: 500 26px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; margin-bottom: 14px; }
+.cassie-end-nt { font: 600 84px/1.04 'Oswald', sans-serif; letter-spacing: .03em; color: #ece6da; text-transform: uppercase; white-space: nowrap;
+  text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+.cassie-end-nt.mem { font-weight: 400; letter-spacing: .1em; }
+.cassie-end-nr { width: 100%; max-width: 420px; height: 3px; background: #e2a948; margin: 18px 0 16px; transform-origin: 0 50%; }
+.cassie-end-nr.mem { height: 2px; background: rgba(236,230,218,.55); max-width: 260px; }
+.cassie-end-nd { font: 400 28px/1.45 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+#cassie-end-bd { position: absolute; inset: -60px; background: url(assets/media/graded/H01-cassie-jo-stoddart-portrait-bdN-c200_0_800_1000.jpg) center/cover; }
+#cassie-end-room { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 65% at 62% 48%, rgba(0,0,0,0) 30%, rgba(6,6,7,0.35) 100%); }
+#cassie-end-p0 { position: absolute; left: 959.3px; top: 120.0px; width: 810.7px; height: 760.0px; transform: rotate(-1.0deg);
+  border: 12px solid #efe9df; box-shadow: 0 36px 80px rgba(0,0,0,.7), 0 3px 10px rgba(0,0,0,.45); box-sizing: content-box; }
   </style>
   <div id="root" data-composition-id="cassie-end" data-width="1920" data-height="1080">
     <div id="cassie-end-w" class="w" data-layout-allow-overflow>
-<div id="cassie-end-col"><div id="cassie-end-l0" style="font: 400 96px/1.1 'Oswald', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #ece6da;">Cassie Jo Stoddart</div></div>
+<div id="cassie-end-bd"></div><div id="cassie-end-room"></div>
+      <img id="cassie-end-p0" src="assets/media/graded/H01-cassie-jo-stoddart-portrait-N-c200_0_800_1000.jpg" alt="">
+      <div id="cassie-end-n0" class="abs" style="left:150px;top:430px;width:719px"><div id="cassie-end-n0t" class="cassie-end-nt mem" style="font-size:71px">Cassie Jo Stoddart</div><div id="cassie-end-n0r" class="cassie-end-nr mem"></div></div>
+      <div class="top photo"></div>
       <div class="band"></div>
     </div>
   </div>
@@ -40,9 +52,12 @@
       const tl = gsap.timeline({ paused: true });
       const D = 27.5;
       tl.fromTo('#cassie-end-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
-      tl.fromTo('#cassie-end-l0', {opacity: 0, y: 0}, {opacity: 1, y: 0, duration: 1.8, ease: 'power3.out'}, 0.6);
-      tl.to(["#cassie-end-col"], {opacity: 0, duration: 2.4, ease: 'sine.inOut'}, Math.max(1, D - 2.8));
-      tl.fromTo('#cassie-end-col', {scale: 1}, {scale: 1.03, duration: D, ease: 'sine.inOut'}, 0);
+      tl.fromTo('#cassie-end-bd', {scale: 1.1}, {scale: 1.0, duration: D, ease: 'sine.out'}, 0);
+      tl.fromTo('#cassie-end-p0', {y: 26, scale: .985}, {y: 0, scale: 1, duration: 1.4, ease: 'power3.out'}, 0);
+      tl.fromTo('#cassie-end-p0', {scale: 1}, {scale: 1.035, duration: D, ease: 'sine.inOut', immediateRender: false}, 1.400);
+      tl.fromTo('#cassie-end-n0t', {opacity: 0, clipPath: 'inset(0% 100% 0% 0%)', x: -18}, {opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: 1.7, ease: 'power3.out'}, 4.600);
+      tl.fromTo('#cassie-end-n0r', {scaleX: 0}, {scaleX: 1, duration: .9, ease: 'power2.inOut'}, 4.950);
+      tl.to('#cassie-end-w', {opacity: 0, duration: 2.4, ease: 'sine.inOut'}, Math.max(1, D - 2.8));
       window.__timelines["cassie-end"] = tl;
     })();
   </script>

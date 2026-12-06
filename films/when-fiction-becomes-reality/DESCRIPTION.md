@@ -68,6 +68,11 @@ Music (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/, via Jamendo; edi
 - "A forgotten promise" by zero-project: https://www.jamendo.com/track/1640780
 - "The darkest hour" by zero-project: https://www.jamendo.com/track/1640794
 
+Photographs of the people named and key art are shown for identification and commentary. Key art: *Scream* ©
+Dimension Films; *Dexter* © Showtime; *Grand Theft Auto: San Andreas* © Rockstar Games; *The Town* © Warner Bros.
+Pictures; *Natural Born Killers* © Warner Bros. Surveillance image: NYPD. [Photo credits for H01–H05 to be added
+once their sources are confirmed.]
+
 Maps: made with Natural Earth. Fonts: Oswald, IBM Plex Mono, Inter (SIL Open Font License).
 Television static: generated for this film.
 

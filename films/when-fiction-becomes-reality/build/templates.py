@@ -17,7 +17,7 @@ import json
 import os
 
 import numpy as np
-from PIL import Image, ImageEnhance
+from PIL import Image, ImageEnhance, ImageFilter
 
 OBS, CHAR, PAPER, RED, AMBER = "#08090a", "#161718", "#ece6da", "#b0463a", "#e2a948"
 P2, P3 = "rgba(236,230,218,.64)", "rgba(236,230,218,.2)"
@@ -136,9 +136,13 @@ def light_beam(sid, x=38, angle=112, alpha=.07):
 # ---------------------------------------------------------------- media treatment (baked, never CSS filters)
 
 def graded(ctx, rel, look="A", crop=None):
-    """The look's grade for a photograph, written once next to the copy: lower saturation, a touch more
-    contrast, cool shadows and warm highlights, about 18% darker so labels and subtitles hold. crop, if
-    given, is [x0, y0, x1, y1] in fractions of the original, applied first."""
+    """The look's grade for a photograph, written once next to the copy. crop, if given, is [x0, y0, x1, y1]
+    in fractions of the original, applied first.
+      A  places, documents, defendants, investigation: lower saturation, a touch more contrast, cool shadows
+         and warm highlights, about 18% darker so labels and subtitles hold.
+      C  fiction (posters, key art, game art): the darker cinematic grade: deeper, teal shadows, warm
+         highlights, about 26% darker.
+      N  victims' photographs: natural, untouched colour (crop only)."""
     src = os.path.join(ctx.chdir, rel)
     tag = "-c" + "_".join(f"{int(round(v * 1000))}" for v in crop) if crop else ""
     out_rel = f"assets/media/graded/{os.path.splitext(os.path.basename(rel))[0]}-{look}{tag}.jpg"
@@ -151,14 +155,53 @@ def graded(ctx, rel, look="A", crop=None):
         W0, H0 = im.size
         im = im.crop((int(crop[0] * W0), int(crop[1] * H0), int(crop[2] * W0), int(crop[3] * H0)))
     im.thumbnail((3000, 3000))
-    im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(.55)).enhance(1.16)
+    if look == "N":
+        im.save(out, quality=95)
+        return out_rel
+    if look == "C":
+        im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(.74)).enhance(1.2)
+    else:
+        im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(.55)).enhance(1.16)
     a = np.asarray(im).astype(np.float32)
     lum = a.mean(axis=2, keepdims=True) / 255
-    a[..., 0:1] += 10 * np.clip(lum - .55, 0, 1)        # warm highlights
-    a[..., 2:3] += 14 * np.clip(.4 - lum, 0, 1)          # cool shadows
-    a[..., 2:3] -= 8 * np.clip(lum - .55, 0, 1)
-    a *= .82
-    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(out, quality=90)
+    if look == "C":
+        a[..., 0:1] += 16 * np.clip(lum - .5, 0, 1)      # warm highlights
+        a[..., 1:2] += 5 * np.clip(lum - .5, 0, 1)
+        a[..., 1:2] += 7 * np.clip(.42 - lum, 0, 1)      # teal shadows
+        a[..., 2:3] += 18 * np.clip(.42 - lum, 0, 1)
+        a[..., 2:3] -= 10 * np.clip(lum - .5, 0, 1)
+        a *= .74
+    else:
+        a[..., 0:1] += 10 * np.clip(lum - .55, 0, 1)    # warm highlights
+        a[..., 2:3] += 14 * np.clip(.4 - lum, 0, 1)      # cool shadows
+        a[..., 2:3] -= 8 * np.clip(lum - .55, 0, 1)
+        a *= .82
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(out, quality=92)
+    return out_rel
+
+
+def backdrop(ctx, rel, look="A", crop=None):
+    """The same photograph enlarged to fill the frame and deeply blurred: the room behind a print. Natural
+    colour for victims' photographs (only dimmed), the look's grade otherwise."""
+    src = os.path.join(ctx.chdir, rel)
+    tag = "-c" + "_".join(f"{int(round(v * 1000))}" for v in crop) if crop else ""
+    out_rel = f"assets/media/graded/{os.path.splitext(os.path.basename(rel))[0]}-bd{look}{tag}.jpg"
+    out = os.path.join(ctx.chdir, out_rel)
+    if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(src):
+        return out_rel
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    im = Image.open(src).convert("RGB")
+    if crop:
+        W0, H0 = im.size
+        im = im.crop((int(crop[0] * W0), int(crop[1] * H0), int(crop[2] * W0), int(crop[3] * H0)))
+    w, h = im.size
+    k = max(640 / w, 360 / h)
+    im = im.resize((max(640, round(w * k)), max(360, round(h * k))), Image.LANCZOS)
+    x0, y0 = (im.size[0] - 640) // 2, (im.size[1] - 360) // 2
+    im = im.crop((x0, y0, x0 + 640, y0 + 360)).filter(ImageFilter.GaussianBlur(16))
+    sat, bright = {"N": (.95, .58), "C": (.7, .36), "A": (.45, .42)}[look if look in ("N", "C") else "A"]
+    im = ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(sat)).enhance(bright)
+    im.save(out, quality=88)
     return out_rel
 
 
@@ -944,3 +987,197 @@ def matrix(sid, dur, p, ctx, xfade=0.5):
                     f'<div style="{ROLE["heading"]};font-size:40px;width:760px">{esc(a)}</div><div style="{ROLE["body"]}">{esc(b)}</div></div>')
         js.append(fade_in(f"#{sid}-r{k}", .5 + k * every, .9, 16))
     return scene(sid, dur, "", "\n      ".join(body), "\n".join("      " + j for j in js), xfade)
+
+
+# ---------------------------------------------------------------- people and key art (supplied photographs)
+
+def _cred_line(ctx, aid):
+    return (ctx.license(aid).get("credit_line") or "").upper()
+
+
+def _name_css(sid):
+    return f"""
+.{sid}-nk {{ font: 500 26px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: {AMBER}; text-transform: uppercase; margin-bottom: 14px; }}
+.{sid}-nt {{ font: 600 84px/1.04 'Oswald', sans-serif; letter-spacing: .03em; color: {PAPER}; text-transform: uppercase; white-space: nowrap;
+  text-shadow: 0 2px 14px rgba(0,0,0,.55); }}
+.{sid}-nt.mem {{ font-weight: 400; letter-spacing: .1em; }}
+.{sid}-nr {{ width: 100%; max-width: 420px; height: 3px; background: {AMBER}; margin: 18px 0 16px; transform-origin: 0 50%; }}
+.{sid}-nr.mem {{ height: 2px; background: rgba(236,230,218,.55); max-width: 260px; }}
+.{sid}-nd {{ font: 400 28px/1.45 'IBM Plex Mono', monospace; letter-spacing: .12em; color: {P2}; text-transform: uppercase; white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0,0,0,.6); }}"""
+
+
+def _name_html(sid, k, n, x, y, w, mem):
+    """A person's name as a motion title: kicker, the name (sized to its column), a rule, one detail line."""
+    size = int(min(84, w / (0.56 * max(8, len(n["name"]))), 80 if mem else 84))
+    return (f'<div id="{sid}-n{k}" class="abs" style="left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px">'
+            + (f'<div id="{sid}-n{k}k" class="{sid}-nk">{esc(n["kick"])}</div>' if n.get("kick") else "")
+            + f'<div id="{sid}-n{k}t" class="{sid}-nt{" mem" if mem else ""}" style="font-size:{size}px">{esc(n["name"])}</div>'
+            + f'<div id="{sid}-n{k}r" class="{sid}-nr{" mem" if mem else ""}"></div>'
+            + "".join(f'<div id="{sid}-n{k}d{j}" class="{sid}-nd">{esc(d)}</div>' for j, d in enumerate(_lines(n.get("detail"))))
+            + "</div>")
+
+
+def _lines(v):
+    return [] if not v else ([v] if isinstance(v, str) else list(v))
+
+
+def _name_js(sid, k, n, at, mem):
+    """The name is wiped on, left to right, as it slides into place; then the rule and the detail."""
+    d = 1.7 if mem else 1.0
+    js = []
+    if n.get("kick"):
+        js.append(f"tl.fromTo('#{sid}-n{k}k', {{opacity: 0, x: -14}}, {{opacity: 1, x: 0, duration: .6, ease: 'power3.out'}}, {max(0, at - .25):.3f});")
+    js.append(f"tl.fromTo('#{sid}-n{k}t', {{opacity: 0, clipPath: 'inset(0% 100% 0% 0%)', x: {-18 if mem else -34}}}, "
+              f"{{opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: {d}, ease: 'power3.out'}}, {at:.3f});")
+    js.append(f"tl.fromTo('#{sid}-n{k}r', {{scaleX: 0}}, {{scaleX: 1, duration: .9, ease: 'power2.inOut'}}, {at + .35:.3f});")
+    for j, _ in enumerate(_lines(n.get("detail"))):
+        js.append(f"tl.fromTo('#{sid}-n{k}d{j}', {{opacity: 0, x: -12}}, {{opacity: 1, x: 0, duration: .7, ease: 'power3.out'}}, {at + .65 + j * .25:.3f});")
+    return js
+
+
+def person(sid, dur, p, ctx, xfade=0.5):
+    """Photographs of real people, uncut, as prints in a room lit by their own blurred enlargement, with each
+    person's name written on as the narration says it. look N (victims: natural colour, softer title), A
+    (defendants and investigative material). layout: right (one print, name at left), pair (two prints side
+    by side, names beneath), left (the mirror of right), evidence (one print, callouts pointing at what the court
+    record describes). Two people's photographs never dissolve into each other: give the second shot "cut": "hard"."""
+    look, mem, layout = p.get("look", "A"), bool(p.get("memorial")), p.get("layout", "right")
+    prints = p["prints"]
+    rels = []
+    for pr in prints:
+        rel0 = ctx.asset(pr["src"])
+        if not rel0:
+            return placeholder(sid, dur, f"{pr['src']}: not supplied yet", p.get("label"), xfade)
+        rels.append((rel0, graded(ctx, rel0, look, pr.get("crop"))))
+    bd = backdrop(ctx, rels[0][0], look, prints[0].get("crop"))
+    border = "#efe9df" if look == "N" else "#e3dccd"
+    css = [_name_css(sid), f"#{sid}-bd {{ position: absolute; inset: -60px; background: url({bd}) center/cover; }}",
+           f"#{sid}-room {{ position: absolute; inset: 0; background: radial-gradient(ellipse 70% 65% at 62% 48%, rgba(0,0,0,0) 30%, rgba(6,6,7,{.35 if look == 'N' else .6}) 100%); }}"]
+    body = [f'<div id="{sid}-bd"></div><div id="{sid}-room"></div>']
+    js = [f"tl.fromTo('#{sid}-bd', {{scale: 1.1}}, {{scale: 1.0, duration: D, ease: 'sine.out'}}, 0);"]
+    boxes = []
+    for k, (pr, (_, rel)) in enumerate(zip(prints, rels)):
+        w, h = Image.open(os.path.join(ctx.chdir, rel)).size
+        if layout == "pair":
+            H = pr.get("h", 520); W = H * w / h
+            gap = 190
+            tot = sum(p2.get("h", 520) * Image.open(os.path.join(ctx.chdir, r2)).size[0] / Image.open(os.path.join(ctx.chdir, r2)).size[1]
+                      for p2, (_, r2) in zip(prints, rels)) + gap * (len(prints) - 1)
+            X = (1920 - tot) / 2 + sum(b[2] + gap for b in boxes); Y = 150
+        else:
+            H = pr.get("h", 720); W = H * w / h
+            if W > 880:
+                W = 880; H = W * h / w
+            X = 150 if layout == "left" else 1920 - 150 - W
+            Y = max(110, (1080 - H) / 2 - 40)
+        rot = pr.get("rot", [-1.4, 1.2][k % 2] if layout == "pair" else (1.0 if layout == "left" else -1.0))
+        boxes.append((X, Y, W, H))
+        css.append(f"""#{sid}-p{k} {{ position: absolute; left: {X:.1f}px; top: {Y:.1f}px; width: {W:.1f}px; height: {H:.1f}px; transform: rotate({rot}deg);
+  border: 12px solid {border}; box-shadow: 0 36px 80px rgba(0,0,0,.7), 0 3px 10px rgba(0,0,0,.45); box-sizing: content-box; }}""")
+        body.append(f'<img id="{sid}-p{k}" src="{rel}" alt="">')
+        n = pr.get("person")
+        at = n.get("at", .9 + k * 1.3) if n else .9 + k * 1.3
+        if k == 0 or at < 1.2:
+            js.append(f"tl.fromTo('#{sid}-p{k}', {{y: 26, scale: .985}}, {{y: 0, scale: 1, duration: 1.4, ease: 'power3.out'}}, 0);")
+        else:  # a later print arrives with its name
+            js.append(f"tl.fromTo('#{sid}-p{k}', {{opacity: 0, y: 40, rotation: {rot - 3}}}, {{opacity: 1, y: 0, rotation: {rot}, duration: 1.1, ease: 'power3.out'}}, {max(0, at - .5):.3f});")
+        js.append(f"tl.fromTo('#{sid}-p{k}', {{scale: 1}}, {{scale: 1.035, duration: D, ease: 'sine.inOut', immediateRender: false}}, {1.4 if k == 0 or at < 1.2 else at + .6:.3f});")
+        if n:
+            if layout == "pair":
+                nx, ny, nw = X, Y + H + 40, max(W + 120, 560)
+            elif layout == "left":
+                nx = X + W + 24 + 110; nw = 1770 - nx
+                ny = 430 if not n.get("kick") else 400
+            else:
+                nx, nw = 150, X - 150 - 90
+                ny = 430 if not n.get("kick") else 400
+            body.append(_name_html(sid, k, n, nx, ny, nw, mem))
+            js += _name_js(sid, k, n, at, mem)
+    for c, co in enumerate(p.get("callouts", [])):  # evidence: point at a detail of print 0, coordinates in its pixels
+        X, Y, W, H = boxes[0]
+        w, h = Image.open(os.path.join(ctx.chdir, rels[0][1])).size
+        px, py = X + 12 + co["pt"][0] * W / w, Y + 12 + co["pt"][1] * H / h
+        tx = 760
+        ln = px - tx - 24
+        body.append(f'<div id="{sid}-c{c}" class="abs" style="left:{tx - 560}px;top:{py - 22:.0f}px;width:560px;text-align:right;'
+                    f'font:500 30px \'IBM Plex Mono\',monospace;letter-spacing:.14em;color:{PAPER};text-shadow:0 1px 6px rgba(0,0,0,.7)">{esc(co["t"])}</div>'
+                    f'<div id="{sid}-c{c}l" class="abs" style="left:{tx + 24}px;top:{py - 1:.0f}px;width:{ln:.0f}px;height:2px;background:{AMBER};transform-origin:0 50%"></div>'
+                    f'<div id="{sid}-c{c}d" class="abs" style="left:{px - 9:.0f}px;top:{py - 9:.0f}px;width:18px;height:18px;border-radius:50%;border:2px solid {AMBER};box-sizing:border-box"></div>')
+        a = co.get("at", 1.6 + c * 1.4)
+        js += [fade_in(f"#{sid}-c{c}", a, .6, 0),
+               f"tl.fromTo('#{sid}-c{c}l', {{scaleX: 0}}, {{scaleX: 1, duration: .7, ease: 'power2.inOut'}}, {a + .2:.3f});",
+               f"tl.fromTo('#{sid}-c{c}d', {{scale: 0, opacity: 0}}, {{scale: 1, opacity: 1, duration: .4, ease: 'back.out(2)'}}, {a + .85:.3f});"]
+    lbl = p.get("label", "")
+    body.append(f'<div class="top photo"></div>{label(sid, lbl, kick=p.get("kick"), big=bool(p.get("big")))}')
+    cr = " · ".join(x for x in dict.fromkeys(_cred_line(ctx, pr["src"]) for pr in prints) if x)
+    if cr:
+        body.append(f'<div id="{sid}-cr" class="cred" data-layout-ignore>{esc(cr)}</div>')
+        js.append(fade_in(f"#{sid}-cr", .9, .6, 0))
+    if lbl or p.get("kick"):
+        js.append(label_js(sid, .5))
+    if p.get("fadeout"):
+        js.append(f"tl.to('#{sid}-w', {{opacity: 0, duration: 2.4, ease: 'sine.inOut'}}, Math.max(1, D - 2.8));")
+    return scene(sid, dur, "\n".join(css), "\n      ".join(body), "\n".join("      " + j for j in js), xfade)
+
+
+def poster(sid, dur, p, ctx, xfade=0.5):
+    """Key art of a film, series or game (fiction), in the darker cinematic grade. fit poster: the poster as a
+    print at right with the work's title, year and maker written on at left; fit wide: landscape artwork
+    full frame behind the same text."""
+    rel0 = ctx.asset(p["src"])
+    if not rel0:
+        return placeholder(sid, dur, f"{p['src']}: not supplied yet", p.get("label"), xfade)
+    rel = graded(ctx, rel0, "C", p.get("crop"))
+    w, h = Image.open(os.path.join(ctx.chdir, rel)).size
+    fit = p.get("fit", "poster")
+    css = [f"#{sid}-col {{ position: absolute; display: flex; flex-direction: column; gap: 22px; }}",
+           f"#{sid}-col > div {{ text-wrap: balance; }}"]
+    js = []
+    if fit == "wide":
+        k = max(1920 / w, 1080 / h) * 1.02
+        W, H = w * k, h * k
+        top = 0 if p.get("anchor", "top") == "top" else (1080 - H) / 2  # artwork logos sit at the top: never crop them
+        css.append(f"#{sid}-art {{ position: absolute; left: {(1920 - W) / 2:.1f}px; top: {top:.1f}px; width: {W:.1f}px; height: {H:.1f}px; transform-origin: 40% 0%; }}")
+        css.append(f"#{sid}-shade {{ position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,9,10,.9) 0, rgba(8,9,10,.72) 34%, rgba(8,9,10,.12) 70%, rgba(8,9,10,0) 100%); }}")
+        body = [f'<img id="{sid}-art" src="{rel}" alt=""><div id="{sid}-shade"></div>']
+        js.append(f"tl.fromTo('#{sid}-art', {{scale: 1, x: 0}}, {{scale: 1.06, x: -30, duration: D, ease: 'sine.inOut'}}, 0);")
+        colx, colw = 150, 980
+    else:
+        bd = backdrop(ctx, rel0, "C", p.get("crop"))
+        H = p.get("h", 800); W = H * w / h
+        X, Y = 1920 - 170 - W, (1080 - H) / 2 - 30
+        css.append(f"#{sid}-bd {{ position: absolute; inset: -60px; background: url({bd}) center/cover; }}")
+        css.append(f"""#{sid}-art {{ position: absolute; left: {X:.1f}px; top: {Y:.1f}px; width: {W:.1f}px; height: {H:.1f}px;
+  box-shadow: 0 50px 110px rgba(0,0,0,.8), 0 0 0 1px rgba(236,230,218,.08); }}""")
+        body = [f'<div id="{sid}-bd"></div>', light_beam(sid, 30, 108, .06), f'<img id="{sid}-art" src="{rel}" alt="">']
+        js += [f"tl.fromTo('#{sid}-bd', {{scale: 1.1}}, {{scale: 1, duration: D, ease: 'sine.out'}}, 0);",
+               f"tl.fromTo('#{sid}-beam', {{x: -160, opacity: 0}}, {{x: 100, opacity: 1, duration: D, ease: 'sine.inOut'}}, 0);",
+               f"tl.fromTo('#{sid}-art', {{opacity: 0, y: 40, scale: .97}}, {{opacity: 1, y: 0, scale: 1, duration: 1.3, ease: 'power3.out'}}, .15);",
+               f"tl.fromTo('#{sid}-art', {{scale: 1}}, {{scale: 1.03, duration: Math.max(1, D - 1.5), ease: 'sine.inOut', immediateRender: false}}, 1.45);"]
+        colx, colw = 150, X - 150 - 110
+    css.append(f"#{sid}-col {{ left: {colx}px; top: 0; height: 1080px; width: {colw:.0f}px; justify-content: center; }}")
+    items = []
+    for i, ln in enumerate(p.get("lines", [])):
+        role = ln.get("role", "body")
+        style = ROLE.get(role, ROLE["body"])
+        if role == "heading":
+            longest = max(len(x) for x in ln["t"].split())
+            size = int(min(150, colw / (0.56 * max(6, longest))))
+            style = f"font: 700 {size}px/.94 'Oswald', sans-serif; text-transform: uppercase; color: #efe8dc; text-shadow: 0 4px 30px rgba(0,0,0,.6);"
+        items.append(f'<div id="{sid}-l{i}" style="{style}">{esc(ln["t"])}</div>')
+        at = ln.get("at", .5 + i * .35)
+        if role == "heading":
+            js.append(f"tl.fromTo('#{sid}-l{i}', {{opacity: 0, clipPath: 'inset(0% 100% 0% 0%)', x: -40}}, "
+                      f"{{opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: 1.2, ease: 'power3.out'}}, {at:.3f});")
+        else:
+            js.append(fade_in(f"#{sid}-l{i}", at, .9, 20))
+    body.append(f'<div id="{sid}-col">{"".join(items)}</div>')
+    body.append(f'<div class="top"></div>{label(sid, p.get("label", ""), kick=p.get("kick"))}')
+    if p.get("label") or p.get("kick"):
+        js.append(label_js(sid, .5))
+    cr = _cred_line(ctx, p["src"])
+    if cr:
+        body.append(f'<div id="{sid}-cr" class="cred" data-layout-ignore>{esc(cr)}</div>')
+        js.append(fade_in(f"#{sid}-cr", .9, .6, 0))
+    return scene(sid, dur, "\n".join(css), "\n      ".join(body), "\n".join("      " + j for j in js), xfade)

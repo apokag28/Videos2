@@ -75,6 +75,9 @@ The OCR misreads a few words (e.g. "Ponehatoula", "Natural Bom Killers"); quote 
 | S42 | On screen (03:35): "2007 convictions" for Draper and Adamcik | D01: Adamcik convicted June 8, 2007. Draper's conviction date is not in D02 | **needs source for Draper**, or label the card "2007: Adamcik convicted" |
 | S43 | On screen (08:13): GRAND THEFT AUTO: SAN ANDREAS / RELEASED 2004 | W1 for 2004; D05 p. 3 for the edition | verified |
 | S44 | On screen (06:44): Conley timeline cards 2010, 2012, 2021, 2022 | S16–S19 | verified |
+| S45 | On screen (Ch IV): NYPD surveillance image of the second robbery, Queens, February 14, 2012, with callouts LIFELIKE MASK, POLICE-STYLE JACKET, POLICE BADGE | D06: the 2012 robbers wore "police‐uniform disguises and lifelike 'special‐effects' masks", "blue police jackets … bearing the police shield on the left side of the chest", "police badges"; the robber without a cap "appeared to be a bald man with a goatee" (the mask). The image was released by the NYPD after the robbery (QNS, February 27, 2012: "Images courtesy NYPD"). The face in it is a mask, so it names no defendant | verified (callouts); image source: H06, to confirm |
+| S46 | Names under photographs: Cassie Jo Stoddart, Andrew Conley, Conner Conley, Patsy Byers, Sarah Edmondson, Benjamin Darrus | filmmaker's grouping by chapter plus context: Andrew Conley in custody (the case's only defendant); Conner Conley (the case's only child); Patsy Byers (survivor, seated against a wheelchair headrest; D08: left paraplegic); booking photographs of a woman and a man (the two defendants of D07; the woman is Edmondson). Never from facial features | **to confirm: the original source of each photograph (H01–H05)** |
+| S47 | On screen (Ch V): DEFENDANT · BYERS v. EDMONDSON under Sarah Edmondson and Benjamin Darrus; Ch II: 17 YEARS OLD, CONFESSED TO POLICE, PLEADED GUILTY TO MURDER · 2010; Ch V: PONCHATOULA, LOUISIANA · MARCH 1995 | D07 caption (Sarah Edmondson, et al.; "the shooting of plaintiff, Patsy Byers (Byers) by Sarah Edmondson (Edmondson) and Benjamin Darrus (Darrus)"); S12, S13 (guilty plea September 13, 2010); S35 | verified |
 
 ## Quotes
 
@@ -101,7 +104,11 @@ and mask violent detail that the story does not need.
 
 Every person named is named in a published court opinion, and the film reports what the courts found. The film
 names victims (Cassie Jo Stoddart, Conner Conley, Patsy Byers, William Savage): keep their names as the courts give
-them, show no portraits, and say nothing about them beyond the record.
+them and say nothing about them beyond the record. From 2026-12-06 the filmmaker chose to show photographs of
+Cassie Jo Stoddart, Conner Conley and Patsy Byers (natural colour, one respectful portrait each; none from the crime)
+and of the defendants; there is none of William Savage. Who each photograph shows rests on the filmmaker's grouping
+and on context in the picture (custody clothing, a booking backdrop, the only child or the only woman defendant in a
+case), never on reading a face; the source of each photograph is still to be confirmed (S46).
 
 ## Corrections log
 
@@ -111,3 +118,9 @@ them, show no portraits, and say nothing about them beyond the record.
 - 2026-12-05: R01 checked against the APA resolution (2020 revision) supplied by the user. Block 06.2 is a fair
   summary; no change. Q5 added for the on-screen quotation.
 - 2026-12-05: Q1 completed: the sentence ends "real life terms." on the next printed line of D01 p. 6.
+- 2026-12-06: photographs of people and key art added at the filmmaker's request (S45–S47). Not used: the two
+  Chapter I photographs of adult men in prison and the courtroom photograph of a teenager (nothing in the pictures
+  says whether they show Brian Draper or Torey Adamcik: held until the filmmaker names each with its source); the
+  GTA IV cover (Henning played *San Andreas*, D05 p. 3; GTA IV came out in 2008, after the July 2007 incident); the
+  NBK Director's Cut cover (a later release); the photograph of a man in a grey hooded sweatshirt (no caption says
+  who he is); duplicates and low-resolution copies.

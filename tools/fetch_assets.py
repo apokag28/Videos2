@@ -118,6 +118,9 @@ def main():
         if "generated" in e:  # made locally, nothing to download; the command is in the entry
             print(f"{e['id']}: generated locally ({e['generated']})")
             continue
+        if "supplied" in e:  # handed over by the filmmaker, nothing to download
+            print(f"{e['id']}: supplied ({e['supplied']})" + ("" if os.path.exists(os.path.join(film, e["dest"])) else ": MISSING"))
+            continue
         dest = os.path.join(film, e["dest"])
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         try:

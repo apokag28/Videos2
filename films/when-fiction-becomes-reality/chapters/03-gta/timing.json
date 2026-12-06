@@ -62,7 +62,7 @@
   },
   {
    "id": "release",
-   "tpl": "type",
+   "tpl": "poster",
    "start": 21.82,
    "end": 29.16,
    "at": "03.1@In 2007, an incident"
@@ -138,11 +138,18 @@
    "at": "03.4@The conviction was affirmed"
   },
   {
+   "id": "gta-art",
+   "tpl": "poster",
+   "start": 163.0,
+   "end": 173.72,
+   "at": "03.5@The court record"
+  },
+  {
    "id": "city-soft",
    "tpl": "illus",
-   "start": 163.0,
+   "start": 173.72,
    "end": 180.0,
-   "at": "03.5@The court record"
+   "at": "03.5@An individual case"
   },
   {
    "id": "lights-out",

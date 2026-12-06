@@ -50,15 +50,15 @@
    "id": "static",
    "tpl": "footage",
    "start": 9.0,
-   "end": 20.693,
+   "end": 13.78,
    "at": "05.1@In 1994"
   },
   {
    "id": "film-info",
-   "tpl": "type",
-   "start": 20.693,
+   "tpl": "poster",
+   "start": 13.78,
    "end": 27.827,
-   "at": "05.1@Its exaggerated"
+   "at": "05.1@a controversial film"
   },
   {
    "id": "layers",
@@ -68,11 +68,18 @@
    "at": "05.1@The following year"
   },
   {
+   "id": "byers",
+   "tpl": "person",
+   "start": 44.0,
+   "end": 48.58,
+   "at": "05.2@In March 1995"
+  },
+  {
    "id": "map",
    "tpl": "map",
-   "start": 44.0,
+   "start": 48.58,
    "end": 53.83,
-   "at": "05.2@In March 1995"
+   "at": "05.2@in Ponchatoula"
   },
   {
    "id": "ponchatoula",
@@ -82,11 +89,18 @@
    "at": "05.2@She suffered"
   },
   {
+   "id": "defendants",
+   "tpl": "person",
+   "start": 56.78,
+   "end": 67.42,
+   "at": "05.2@The incident involved"
+  },
+  {
    "id": "names",
    "tpl": "type",
-   "start": 56.78,
+   "start": 67.42,
    "end": 78.0,
-   "at": "05.2@The incident involved"
+   "at": "05.2@Byers subsequently pursued"
   },
   {
    "id": "creek",

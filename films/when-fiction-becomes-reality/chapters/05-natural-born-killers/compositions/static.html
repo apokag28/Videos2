@@ -28,9 +28,9 @@
   </style>
   <div id="root" data-composition-id="static" data-width="1920" data-height="1080">
     <div id="static-w" class="w" data-layout-allow-overflow>
-<div class="abs" style="left:300px;top:220px;width:640px;height:480px;overflow:hidden;border: 22px solid #1a1a1a; border-radius: 26px; box-shadow: 0 0 0 1px rgba(236,230,218,.12), 0 40px 90px rgba(0,0,0,.75);"><video id="static-v0" class="clip" data-start="0" data-duration="12.193" data-media-start="0" src="assets/media/V02G-static-generated.mp4" muted playsinline style="width:100%;height:100%;object-fit:cover"></video></div>
-      <div class="abs" style="left:700px;top:320px;width:640px;height:480px;overflow:hidden;border: 22px solid #1a1a1a; border-radius: 26px; box-shadow: 0 0 0 1px rgba(236,230,218,.12), 0 40px 90px rgba(0,0,0,.75);"><video id="static-v1" class="clip" data-start="0" data-duration="12.193" data-media-start="0" src="assets/media/V02G-static-generated.mp4" muted playsinline style="width:100%;height:100%;object-fit:cover"></video></div>
-      <div class="abs" style="left:1040px;top:180px;width:640px;height:480px;overflow:hidden;border: 22px solid #1a1a1a; border-radius: 26px; box-shadow: 0 0 0 1px rgba(236,230,218,.12), 0 40px 90px rgba(0,0,0,.75);"><video id="static-v2" class="clip" data-start="0" data-duration="12.193" data-media-start="0" src="assets/media/V02G-static-generated.mp4" muted playsinline style="width:100%;height:100%;object-fit:cover"></video></div>
+<div class="abs" style="left:300px;top:220px;width:640px;height:480px;overflow:hidden;border: 22px solid #1a1a1a; border-radius: 26px; box-shadow: 0 0 0 1px rgba(236,230,218,.12), 0 40px 90px rgba(0,0,0,.75);"><video id="static-v0" class="clip" data-start="0" data-duration="5.28" data-media-start="0" src="assets/media/V02G-static-generated.mp4" muted playsinline style="width:100%;height:100%;object-fit:cover"></video></div>
+      <div class="abs" style="left:700px;top:320px;width:640px;height:480px;overflow:hidden;border: 22px solid #1a1a1a; border-radius: 26px; box-shadow: 0 0 0 1px rgba(236,230,218,.12), 0 40px 90px rgba(0,0,0,.75);"><video id="static-v1" class="clip" data-start="0" data-duration="5.28" data-media-start="0" src="assets/media/V02G-static-generated.mp4" muted playsinline style="width:100%;height:100%;object-fit:cover"></video></div>
+      <div class="abs" style="left:1040px;top:180px;width:640px;height:480px;overflow:hidden;border: 22px solid #1a1a1a; border-radius: 26px; box-shadow: 0 0 0 1px rgba(236,230,218,.12), 0 40px 90px rgba(0,0,0,.75);"><video id="static-v2" class="clip" data-start="0" data-duration="5.28" data-media-start="0" src="assets/media/V02G-static-generated.mp4" muted playsinline style="width:100%;height:100%;object-fit:cover"></video></div>
       <div class="top"></div>
       <div id="static-lbl" class="lbl"><div class="k">ILLUSTRATION</div><div class="t">TELEVISION STATIC</div></div>
       
@@ -40,7 +40,7 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const D = 12.193;
+      const D = 5.28;
       tl.fromTo('#static-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
 tl.fromTo('#static-lbl > div', {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out', stagger: .15}, 0.5);
       window.__timelines["static"] = tl;

@@ -41,6 +41,32 @@ keep each such asset separable and review before publication. In the film: P04 (
 
 P01–P07, P12, P13 and V01–V02 are from Wikimedia Commons (`commons.wikimedia.org/wiki/File:<file>`); P08–P11 and P14 from the Library of Congress. P10 and P11 are spares, not in the film. Commons refuses most downloads from this container (HTTP 429); P01, P02, P03 and P05 were not downloaded: P09–P13 replace them. P12 and P13 came through one polite request each at a standard thumbnail size.
 
+## People and key art (supplied)
+
+Supplied by the filmmaker on 2026-12-06; originals kept untouched in `archive/restricted/` (git-ignored: never
+published from this public repository). All are copyrighted or of unknown origin: **`fair use?` is the
+filmmaker's decision**, and each photograph's original source is still to be confirmed (credit lines follow it).
+
+| ID | File | What it shows | Owner / source | License | Use | Status |
+|---|---|---|---|---|---|---|
+| H01 | H01-cassie-jo-stoddart-portrait.jpg (1920×1080) | Cassie Jo Stoddart, portrait | unknown (to confirm) | fair use? | Ch I at her name and in the reflection; natural colour, cropped to a portrait | pending source |
+| H02 | H02-andrew-conley-in-custody.jpg (640×480) | Andrew Conley in custody | unknown, press (to confirm) | fair use? | Ch II at his name and at "confessed" | pending source |
+| H03 | H03-conner-conley-portrait.jpg (600×450) | Conner Conley, portrait | unknown (to confirm) | fair use? | Ch II at his name and in the reflection; natural colour | pending source |
+| H04 | H04-patsy-byers.jpg (448×300) | Patsy Byers (photo inside a TV graphic; the graphic is cropped away) | unknown, TV (to confirm) | fair use? | Ch V at her name; natural colour | pending source |
+| H05 | H05-edmondson-darrus-booking-photos.webp (900×510) | booking photographs, Sarah Edmondson (left) and Benjamin Darrus (right), press composite | law enforcement via press (to confirm) | fair use? | Ch V, split into two prints, each at its name | pending source |
+| H06 | H06-nypd-surveillance-2012.jpg (1024×682) | press composite: NYPD surveillance still of a masked robber, February 14, 2012 (left half used) | NYPD (released February 2012) | fair use? (government release, press copy) | Ch IV, labelled, with court-record callouts (S45) | credit IMAGE: NYPD |
+| K01 | K01-scream-1996-poster.jpg | *Scream* (1996) theatrical poster | Dimension Films | fair use? | Ch I film card | credit on screen |
+| K02 | K02-dexter-key-art.jpg | *Dexter* promotional art | Showtime | fair use? | Ch II series card | credit on screen |
+| K03 | K03-gta-san-andreas-artwork.jpg | *GTA: San Andreas* artwork with logo | Rockstar Games | fair use? | Ch III game card | credit on screen |
+| K04 | K04-gta-san-andreas-artwork-2.jpg | *GTA: San Andreas* character artwork | Rockstar Games | fair use? | Ch III reflection, "playing Grand Theft Auto" | credit on screen |
+| K05 | K05-the-town-2010-poster.jpg | *The Town* (2010) poster | Warner Bros. Pictures | fair use? | Ch IV film card | credit on screen |
+| K06 | K06-natural-born-killers-1994-poster.jpg | *Natural Born Killers* (1994) theatrical poster | Warner Bros. | fair use? | Ch V film card | credit on screen |
+
+Not used (kept in `archive/restricted/supplied/`): three Chapter I photographs of the defendants (held until each is
+named with its source), a second smaller portrait, small or composite copies of the photographs above, the GTA IV
+cover (wrong game for D05), the NBK Director's Cut cover, an uncaptioned photograph of a man in a grey hooded
+sweatshirt, and further Darrus and Edmondson photographs at lower resolution.
+
 ## Music and sound
 
 | ID | File | Track / effect | Source | License | Credit line | Status |
@@ -74,7 +100,7 @@ Generated media never stands in for a record of a real event or a real person's 
 
 | Person | Role | Release signed | Conditions | Notes |
 |---|---|---|---|---|
-| none | | | | The film has no interviews or presenters. People named appear in court opinions only. |
+| none | | | | The film has no interviews or presenters. People named appear in court opinions; photographs of some of them are shown (H01–H05, fair use? above). |
 
 ## Credits (draft)
 

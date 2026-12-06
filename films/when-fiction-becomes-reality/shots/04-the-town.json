@@ -24,19 +24,30 @@
    }
   },
   {
-   "id": "marquee",
+   "id": "town-poster",
    "at": "04.1@In September 2010",
-   "tpl": "illus",
+   "tpl": "poster",
    "p": {
-    "kind": "marquee",
-    "text": [
-     "THE TOWN",
-     "SEPTEMBER 2010"
-    ],
-    "label": "ILLUSTRATION"
+    "src": "K05",
+    "kick": "THEATRICAL POSTER",
+    "lines": [
+     {
+      "t": "The Town",
+      "role": "heading"
+     },
+     {
+      "t": "SEPTEMBER 2010",
+      "role": "date"
+     },
+     {
+      "t": "Directed by Ben Affleck",
+      "role": "body"
+     }
+    ]
    },
    "src": [
-    "S27"
+    "S27",
+    "K05"
    ]
   },
   {
@@ -114,6 +125,61 @@
    },
    "src": [
     "S28"
+   ]
+  },
+  {
+   "id": "surveillance",
+   "at": "04.2@Investigators and prosecutors",
+   "tpl": "person",
+   "p": {
+    "look": "A",
+    "layout": "evidence",
+    "big": true,
+    "label": "NYPD SURVEILLANCE IMAGE · THE SECOND ROBBERY · QUEENS · FEBRUARY 14, 2012",
+    "prints": [
+     {
+      "src": "H06",
+      "crop": [
+       0,
+       0,
+       0.497,
+       1
+      ],
+      "h": 760,
+      "rot": 0.8
+     }
+    ],
+    "callouts": [
+     {
+      "t": "LIFELIKE MASK",
+      "pt": [
+       170,
+       255
+      ],
+      "at": "04.2@differences"
+     },
+     {
+      "t": "POLICE-STYLE JACKET",
+      "pt": [
+       80,
+       470
+      ],
+      "at": "04.2@differences+1.2"
+     },
+     {
+      "t": "POLICE BADGE",
+      "pt": [
+       215,
+       630
+      ],
+      "at": "04.2@differences+2.4"
+     }
+    ]
+   },
+   "src": [
+    "D06",
+    "S28",
+    "H06"
    ]
   },
   {

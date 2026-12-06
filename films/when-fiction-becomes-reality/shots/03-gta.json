@@ -44,9 +44,11 @@
   {
    "id": "release",
    "at": "03.1@In 2007, an incident",
-   "tpl": "type",
+   "tpl": "poster",
    "p": {
-    "layout": "screen",
+    "src": "K03",
+    "fit": "wide",
+    "kick": "GAME ARTWORK",
     "lines": [
      {
       "t": "GRAND THEFT AUTO: SAN ANDREAS",
@@ -59,7 +61,8 @@
     ]
    },
    "src": [
-    "S43"
+    "S43",
+    "K03"
    ]
   },
   {
@@ -222,8 +225,28 @@
    ]
   },
   {
-   "id": "city-soft",
+   "id": "gta-art",
    "at": "03.5@The court record",
+   "tpl": "poster",
+   "p": {
+    "src": "K04",
+    "fit": "wide",
+    "kick": "GAME ARTWORK",
+    "lines": [
+     {
+      "t": "GRAND THEFT AUTO: SAN ANDREAS",
+      "role": "date",
+      "at": "03.5@It does not"
+     }
+    ]
+   },
+   "src": [
+    "K04"
+   ]
+  },
+  {
+   "id": "city-soft",
+   "at": "03.5@An individual case",
    "tpl": "illus",
    "p": {
     "kind": "city",

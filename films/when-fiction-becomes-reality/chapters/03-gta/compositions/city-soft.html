@@ -37,7 +37,7 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const D = 17.5;
+      const D = 6.78;
       tl.fromTo('#city-soft-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
       tl.fromTo('.city-soft-b', {opacity: 0, y: 30}, {opacity: .35, y: 0, duration: .8, stagger: {each: .015, from: 'center'}}, .2);
       tl.fromTo('#city-soft-art', {scale: 1}, {scale: 1.04, duration: D, ease: 'sine.inOut', transformOrigin: '50% 55%'}, 0);

@@ -38,7 +38,7 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const D = 9.41;
+      const D = 3.02;
       tl.fromTo('#projector-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
 tl.fromTo('#projector-ph', {scale: 1}, {scale: 1.05, duration: D, ease: 'sine.inOut'}, 0);
       tl.fromTo('#projector-lbl > div', {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out', stagger: .15}, 0.5);

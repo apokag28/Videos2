@@ -24,12 +24,18 @@
 .sans { font-family: 'Inter', sans-serif; }
 
 .nobg { background: none; }
-#release-col { position: absolute; left:150px; top:0; width:1620px; height:1080px; justify-content:center; align-items:flex-start; display: flex; flex-direction: column; gap: 24px; text-align: left; transform-origin: 0 50%; }
+#release-col { position: absolute; display: flex; flex-direction: column; gap: 22px; }
 #release-col > div { text-wrap: balance; }
+#release-art { position: absolute; left: -19.2px; top: 0.0px; width: 1958.4px; height: 1224.0px; transform-origin: 40% 0%; }
+#release-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,9,10,.9) 0, rgba(8,9,10,.72) 34%, rgba(8,9,10,.12) 70%, rgba(8,9,10,0) 100%); }
+#release-col { left: 150px; top: 0; height: 1080px; width: 980px; justify-content: center; }
   </style>
   <div id="root" data-composition-id="release" data-width="1920" data-height="1080">
     <div id="release-w" class="w" data-layout-allow-overflow>
-<div id="release-beam" class="abs" style="inset:-200px;background:linear-gradient(112deg, transparent 38%, rgba(255,226,180,0.07) 47%, transparent 58%)"></div><div id="release-col"><div id="release-l0" style="font: 700 220px/.9 'Oswald', sans-serif; text-transform: uppercase; color: #efe8dc;">GRAND THEFT AUTO: SAN ANDREAS</div><div id="release-l1" style="font: 500 30px 'IBM Plex Mono', monospace; letter-spacing: .26em; text-transform: uppercase; color: #e2a948;">RELEASED 2004</div></div>
+<img id="release-art" src="assets/media/graded/K03-gta-san-andreas-artwork-C.jpg" alt=""><div id="release-shade"></div>
+      <div id="release-col"><div id="release-l0" style="font: 700 150px/.94 'Oswald', sans-serif; text-transform: uppercase; color: #efe8dc; text-shadow: 0 4px 30px rgba(0,0,0,.6);">GRAND THEFT AUTO: SAN ANDREAS</div><div id="release-l1" style="font: 500 30px 'IBM Plex Mono', monospace; letter-spacing: .26em; text-transform: uppercase; color: #e2a948;">RELEASED 2004</div></div>
+      <div class="top"></div><div id="release-lbl" class="lbl"><div class="k">GAME ARTWORK</div></div>
+      <div id="release-cr" class="cred" data-layout-ignore>KEY ART © ROCKSTAR GAMES</div>
       <div class="band"></div>
     </div>
   </div>
@@ -38,10 +44,11 @@
       const tl = gsap.timeline({ paused: true });
       const D = 7.84;
       tl.fromTo('#release-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
-      tl.fromTo('#release-beam', {x: -200, opacity: 0}, {x: 120, opacity: 1, duration: D, ease: 'sine.inOut'}, 0);
-      tl.fromTo('#release-l0', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 0.3);
-      tl.fromTo('#release-l1', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 0.6);
-      tl.fromTo('#release-col', {scale: 1}, {scale: 1.03, duration: D, ease: 'sine.inOut'}, 0);
+      tl.fromTo('#release-art', {scale: 1, x: 0}, {scale: 1.06, x: -30, duration: D, ease: 'sine.inOut'}, 0);
+      tl.fromTo('#release-l0', {opacity: 0, clipPath: 'inset(0% 100% 0% 0%)', x: -40}, {opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: 1.2, ease: 'power3.out'}, 0.500);
+      tl.fromTo('#release-l1', {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 0.85);
+      tl.fromTo('#release-lbl > div', {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out', stagger: .15}, 0.5);
+      tl.fromTo('#release-cr', {opacity: 0, y: 0}, {opacity: 1, y: 0, duration: 0.6, ease: 'power3.out'}, 0.9);
       window.__timelines["release"] = tl;
     })();
   </script>

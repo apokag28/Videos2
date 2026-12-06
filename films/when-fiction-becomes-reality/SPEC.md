@@ -91,7 +91,19 @@ sits about 12 dB under the voice, measured per narration block and ducked with 0
 holds without narration it comes up to −25 LUFS. One low impact per chapter card; no horror stings, heartbeats or
 screams. Master −14 LUFS integrated, −1 dBTP.
 
+## People and key art (added 2026-12-06)
+
+- `person` template: the photograph whole, as a print with a 12 px paper border, over its own enlargement blurred
+  into the room; the name written on (left-to-right wipe and slide, amber rule, one mono detail line) on the word
+  the narration says it. Victims (look N): natural colour, a softer name in Oswald 400 with a pale rule; memorial
+  reprise at each chapter's reflection. Defendants and investigative stills (look A): the film's grade. Two
+  people's photographs never dissolve into each other: hard cut, and the second print mirrored (`layout: left`).
+- Evidence stills: callouts in mono with amber leader lines, wording only from the court record.
+- `poster` template: posters and key art in the darker cinematic grade (look C), as a print at right with title,
+  year and maker at left; landscape game artwork full frame, anchored at the top so the logo is never cropped.
+  Credit line bottom right (`KEY ART © …`).
+
 ## Banned
 
-Fake headlines, invented evidence, victim portraits, actor likenesses, official logos and key art, game
+Fake headlines, invented evidence, game
 interfaces, blood, red flashes, glitch transitions, typewriter sound on every word, heavy drop shadows on type.

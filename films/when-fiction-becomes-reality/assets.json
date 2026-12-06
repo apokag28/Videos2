@@ -197,5 +197,65 @@
   "id": "V02G",
   "generated": "ffmpeg -f lavfi -i color=c=0x7a7a7a:s=640x480:r=24:d=20 -vf \"noise=alls=80:allf=t,geq=lum=lum(X\\,Y)*(0.82+0.18*sin(2*PI*(Y/480*2.5-T*0.4))):cb=128:cr=128,boxblur=1:1\" -c:v libx264 -pix_fmt yuv420p -crf 22 -an archive/V02G-static-generated.mp4",
   "dest": "archive/V02G-static-generated.mp4"
+ },
+ {
+  "id": "H01",
+  "supplied": "by the filmmaker, 2026-12-06; original kept untouched (git-ignored)",
+  "dest": "archive/restricted/H01-cassie-jo-stoddart-portrait.jpg"
+ },
+ {
+  "id": "H02",
+  "supplied": "by the filmmaker, 2026-12-06; original kept untouched (git-ignored)",
+  "dest": "archive/restricted/H02-andrew-conley-in-custody.jpg"
+ },
+ {
+  "id": "H03",
+  "supplied": "by the filmmaker, 2026-12-06; original kept untouched (git-ignored)",
+  "dest": "archive/restricted/H03-conner-conley-portrait.jpg"
+ },
+ {
+  "id": "H04",
+  "supplied": "by the filmmaker, 2026-12-06; original kept untouched (git-ignored)",
+  "dest": "archive/restricted/H04-patsy-byers.jpg"
+ },
+ {
+  "id": "H05",
+  "supplied": "by the filmmaker, 2026-12-06; original kept untouched (git-ignored)",
+  "dest": "archive/restricted/H05-edmondson-darrus-booking-photos.webp"
+ },
+ {
+  "id": "H06",
+  "supplied": "by the filmmaker, 2026-12-06; original kept untouched (git-ignored)",
+  "dest": "archive/restricted/H06-nypd-surveillance-2012.jpg"
+ },
+ {
+  "id": "K01",
+  "supplied": "by the filmmaker, 2026-12-06; original kept untouched (git-ignored)",
+  "dest": "archive/restricted/K01-scream-1996-poster.jpg"
+ },
+ {
+  "id": "K02",
+  "supplied": "by the filmmaker, 2026-12-06; original kept untouched (git-ignored)",
+  "dest": "archive/restricted/K02-dexter-key-art.jpg"
+ },
+ {
+  "id": "K03",
+  "supplied": "by the filmmaker, 2026-12-06; original kept untouched (git-ignored)",
+  "dest": "archive/restricted/K03-gta-san-andreas-artwork.jpg"
+ },
+ {
+  "id": "K04",
+  "supplied": "by the filmmaker, 2026-12-06; original kept untouched (git-ignored)",
+  "dest": "archive/restricted/K04-gta-san-andreas-artwork-2.jpg"
+ },
+ {
+  "id": "K05",
+  "supplied": "by the filmmaker, 2026-12-06; original kept untouched (git-ignored)",
+  "dest": "archive/restricted/K05-the-town-2010-poster.jpg"
+ },
+ {
+  "id": "K06",
+  "supplied": "by the filmmaker, 2026-12-06; original kept untouched (git-ignored)",
+  "dest": "archive/restricted/K06-natural-born-killers-1994-poster.jpg"
  }
 ]

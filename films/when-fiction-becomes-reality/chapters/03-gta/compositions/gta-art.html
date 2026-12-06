@@ -24,28 +24,31 @@
 .sans { font-family: 'Inter', sans-serif; }
 
 .nobg { background: none; }
-
+#gta-art-col { position: absolute; display: flex; flex-direction: column; gap: 22px; }
+#gta-art-col > div { text-wrap: balance; }
+#gta-art-art { position: absolute; left: -19.2px; top: 0.0px; width: 1958.4px; height: 1122.6px; transform-origin: 40% 0%; }
+#gta-art-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,9,10,.9) 0, rgba(8,9,10,.72) 34%, rgba(8,9,10,.12) 70%, rgba(8,9,10,0) 100%); }
+#gta-art-col { left: 150px; top: 0; height: 1080px; width: 980px; justify-content: center; }
   </style>
-  <div id="root" data-composition-id="tv" data-width="1920" data-height="1080">
-    <div id="tv-w" class="w" data-layout-allow-overflow>
-<div id="tv-art" class="abs" style="left:560px;top:210px;width:800px;height:620px;border-radius:46px;background:#1a1918;box-shadow:0 0 0 1px rgba(236,230,218,.2),0 40px 120px rgba(0,0,0,.8)">
-          <div id="tv-scr" class="abs" style="left:60px;top:60px;width:560px;height:440px;border-radius:60px/40px;background:radial-gradient(ellipse at 45% 40%,#b7ad9c,#3f3a34 75%)"></div>
-          <div class="abs" style="left:660px;top:90px;width:90px;height:90px;border-radius:50%;border:2px solid rgba(236,230,218,.2)"></div>
-          <div class="abs" style="left:660px;top:220px;width:90px;height:90px;border-radius:50%;border:2px solid rgba(236,230,218,.2)"></div></div><div id="tv-words" class="abs" style="left:0;top:380px;width:1920px;text-align:center"><div style="font: 600 64px 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #ece6da;;margin-top:0px">DEXTER</div><div style="font: 500 30px 'IBM Plex Mono', monospace; letter-spacing: .26em; text-transform: uppercase; color: #e2a948;;margin-top:14px">2006</div><div style="font: 500 30px 'IBM Plex Mono', monospace; letter-spacing: .26em; text-transform: uppercase; color: #e2a948;;margin-top:14px">CRIME DRAMA</div></div>
-      <div class="top"></div>
-      <div id="tv-lbl" class="lbl"><div class="t">ILLUSTRATION</div></div>
+  <div id="root" data-composition-id="gta-art" data-width="1920" data-height="1080">
+    <div id="gta-art-w" class="w" data-layout-allow-overflow>
+<img id="gta-art-art" src="assets/media/graded/K04-gta-san-andreas-artwork-2-C.jpg" alt=""><div id="gta-art-shade"></div>
+      <div id="gta-art-col"><div id="gta-art-l0" style="font: 500 30px 'IBM Plex Mono', monospace; letter-spacing: .26em; text-transform: uppercase; color: #e2a948;">GRAND THEFT AUTO: SAN ANDREAS</div></div>
+      <div class="top"></div><div id="gta-art-lbl" class="lbl"><div class="k">GAME ARTWORK</div></div>
+      <div id="gta-art-cr" class="cred" data-layout-ignore>KEY ART © ROCKSTAR GAMES</div>
       <div class="band"></div>
     </div>
   </div>
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const D = 9.71;
-      tl.fromTo('#tv-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
-      tl.fromTo('#tv-art', {scale: 1}, {scale: 1.05, duration: D, ease: 'sine.inOut', transformOrigin: '50% 45%'}, 0);
-      tl.fromTo('#tv-words', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 0.8);
-      tl.fromTo('#tv-lbl > div', {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out', stagger: .15}, 0.5);
-      window.__timelines["tv"] = tl;
+      const D = 11.22;
+      tl.fromTo('#gta-art-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#gta-art-art', {scale: 1, x: 0}, {scale: 1.06, x: -30, duration: D, ease: 'sine.inOut'}, 0);
+      tl.fromTo('#gta-art-l0', {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 5.69);
+      tl.fromTo('#gta-art-lbl > div', {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out', stagger: .15}, 0.5);
+      tl.fromTo('#gta-art-cr', {opacity: 0, y: 0}, {opacity: 1, y: 0, duration: 0.6, ease: 'power3.out'}, 0.9);
+      window.__timelines["gta-art"] = tl;
     })();
   </script>
 </template>

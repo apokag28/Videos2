@@ -39,3 +39,7 @@ films/**/chapters/*/assets/
 
 # HyperFrames caches, check reports and project history (machine-local)
 films/**/chapters/*/.hyperframes/
+
+# Copyrighted or unlicensed photos supplied for the film (press, booking, key art): used under the
+# filmmaker's fair-use decision, never redistributed from this public repo. Back them up elsewhere.
+films/**/archive/restricted/

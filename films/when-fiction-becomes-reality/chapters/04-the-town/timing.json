@@ -47,8 +47,8 @@
    "at": "10:50"
   },
   {
-   "id": "marquee",
-   "tpl": "illus",
+   "id": "town-poster",
+   "tpl": "poster",
    "start": 9.0,
    "end": 14.33,
    "at": "04.1@In September 2010"
@@ -78,8 +78,15 @@
    "id": "robberies",
    "tpl": "timeline",
    "start": 50.87,
-   "end": 65.33,
+   "end": 57.89,
    "at": "04.2@The first occurred"
+  },
+  {
+   "id": "surveillance",
+   "tpl": "person",
+   "start": 57.89,
+   "end": 65.33,
+   "at": "04.2@Investigators and prosecutors"
   },
   {
    "id": "release",

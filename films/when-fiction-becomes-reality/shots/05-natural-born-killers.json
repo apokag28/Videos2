@@ -38,13 +38,14 @@
   },
   {
    "id": "film-info",
-   "at": "05.1@Its exaggerated",
-   "tpl": "type",
+   "at": "05.1@a controversial film",
+   "tpl": "poster",
    "p": {
-    "layout": "screen",
+    "src": "K06",
+    "kick": "THEATRICAL POSTER",
     "lines": [
      {
-      "t": "NATURAL BORN KILLERS",
+      "t": "Natural Born Killers",
       "role": "heading"
      },
      {
@@ -52,13 +53,14 @@
       "role": "date"
      },
      {
-      "t": "Oliver Stone",
+      "t": "Directed by Oliver Stone",
       "role": "body"
      }
     ]
    },
    "src": [
-    "S34"
+    "S34",
+    "K06"
    ]
   },
   {
@@ -84,8 +86,38 @@
    }
   },
   {
-   "id": "map",
+   "id": "byers",
    "at": "05.2@In March 1995",
+   "tpl": "person",
+   "p": {
+    "look": "N",
+    "kick": "PHOTOGRAPH",
+    "prints": [
+     {
+      "src": "H04",
+      "crop": [
+       0.2411,
+       0,
+       0.75,
+       1
+      ],
+      "h": 560,
+      "person": {
+       "name": "Patsy Byers",
+       "detail": "PONCHATOULA, LOUISIANA · MARCH 1995",
+       "at": "05.2@In March 1995+0.5"
+      }
+     }
+    ]
+   },
+   "src": [
+    "S35",
+    "H04"
+   ]
+  },
+  {
+   "id": "map",
+   "at": "05.2@in Ponchatoula",
    "tpl": "map",
    "p": {
     "place": "Ponchatoula",
@@ -110,8 +142,53 @@
    ]
   },
   {
-   "id": "names",
+   "id": "defendants",
    "at": "05.2@The incident involved",
+   "tpl": "person",
+   "p": {
+    "look": "A",
+    "layout": "pair",
+    "kick": "BOOKING PHOTOGRAPHS",
+    "prints": [
+     {
+      "src": "H05",
+      "crop": [
+       0,
+       0,
+       0.498,
+       1
+      ],
+      "person": {
+       "name": "Sarah Edmondson",
+       "detail": "DEFENDANT · BYERS v. EDMONDSON",
+       "at": "05.2@Sarah Edmondson"
+      }
+     },
+     {
+      "src": "H05",
+      "crop": [
+       0.5034,
+       0,
+       1,
+       1
+      ],
+      "person": {
+       "name": "Benjamin Darrus",
+       "detail": "DEFENDANT · BYERS v. EDMONDSON",
+       "at": "05.2@Benjamin Darrus"
+      }
+     }
+    ]
+   },
+   "src": [
+    "S36",
+    "D07",
+    "H05"
+   ]
+  },
+  {
+   "id": "names",
+   "at": "05.2@Byers subsequently pursued",
    "tpl": "type",
    "p": {
     "layout": "memorial-pair",

@@ -47,8 +47,8 @@
    "at": "04:30"
   },
   {
-   "id": "tv",
-   "tpl": "illus",
+   "id": "dexter-art",
+   "tpl": "poster",
    "start": 9.0,
    "end": 18.21,
    "at": "02.1@In 2006"
@@ -75,11 +75,25 @@
    "at": "02.2@Rising Sun is"
   },
   {
-   "id": "conner",
-   "tpl": "type",
+   "id": "andrew",
+   "tpl": "person",
    "start": 48.41,
-   "end": 60.37,
+   "end": 52.5,
    "at": "02.2@In November 2009"
+  },
+  {
+   "id": "conner",
+   "tpl": "person",
+   "start": 52.5,
+   "end": 56.38,
+   "at": "02.2@his ten-year-old brother"
+  },
+  {
+   "id": "andrew-2",
+   "tpl": "person",
+   "start": 56.38,
+   "end": 60.37,
+   "at": "02.2@confessed to police"
   },
   {
    "id": "courthouse",
@@ -139,7 +153,7 @@
   },
   {
    "id": "conner-end",
-   "tpl": "type",
+   "tpl": "person",
    "start": 163.0,
    "end": 190.0,
    "at": "02.5@Fiction can become"

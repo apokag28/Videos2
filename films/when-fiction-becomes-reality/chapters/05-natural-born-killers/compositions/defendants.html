@@ -1,0 +1,74 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Oswald'; font-weight: 300 700; src: url('assets/fonts/Oswald-300-700.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('assets/fonts/IBMPlexMono-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400 700; src: url('assets/fonts/Inter-400-700.woff2') format('woff2'); }
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 40% 45%, #1a1714 0%, #0e0e0e 55%, #08090a 100%); overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
+.lbl .k { font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; }
+.lbl .t { font: 500 42px/1.1 'Oswald', sans-serif; letter-spacing: .06em; color: #ece6da; text-transform: uppercase; margin-top: 10px; }
+.lbl .d { font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; margin-top: 10px; }
+.lbl.big .t { font-size: 84px; font-weight: 600; letter-spacing: .02em; line-height: 1; margin-top: 14px; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+.top.photo { height: 420px; background: linear-gradient(180deg, rgba(8,9,10,.86) 0, rgba(8,9,10,.6) 210px, rgba(8,9,10,0) 100%); }
+.top.deep { height: 430px; background: linear-gradient(180deg, rgba(8,9,10,.94) 0, rgba(8,9,10,.78) 190px, rgba(8,9,10,0) 100%); }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6) 75%); }
+.cred { position: absolute; right: 96px; bottom: 26px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .12em;
+        color: rgba(236,230,218,.5); text-align: right; white-space: nowrap; text-transform: uppercase; }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.cond { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+.sans { font-family: 'Inter', sans-serif; }
+
+.nobg { background: none; }
+
+.defendants-nk { font: 500 26px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; margin-bottom: 14px; }
+.defendants-nt { font: 600 84px/1.04 'Oswald', sans-serif; letter-spacing: .03em; color: #ece6da; text-transform: uppercase; white-space: nowrap;
+  text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+.defendants-nt.mem { font-weight: 400; letter-spacing: .1em; }
+.defendants-nr { width: 100%; max-width: 420px; height: 3px; background: #e2a948; margin: 18px 0 16px; transform-origin: 0 50%; }
+.defendants-nr.mem { height: 2px; background: rgba(236,230,218,.55); max-width: 260px; }
+.defendants-nd { font: 400 28px/1.45 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+#defendants-bd { position: absolute; inset: -60px; background: url(assets/media/graded/H05-edmondson-darrus-booking-photos-bdA-c0_0_498_1000.jpg) center/cover; }
+#defendants-room { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 65% at 62% 48%, rgba(0,0,0,0) 30%, rgba(6,6,7,0.6) 100%); }
+#defendants-p0 { position: absolute; left: 408.7px; top: 150.0px; width: 456.8px; height: 520.0px; transform: rotate(-1.4deg);
+  border: 12px solid #e3dccd; box-shadow: 0 36px 80px rgba(0,0,0,.7), 0 3px 10px rgba(0,0,0,.45); box-sizing: content-box; }
+#defendants-p1 { position: absolute; left: 1055.5px; top: 150.0px; width: 455.8px; height: 520.0px; transform: rotate(1.2deg);
+  border: 12px solid #e3dccd; box-shadow: 0 36px 80px rgba(0,0,0,.7), 0 3px 10px rgba(0,0,0,.45); box-sizing: content-box; }
+  </style>
+  <div id="root" data-composition-id="defendants" data-width="1920" data-height="1080">
+    <div id="defendants-w" class="w" data-layout-allow-overflow>
+<div id="defendants-bd"></div><div id="defendants-room"></div>
+      <img id="defendants-p0" src="assets/media/graded/H05-edmondson-darrus-booking-photos-A-c0_0_498_1000.jpg" alt="">
+      <div id="defendants-n0" class="abs" style="left:409px;top:710px;width:577px"><div id="defendants-n0t" class="defendants-nt" style="font-size:68px">Sarah Edmondson</div><div id="defendants-n0r" class="defendants-nr"></div><div id="defendants-n0d0" class="defendants-nd">DEFENDANT · BYERS v. EDMONDSON</div></div>
+      <img id="defendants-p1" src="assets/media/graded/H05-edmondson-darrus-booking-photos-A-c503_0_1000_1000.jpg" alt="">
+      <div id="defendants-n1" class="abs" style="left:1056px;top:710px;width:576px"><div id="defendants-n1t" class="defendants-nt" style="font-size:68px">Benjamin Darrus</div><div id="defendants-n1r" class="defendants-nr"></div><div id="defendants-n1d0" class="defendants-nd">DEFENDANT · BYERS v. EDMONDSON</div></div>
+      <div class="top photo"></div><div id="defendants-lbl" class="lbl"><div class="k">BOOKING PHOTOGRAPHS</div></div>
+      <div class="band"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 11.14;
+      tl.fromTo('#defendants-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#defendants-bd', {scale: 1.1}, {scale: 1.0, duration: D, ease: 'sine.out'}, 0);
+      tl.fromTo('#defendants-p0', {y: 26, scale: .985}, {y: 0, scale: 1, duration: 1.4, ease: 'power3.out'}, 0);
+      tl.fromTo('#defendants-p0', {scale: 1}, {scale: 1.035, duration: D, ease: 'sine.inOut', immediateRender: false}, 1.400);
+      tl.fromTo('#defendants-n0t', {opacity: 0, clipPath: 'inset(0% 100% 0% 0%)', x: -34}, {opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: 1.0, ease: 'power3.out'}, 1.980);
+      tl.fromTo('#defendants-n0r', {scaleX: 0}, {scaleX: 1, duration: .9, ease: 'power2.inOut'}, 2.330);
+      tl.fromTo('#defendants-n0d0', {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out'}, 2.630);
+      tl.fromTo('#defendants-p1', {opacity: 0, y: 40, rotation: -1.8}, {opacity: 1, y: 0, rotation: 1.2, duration: 1.1, ease: 'power3.out'}, 6.740);
+      tl.fromTo('#defendants-p1', {scale: 1}, {scale: 1.035, duration: D, ease: 'sine.inOut', immediateRender: false}, 7.840);
+      tl.fromTo('#defendants-n1t', {opacity: 0, clipPath: 'inset(0% 100% 0% 0%)', x: -34}, {opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: 1.0, ease: 'power3.out'}, 7.240);
+      tl.fromTo('#defendants-n1r', {scaleX: 0}, {scaleX: 1, duration: .9, ease: 'power2.inOut'}, 7.590);
+      tl.fromTo('#defendants-n1d0', {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out'}, 7.890);
+      tl.fromTo('#defendants-lbl > div', {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out', stagger: .15}, 0.5);
+      window.__timelines["defendants"] = tl;
+    })();
+  </script>
+</template>

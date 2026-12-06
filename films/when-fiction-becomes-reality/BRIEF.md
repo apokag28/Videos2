@@ -48,8 +48,12 @@ General audience, English, online (YouTube-style long form). Premium streaming-d
 
 - Include: labels on post-event location photos ("location, 2012 — not the scene"), on illustrations and on
   reconstructed environments; the distinction between allegation, testimony, court finding and science.
-- Avoid: victim portraits, crime footage, news-archive material, official logos or character artwork, fake
-  headlines, invented evidence, blood, heartbeat or scream effects, any causal claim beyond the record.
+- Include (decided by the filmmaker 2026-12-06): photographs of the people the narration names, shown when the
+  narration names them, with the name on screen; the posters or key art of the five works. Victims' photographs keep
+  their natural colour; the darker cinematic grade is for fiction and investigative material. Photographs are shown
+  whole (no background removal). All of these are copyrighted or of unknown origin: `fair use?` in `RIGHTS.md`.
+- Avoid: crime footage, crime-scene or injury images, fake headlines, invented evidence, blood, heartbeat or
+  scream effects, any causal claim beyond the record; naming anyone in a photograph from their appearance alone.
 
 ## Paid services allowed
 

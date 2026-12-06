@@ -24,20 +24,31 @@
    }
   },
   {
-   "id": "tv",
+   "id": "dexter-art",
    "at": "02.1@In 2006",
-   "tpl": "illus",
+   "tpl": "poster",
    "p": {
-    "kind": "tv",
-    "text": [
-     "DEXTER",
-     "2006",
-     "CRIME DRAMA"
-    ],
-    "label": "ILLUSTRATION"
+    "src": "K02",
+    "kick": "PROMOTIONAL ART",
+    "lines": [
+     {
+      "t": "Dexter",
+      "role": "heading"
+     },
+     {
+      "t": "PREMIERED OCTOBER 2006",
+      "role": "date"
+     },
+     {
+      "t": "Television series, Showtime",
+      "role": "body"
+     }
+    ]
    },
    "src": [
-    "S10"
+    "S10",
+    "W1",
+    "K02"
    ]
   },
   {
@@ -78,25 +89,85 @@
    ]
   },
   {
-   "id": "conner",
+   "id": "andrew",
    "at": "02.2@In November 2009",
-   "tpl": "type",
+   "tpl": "person",
    "p": {
-    "layout": "memorial",
-    "lines": [
+    "look": "A",
+    "kick": "PHOTOGRAPH",
+    "prints": [
      {
-      "t": "Conner Conley",
-      "role": "name"
-     },
-     {
-      "t": "10 YEARS OLD",
-      "role": "date"
+      "src": "H02",
+      "h": 640,
+      "person": {
+       "name": "Andrew Conley",
+       "detail": "17 YEARS OLD",
+       "at": "02.2@seventeen-year-old"
+      }
      }
     ]
    },
    "src": [
-    "S12"
+    "S12",
+    "H02"
    ]
+  },
+  {
+   "id": "conner",
+   "at": "02.2@his ten-year-old brother",
+   "tpl": "person",
+   "p": {
+    "look": "N",
+    "memorial": true,
+    "kick": "PHOTOGRAPH",
+    "prints": [
+     {
+      "src": "H03",
+      "h": 660,
+      "person": {
+       "name": "Conner Conley",
+       "detail": "10 YEARS OLD",
+       "at": "02.2@his ten-year-old brother+0.4"
+      }
+     }
+    ],
+    "layout": "left"
+   },
+   "src": [
+    "S12",
+    "N2",
+    "H03"
+   ],
+   "cut": "hard"
+  },
+  {
+   "id": "andrew-2",
+   "at": "02.2@confessed to police",
+   "tpl": "person",
+   "p": {
+    "look": "A",
+    "kick": "PHOTOGRAPH",
+    "prints": [
+     {
+      "src": "H02",
+      "h": 640,
+      "rot": 1.0,
+      "person": {
+       "name": "Andrew Conley",
+       "detail": [
+        "CONFESSED TO POLICE",
+        "PLEADED GUILTY TO MURDER · 2010"
+       ],
+       "at": "02.2@confessed to police+0.1"
+      }
+     }
+    ]
+   },
+   "src": [
+    "S13",
+    "H02"
+   ],
+   "cut": "hard"
   },
   {
    "id": "courthouse",
@@ -251,22 +322,26 @@
   {
    "id": "conner-end",
    "at": "02.5@Fiction can become",
-   "tpl": "type",
+   "tpl": "person",
    "p": {
-    "layout": "memorial",
-    "lines": [
+    "look": "N",
+    "memorial": true,
+    "fadeout": true,
+    "prints": [
      {
-      "t": "Conner Conley",
-      "role": "name"
-     },
-     {
-      "t": "2009",
-      "role": "date",
-      "keep": true
+      "src": "H03",
+      "h": 660,
+      "person": {
+       "name": "Conner Conley",
+       "detail": "2009",
+       "at": "02.5@In this case"
+      }
      }
-    ],
-    "fadeout": "name"
-   }
+    ]
+   },
+   "src": [
+    "H03"
+   ]
   }
  ],
  "chapter": "02-dexter",

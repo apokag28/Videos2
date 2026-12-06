@@ -64,13 +64,14 @@
   },
   {
    "id": "film-info",
-   "at": "01.1@Its characters",
-   "tpl": "type",
+   "at": "01.1@Scream introduced",
+   "tpl": "poster",
    "p": {
-    "layout": "screen",
+    "src": "K01",
+    "kick": "THEATRICAL POSTER",
     "lines": [
      {
-      "t": "SCREAM",
+      "t": "Scream",
       "role": "heading"
      },
      {
@@ -85,7 +86,8 @@
    },
    "src": [
     "S1",
-    "W1"
+    "W1",
+    "K01"
    ]
   },
   {
@@ -126,8 +128,39 @@
    ]
   },
   {
-   "id": "pocatello",
+   "id": "cassie",
    "at": "01.2@Cassie Jo",
+   "tpl": "person",
+   "p": {
+    "look": "N",
+    "memorial": true,
+    "kick": "PHOTOGRAPH",
+    "prints": [
+     {
+      "src": "H01",
+      "crop": [
+       0.2,
+       0,
+       0.8,
+       1
+      ],
+      "h": 760,
+      "person": {
+       "name": "Cassie Jo Stoddart",
+       "detail": "16 YEARS OLD",
+       "at": "01.2@Cassie Jo+0.2"
+      }
+     }
+    ]
+   },
+   "src": [
+    "S2",
+    "H01"
+   ]
+  },
+  {
+   "id": "pocatello",
+   "at": "01.2@In September 2006",
    "tpl": "photo",
    "p": {
     "src": "P09",
@@ -137,27 +170,6 @@
    },
    "src": [
     "P09"
-   ]
-  },
-  {
-   "id": "cassie",
-   "at": "01.2@In September 2006",
-   "tpl": "type",
-   "p": {
-    "layout": "memorial",
-    "lines": [
-     {
-      "t": "Cassie Jo Stoddart",
-      "role": "name"
-     },
-     {
-      "t": "16 YEARS OLD",
-      "role": "date"
-     }
-    ]
-   },
-   "src": [
-    "S2"
    ]
   },
   {
@@ -315,17 +327,31 @@
   {
    "id": "cassie-end",
    "at": "01.5@The film is remembered",
-   "tpl": "type",
+   "tpl": "person",
    "p": {
-    "layout": "memorial",
-    "lines": [
+    "look": "N",
+    "memorial": true,
+    "fadeout": true,
+    "prints": [
      {
-      "t": "Cassie Jo Stoddart",
-      "role": "name"
+      "src": "H01",
+      "crop": [
+       0.2,
+       0,
+       0.8,
+       1
+      ],
+      "h": 760,
+      "person": {
+       "name": "Cassie Jo Stoddart",
+       "at": "01.5@But Cassie"
+      }
      }
-    ],
-    "fadeout": true
-   }
+    ]
+   },
+   "src": [
+    "H01"
+   ]
   }
  ]
 }

@@ -50,15 +50,15 @@
    "id": "projector",
    "tpl": "photo",
    "start": 9.0,
-   "end": 17.91,
+   "end": 11.52,
    "at": "01.1@In 1996"
   },
   {
    "id": "film-info",
-   "tpl": "type",
-   "start": 17.91,
+   "tpl": "poster",
+   "start": 11.52,
    "end": 23.78,
-   "at": "01.1@Its characters"
+   "at": "01.1@Scream introduced"
   },
   {
    "id": "decade",
@@ -75,15 +75,15 @@
    "at": "01.1@investigation+0.9"
   },
   {
-   "id": "pocatello",
-   "tpl": "photo",
+   "id": "cassie",
+   "tpl": "person",
    "start": 44.0,
    "end": 53.01,
    "at": "01.2@Cassie Jo"
   },
   {
-   "id": "cassie",
-   "tpl": "type",
+   "id": "pocatello",
+   "tpl": "photo",
    "start": 53.01,
    "end": 60.74,
    "at": "01.2@In September 2006"
@@ -146,7 +146,7 @@
   },
   {
    "id": "cassie-end",
-   "tpl": "type",
+   "tpl": "person",
    "start": 163.0,
    "end": 190.0,
    "at": "01.5@The film is remembered"

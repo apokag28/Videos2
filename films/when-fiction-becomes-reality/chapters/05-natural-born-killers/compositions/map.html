@@ -57,18 +57,18 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const D = 10.33;
+      const D = 5.75;
       tl.fromTo('#map-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
 
-      tl.fromTo('#map-g', {attr: {transform: 'translate(977.52 579.63) scale(2.22766)'}}, {attr: {transform: 'translate(260.42 -641.90) scale(10.20993)'}, duration: 3.30, ease: 'power2.inOut'}, .9);
-      tl.fromTo('#map-g', {attr: {transform: 'translate(260.42 -641.90) scale(10.20993)'}}, {attr: {transform: 'translate(107.12 -865.44) scale(12.04772)'}, duration: Math.max(1, D - 4.20), ease: 'sine.inOut', immediateRender: false}, 4.20);
+      tl.fromTo('#map-g', {attr: {transform: 'translate(977.52 579.63) scale(2.22766)'}}, {attr: {transform: 'translate(260.42 -641.90) scale(10.20993)'}, duration: 2.26, ease: 'power2.inOut'}, .9);
+      tl.fromTo('#map-g', {attr: {transform: 'translate(260.42 -641.90) scale(10.20993)'}}, {attr: {transform: 'translate(107.12 -865.44) scale(12.04772)'}, duration: Math.max(1, D - 3.16), ease: 'sine.inOut', immediateRender: false}, 3.16);
       tl.fromTo('#map-fo path', {fill: '#15181a'}, {fill: '#2c2722', duration: .8, ease: 'sine.inOut'}, .5);
-      tl.fromTo('#map-glow', {opacity: 0}, {opacity: 1, duration: 1.2}, 3.60);
-      tl.fromTo('#map-dot', {opacity: 0, scale: .2}, {opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)'}, 3.90);
-      tl.fromTo('#map-r1', {opacity: 0, scale: .3}, {opacity: .8, scale: 1, duration: .9, ease: 'power2.out'}, 4.10);
-      tl.fromTo('#map-r2', {opacity: 0, scale: .3}, {opacity: .4, scale: 1, duration: 1.2, ease: 'power2.out'}, 4.20);
-      tl.fromTo('#map-lead', {scaleX: 0}, {scaleX: 1, duration: .6, ease: 'power3.out'}, 4.40);
-      tl.fromTo('#map-city', {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 4.7);
+      tl.fromTo('#map-glow', {opacity: 0}, {opacity: 1, duration: 1.2}, 2.56);
+      tl.fromTo('#map-dot', {opacity: 0, scale: .2}, {opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)'}, 2.86);
+      tl.fromTo('#map-r1', {opacity: 0, scale: .3}, {opacity: .8, scale: 1, duration: .9, ease: 'power2.out'}, 3.06);
+      tl.fromTo('#map-r2', {opacity: 0, scale: .3}, {opacity: .4, scale: 1, duration: 1.2, ease: 'power2.out'}, 3.16);
+      tl.fromTo('#map-lead', {scaleX: 0}, {scaleX: 1, duration: .6, ease: 'power3.out'}, 3.36);
+      tl.fromTo('#map-city', {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 3.663);
       tl.fromTo('#map-lbl > div', {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out', stagger: .15}, 0.5);
       window.__timelines["map"] = tl;
     })();
