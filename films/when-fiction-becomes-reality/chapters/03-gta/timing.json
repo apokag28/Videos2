@@ -1,0 +1,155 @@
+{
+ "chapter": "03-gta",
+ "length": 190.0,
+ "vo": {
+  "03.1": {
+   "start": 9.4,
+   "text": "Grand Theft Auto changed the way millions of players experienced fictional cities. Instead of watching a criminal narrative unfold, audiences could participate in an interactive world. In 2007, an incident in California brought that distinction into an unusual criminal case. The defendant, Jaisen Lee Henning, would argue that his experience of playing Grand Theft Auto was relevant to his mental state.",
+   "src": "assets/vo/03.1.wav",
+   "dur": 27.799979166666667,
+   "take": "03.1-a.mp3"
+  },
+  "03.2": {
+   "start": 44.4,
+   "text": "In July 2007, Henning attempted to rob a business in Rocklin, California. He was subsequently apprehended and prosecuted. The court record describes an extended period of gaming alongside serious substance use and hallucinations. Henning was convicted of attempted robbery and several related offences. His case became particularly unusual when he challenged the proceedings on the basis of an insanity defence.",
+   "src": "assets/vo/03.2.wav",
+   "dur": 29.389979166666667,
+   "take": "03.2-a.mp3"
+  },
+  "03.3": {
+   "start": 90.4,
+   "text": "Henning maintained that he had believed he was following the objectives of the video game. The appellate court considered whether he should have been allowed to enter an insanity plea. It also examined the evidence concerning his mental condition and the assessments obtained by his defence lawyers. The judges therefore faced two separate questions: whether the procedure had been correct, and whether the proposed defence had a credible factual foundation.",
+   "src": "assets/vo/03.3.wav",
+   "dur": 28.509958333333334,
+   "take": "03.3-a.mp3"
+  },
+  "03.4": {
+   "start": 124.4,
+   "text": "In October 2009, the California Court of Appeal concluded that errors had occurred in the way the proposed insanity plea was handled. However, it found those errors did not justify reversing the judgment, because the evidence did not support the defence. The conviction was affirmed. What makes this case important is the contrast between a defendant's account of his experience and the legal standard used to evaluate that account.",
+   "src": "assets/vo/03.4.wav",
+   "dur": 28.499958333333332,
+   "take": "03.4-a.mp3"
+  },
+  "03.5": {
+   "start": 163.4,
+   "text": "The court record links the game to Henning's account of his mental state. It does not demonstrate that playing Grand Theft Auto generally produces violent criminals. An individual case cannot answer that broader question.",
+   "src": "assets/vo/03.5.wav",
+   "dur": 14.1,
+   "take": "03.5-a.mp3"
+  }
+ },
+ "shots": [
+  {
+   "id": "card",
+   "tpl": "card",
+   "start": 0.0,
+   "end": 9.0,
+   "at": "07:40"
+  },
+  {
+   "id": "controller",
+   "tpl": "illus",
+   "start": 9.0,
+   "end": 14.85,
+   "at": "03.1@Grand Theft Auto changed"
+  },
+  {
+   "id": "city",
+   "tpl": "illus",
+   "start": 14.85,
+   "end": 21.82,
+   "at": "03.1@Instead of watching"
+  },
+  {
+   "id": "release",
+   "tpl": "type",
+   "start": 21.82,
+   "end": 29.16,
+   "at": "03.1@In 2007, an incident"
+  },
+  {
+   "id": "map",
+   "tpl": "map",
+   "start": 29.16,
+   "end": 44.0,
+   "at": "03.1@The defendant"
+  },
+  {
+   "id": "rocklin",
+   "tpl": "photo",
+   "start": 44.0,
+   "end": 50.72,
+   "at": "03.2@In July 2007"
+  },
+  {
+   "id": "d05-caption",
+   "tpl": "doc",
+   "start": 50.72,
+   "end": 62.08,
+   "at": "03.2@He was subsequently"
+  },
+  {
+   "id": "offences",
+   "tpl": "type",
+   "start": 62.08,
+   "end": 78.0,
+   "at": "03.2@Henning was convicted"
+  },
+  {
+   "id": "d05-room",
+   "tpl": "doc",
+   "start": 78.0,
+   "end": 90.0,
+   "at": "08:58"
+  },
+  {
+   "id": "d05-game",
+   "tpl": "doc",
+   "start": 90.0,
+   "end": 95.77,
+   "at": "03.3@Henning maintained"
+  },
+  {
+   "id": "questions",
+   "tpl": "compare",
+   "start": 95.77,
+   "end": 124.0,
+   "at": "03.3@The appellate court"
+  },
+  {
+   "id": "d05-date",
+   "tpl": "doc",
+   "start": 124.0,
+   "end": 133.33,
+   "at": "03.4@In October 2009"
+  },
+  {
+   "id": "errors",
+   "tpl": "compare",
+   "start": 133.33,
+   "end": 141.17,
+   "at": "03.4@However"
+  },
+  {
+   "id": "d05-affirmed",
+   "tpl": "doc",
+   "start": 141.17,
+   "end": 163.0,
+   "at": "03.4@The conviction was affirmed"
+  },
+  {
+   "id": "city-soft",
+   "tpl": "illus",
+   "start": 163.0,
+   "end": 180.0,
+   "at": "03.5@The court record"
+  },
+  {
+   "id": "lights-out",
+   "tpl": "illus",
+   "start": 180.0,
+   "end": 190.0,
+   "at": "10:40"
+  }
+ ]
+}

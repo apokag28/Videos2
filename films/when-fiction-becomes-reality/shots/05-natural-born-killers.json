@@ -28,11 +28,12 @@
    "at": "05.1@In 1994",
    "tpl": "footage",
    "p": {
-    "src": "V02",
-    "frame": "tv3"
+    "src": "V02G",
+    "frame": "tv3",
+    "label": "ILLUSTRATION · TELEVISION STATIC"
    },
    "src": [
-    "V02"
+    "V02G"
    ]
   },
   {
@@ -149,12 +150,14 @@
    "tpl": "doctext",
    "p": {
     "src": "D07",
-    "passage": "pick at build: the allegation that the film inspired the crimes",
-    "tag": "COURT RECORD · BYERS v. EDMONDSON · LA. COURT OF APPEAL · 1998"
+    "passage": "The new allegations asserted that Edmondson and Darrus “went upon a crime spree culminating in the shooting and permanent injury to Patsy Ann Byers as a result of seeing and becoming inspired by the movie ‘Natural Born Killers’ produced, directed and distributed by the Hollywood defendants.”",
+    "tag": "COURT RECORD · BYERS v. EDMONDSON · LA. COURT OF APPEAL · 1998",
+    "date": "MAY 15, 1998"
    },
    "src": [
     "D07",
-    "S37"
+    "S37",
+    "Q6"
    ]
   },
   {
@@ -271,5 +274,33 @@
    }
   }
  ],
- "chapter": "05-natural-born-killers"
+ "chapter": "05-natural-born-killers",
+ "music": [
+  {
+   "src": "M04",
+   "at": "14:00",
+   "in": 200
+  },
+  {
+   "src": "M01",
+   "at": "05.2@In March 1995-1",
+   "in": 220
+  },
+  {
+   "src": "M04",
+   "at": "15:18",
+   "in": 60
+  },
+  {
+   "src": "M03",
+   "at": "05.5@A work of fiction-1",
+   "in": 200
+  }
+ ],
+ "sfx": [
+  {
+   "type": "impact",
+   "at": "14:01.2"
+  }
+ ]
 }

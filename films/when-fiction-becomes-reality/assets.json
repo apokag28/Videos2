@@ -186,5 +186,16 @@
   "url": "https://prod-1.storage.jamendo.com/?trackid=1640794&format=mp32",
   "dest": "audio/music/M06-the-darkest-hour.mp3",
   "page": "https://www.jamendo.com/track/1640794"
+ },
+ {
+  "id": "P14",
+  "url": "https://tile.loc.gov/image-services/iiif/service:pnp:ppmsca:03100:03112v/full/!3840,3840/0/default.jpg",
+  "dest": "archive/P14-projector-1958.jpg",
+  "loc_item": "https://www.loc.gov/item/2003654377/"
+ },
+ {
+  "id": "V02G",
+  "generated": "ffmpeg -f lavfi -i color=c=0x7a7a7a:s=640x480:r=24:d=20 -vf \"noise=alls=80:allf=t,geq=lum=lum(X\\,Y)*(0.82+0.18*sin(2*PI*(Y/480*2.5-T*0.4))):cb=128:cr=128,boxblur=1:1\" -c:v libx264 -pix_fmt yuv420p -crf 22 -an archive/V02G-static-generated.mp4",
+  "dest": "archive/V02G-static-generated.mp4"
  }
 ]

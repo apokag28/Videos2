@@ -1,0 +1,138 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Oswald'; font-weight: 300 700; src: url('assets/fonts/Oswald-300-700.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('assets/fonts/IBMPlexMono-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400 700; src: url('assets/fonts/Inter-400-700.woff2') format('woff2'); }
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 40% 45%, #1a1714 0%, #0e0e0e 55%, #08090a 100%); overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
+.lbl .k { font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; }
+.lbl .t { font: 500 42px/1.1 'Oswald', sans-serif; letter-spacing: .06em; color: #ece6da; text-transform: uppercase; margin-top: 10px; }
+.lbl .d { font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; margin-top: 10px; }
+.lbl.big .t { font-size: 84px; font-weight: 600; letter-spacing: .02em; line-height: 1; margin-top: 14px; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+.top.photo { height: 420px; background: linear-gradient(180deg, rgba(8,9,10,.86) 0, rgba(8,9,10,.6) 210px, rgba(8,9,10,0) 100%); }
+.top.deep { height: 430px; background: linear-gradient(180deg, rgba(8,9,10,.94) 0, rgba(8,9,10,.78) 190px, rgba(8,9,10,0) 100%); }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6) 75%); }
+.cred { position: absolute; right: 96px; bottom: 26px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .12em;
+        color: rgba(236,230,218,.5); text-align: right; white-space: nowrap; text-transform: uppercase; }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.cond { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+.sans { font-family: 'Inter', sans-serif; }
+
+.nobg { background: none; }
+.subs-c { position: absolute; left: 140px; right: 140px; bottom: 60px; text-align: center; opacity: 0;
+  font: 600 44px/1.42 'Inter', sans-serif; color: #fff; }
+.subs-l { background: rgba(8,9,10,.72); padding: .1em .42em; border-radius: 4px; -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  </style>
+  <div id="root" data-composition-id="subs" data-width="1920" data-height="1080">
+    <div id="subs-w" class="w nobg" data-layout-allow-overflow>
+      <div id="subs-c0" class="subs-c"><span class="subs-l">In 2006, Dexter introduced television</span><br><span class="subs-l">audiences to a forensic analyst</span></div>
+      <div id="subs-c1" class="subs-c"><span class="subs-l">who secretly lived a second</span><br><span class="subs-l">life as a murderer.</span></div>
+      <div id="subs-c2" class="subs-c"><span class="subs-l">The series explored a disturbing moral</span><br><span class="subs-l">contradiction: its central character</span></div>
+      <div id="subs-c3" class="subs-c"><span class="subs-l">committed terrible acts, yet audiences</span><br><span class="subs-l">were invited to understand him.</span></div>
+      <div id="subs-c4" class="subs-c"><span class="subs-l">Three years after its premiere, a criminal</span><br><span class="subs-l">case in Indiana would eventually</span></div>
+      <div id="subs-c5" class="subs-c"><span class="subs-l">bring the character&#x27;s name into</span><br><span class="subs-l">testimony examined by the courts.</span></div>
+      <div id="subs-c6" class="subs-c"><span class="subs-l">Rising Sun is a small</span><br><span class="subs-l">community on the Ohio River.</span></div>
+      <div id="subs-c7" class="subs-c"><span class="subs-l">In November 2009, seventeen-year-old</span></div>
+      <div id="subs-c8" class="subs-c"><span class="subs-l">Andrew Conley killed</span><br><span class="subs-l">his ten-year-old brother, Conner.</span></div>
+      <div id="subs-c9" class="subs-c"><span class="subs-l">He subsequently confessed to police</span><br><span class="subs-l">and pleaded guilty to murder.</span></div>
+      <div id="subs-c10" class="subs-c"><span class="subs-l">The legal proceedings</span><br><span class="subs-l">examined not only the crime,</span></div>
+      <div id="subs-c11" class="subs-c"><span class="subs-l">but also his age, personal</span><br><span class="subs-l">circumstances and mental health.</span></div>
+      <div id="subs-c12" class="subs-c"><span class="subs-l">Among the testimony considered during</span><br><span class="subs-l">sentencing was a reference to Dexter.</span></div>
+      <div id="subs-c13" class="subs-c"><span class="subs-l">A 2021 Indiana appellate opinion summarizes</span><br><span class="subs-l">testimony describing Conley&#x27;s interest</span></div>
+      <div id="subs-c14" class="subs-c"><span class="subs-l">in crime programmes,</span><br><span class="subs-l">including Dexter and CSI.</span></div>
+      <div id="subs-c15" class="subs-c"><span class="subs-l">The witness also described his identification</span><br><span class="subs-l">with Dexter&#x27;s central character.</span></div>
+      <div id="subs-c16" class="subs-c"><span class="subs-l">This is a documented connection,</span><br><span class="subs-l">but its meaning has limits.</span></div>
+      <div id="subs-c17" class="subs-c"><span class="subs-l">The testimony helps establish that the</span><br><span class="subs-l">character was relevant to his interests.</span></div>
+      <div id="subs-c18" class="subs-c"><span class="subs-l">It does not independently explain</span><br><span class="subs-l">why he killed his brother.</span></div>
+      <div id="subs-c19" class="subs-c"><span class="subs-l">Conley was sentenced to life imprisonment</span><br><span class="subs-l">without the possibility of parole in 2010.</span></div>
+      <div id="subs-c20" class="subs-c"><span class="subs-l">The Indiana Supreme Court upheld</span><br><span class="subs-l">his sentence in 2012.</span></div>
+      <div id="subs-c21" class="subs-c"><span class="subs-l">In 2021, an appeals court</span><br><span class="subs-l">ordered a new sentencing hearing</span></div>
+      <div id="subs-c22" class="subs-c"><span class="subs-l">after finding shortcomings</span><br><span class="subs-l">in his legal representation.</span></div>
+      <div id="subs-c23" class="subs-c"><span class="subs-l">But in March 2022, the Indiana Supreme</span><br><span class="subs-l">Court rejected the ineffective-assistance</span></div>
+      <div id="subs-c24" class="subs-c"><span class="subs-l">claim and upheld the denial</span><br><span class="subs-l">of post-conviction relief.</span></div>
+      <div id="subs-c25" class="subs-c"><span class="subs-l">His case illustrates why a criminal</span><br><span class="subs-l">investigation cannot be reduced</span></div>
+      <div id="subs-c26" class="subs-c"><span class="subs-l">to a person&#x27;s television preferences.</span></div>
+      <div id="subs-c27" class="subs-c"><span class="subs-l">Fiction can become part</span><br><span class="subs-l">of a person&#x27;s identity.</span></div>
+      <div id="subs-c28" class="subs-c"><span class="subs-l">But admiration</span><br><span class="subs-l">for a fictional character is not,</span></div>
+      <div id="subs-c29" class="subs-c"><span class="subs-l">on its own, an explanation for violence.</span></div>
+      <div id="subs-c30" class="subs-c"><span class="subs-l">In this case, the human cost was the life</span><br><span class="subs-l">of a ten-year-old child.</span></div>
+      
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 190.0;
+      
+      tl.fromTo('#subs-c0', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 9.400);
+      tl.fromTo('#subs-c0', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 14.290);
+      tl.fromTo('#subs-c1', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 14.440);
+      tl.fromTo('#subs-c1', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 17.660);
+      tl.fromTo('#subs-c2', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 18.610);
+      tl.fromTo('#subs-c2', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 23.450);
+      tl.fromTo('#subs-c3', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 23.600);
+      tl.fromTo('#subs-c3', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 28.030);
+      tl.fromTo('#subs-c4', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 28.980);
+      tl.fromTo('#subs-c4', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 32.800);
+      tl.fromTo('#subs-c5', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 32.950);
+      tl.fromTo('#subs-c5', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 36.590);
+      tl.fromTo('#subs-c6', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 44.400);
+      tl.fromTo('#subs-c6', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 47.860);
+      tl.fromTo('#subs-c7', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 48.810);
+      tl.fromTo('#subs-c7', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 51.410);
+      tl.fromTo('#subs-c8', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 51.560);
+      tl.fromTo('#subs-c8', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 55.170);
+      tl.fromTo('#subs-c9', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 56.120);
+      tl.fromTo('#subs-c9', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 59.820);
+      tl.fromTo('#subs-c10', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 60.770);
+      tl.fromTo('#subs-c10', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 63.510);
+      tl.fromTo('#subs-c11', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 63.660);
+      tl.fromTo('#subs-c11', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 68.120);
+      tl.fromTo('#subs-c12', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 69.070);
+      tl.fromTo('#subs-c12', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 73.270);
+      tl.fromTo('#subs-c13', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 90.400);
+      tl.fromTo('#subs-c13', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 95.790);
+      tl.fromTo('#subs-c14', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 95.940);
+      tl.fromTo('#subs-c14', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 99.620);
+      tl.fromTo('#subs-c15', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 100.570);
+      tl.fromTo('#subs-c15', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 104.830);
+      tl.fromTo('#subs-c16', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 105.780);
+      tl.fromTo('#subs-c16', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 109.690);
+      tl.fromTo('#subs-c17', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 110.640);
+      tl.fromTo('#subs-c17', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 114.700);
+      tl.fromTo('#subs-c18', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 115.650);
+      tl.fromTo('#subs-c18', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 119.170);
+      tl.fromTo('#subs-c19', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 124.400);
+      tl.fromTo('#subs-c19', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 129.620);
+      tl.fromTo('#subs-c20', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 130.570);
+      tl.fromTo('#subs-c20', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 134.150);
+      tl.fromTo('#subs-c21', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 135.100);
+      tl.fromTo('#subs-c21', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 138.890);
+      tl.fromTo('#subs-c22', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 139.040);
+      tl.fromTo('#subs-c22', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 142.220);
+      tl.fromTo('#subs-c23', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 143.170);
+      tl.fromTo('#subs-c23', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 147.970);
+      tl.fromTo('#subs-c24', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 148.390);
+      tl.fromTo('#subs-c24', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 151.970);
+      tl.fromTo('#subs-c25', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 152.920);
+      tl.fromTo('#subs-c25', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 156.770);
+      tl.fromTo('#subs-c26', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 156.920);
+      tl.fromTo('#subs-c26', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 159.060);
+      tl.fromTo('#subs-c27', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 163.400);
+      tl.fromTo('#subs-c27', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 166.200);
+      tl.fromTo('#subs-c28', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 166.460);
+      tl.fromTo('#subs-c28', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 169.650);
+      tl.fromTo('#subs-c29', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 169.800);
+      tl.fromTo('#subs-c29', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 172.480);
+      tl.fromTo('#subs-c30', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 173.200);
+      tl.fromTo('#subs-c30', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 177.500);
+      window.__timelines["subs"] = tl;
+    })();
+  </script>
+</template>

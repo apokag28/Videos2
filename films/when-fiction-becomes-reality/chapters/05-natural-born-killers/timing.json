@@ -1,0 +1,155 @@
+{
+ "chapter": "05-natural-born-killers",
+ "length": 190.0,
+ "vo": {
+  "05.1": {
+   "start": 9.4,
+   "text": "In 1994, Oliver Stone released Natural Born Killers, a controversial film examining violence, celebrity and the media's fascination with criminals. Its exaggerated visual style deliberately blurred the boundaries between news, entertainment and fiction. The following year, a violent criminal case would lead to an extraordinary lawsuit. Rather than focusing exclusively on the people who committed the crimes, the lawsuit also challenged the responsibility of the filmmakers.",
+   "src": "assets/vo/05.1.wav",
+   "dur": 32.1,
+   "take": "05.1-a.mp3"
+  },
+  "05.2": {
+   "start": 44.4,
+   "text": "In March 1995, Patsy Byers was working in a convenience store in Ponchatoula, Louisiana, when she was shot during a robbery. She suffered permanent paralysis. The incident involved Sarah Edmondson and was connected to another serious crime committed by her companion, Benjamin Darrus, in which William Savage was killed. Byers subsequently pursued a civil lawsuit that included allegations concerning Natural Born Killers.",
+   "src": "assets/vo/05.2.wav",
+   "dur": 29.979895833333334,
+   "take": "05.2-a.mp3"
+  },
+  "05.3": {
+   "start": 90.4,
+   "text": "Byers's lawsuit alleged that the defendants had been inspired by Natural Born Killers. It sought to hold the film's director and production interests responsible alongside other defendants. In 1998, a Louisiana appellate court allowed the claim against the Hollywood defendants to proceed. That ruling did not mean the filmmakers had been found liable. It meant that the allegations could be examined further through the legal process.",
+   "src": "assets/vo/05.3.wav",
+   "dur": 29.499979166666666,
+   "take": "05.3-a.mp3"
+  },
+  "05.4": {
+   "start": 124.4,
+   "text": "The litigation eventually raised a fundamental First Amendment question. Can a fictional film be held legally responsible when someone allegedly imitates its violence? In 2002, the Louisiana Court of Appeal upheld the dismissal of the claims against the Hollywood defendants. After examining the film, the court concluded that its portrayal of violence did not satisfy the legal standard for incitement. The result demonstrated the difference between alleging fictional influence and establishing legal responsibility on the part of a filmmaker.",
+   "src": "assets/vo/05.4.wav",
+   "dur": 36.06995833333333,
+   "take": "05.4-a.mp3"
+  },
+  "05.5": {
+   "start": 163.4,
+   "text": "A work of fiction may be disturbing, provocative or controversial. But the legal question is not simply whether it depicts violence. It is whether the evidence establishes the particular form of responsibility alleged.",
+   "src": "assets/vo/05.5.wav",
+   "dur": 14.1,
+   "take": "05.5-a.mp3"
+  }
+ },
+ "shots": [
+  {
+   "id": "card",
+   "tpl": "card",
+   "start": 0.0,
+   "end": 9.0,
+   "at": "14:00"
+  },
+  {
+   "id": "static",
+   "tpl": "footage",
+   "start": 9.0,
+   "end": 20.693,
+   "at": "05.1@In 1994"
+  },
+  {
+   "id": "film-info",
+   "tpl": "type",
+   "start": 20.693,
+   "end": 27.827,
+   "at": "05.1@Its exaggerated"
+  },
+  {
+   "id": "layers",
+   "tpl": "type",
+   "start": 27.827,
+   "end": 44.0,
+   "at": "05.1@The following year"
+  },
+  {
+   "id": "map",
+   "tpl": "map",
+   "start": 44.0,
+   "end": 53.83,
+   "at": "05.2@In March 1995"
+  },
+  {
+   "id": "ponchatoula",
+   "tpl": "photo",
+   "start": 53.83,
+   "end": 56.78,
+   "at": "05.2@She suffered"
+  },
+  {
+   "id": "names",
+   "tpl": "type",
+   "start": 56.78,
+   "end": 78.0,
+   "at": "05.2@The incident involved"
+  },
+  {
+   "id": "creek",
+   "tpl": "photo",
+   "start": 78.0,
+   "end": 90.68,
+   "at": "15:18"
+  },
+  {
+   "id": "d07-text",
+   "tpl": "doctext",
+   "start": 90.68,
+   "end": 103.32,
+   "at": "05.3@Byers's lawsuit"
+  },
+  {
+   "id": "timeline-98",
+   "tpl": "timeline",
+   "start": 103.32,
+   "end": 110.65,
+   "at": "05.3@In 1998"
+  },
+  {
+   "id": "not-liable",
+   "tpl": "compare",
+   "start": 110.65,
+   "end": 124.0,
+   "at": "05.3@That ruling did not"
+  },
+  {
+   "id": "expression",
+   "tpl": "type",
+   "start": 124.0,
+   "end": 135.88,
+   "at": "05.4@The litigation"
+  },
+  {
+   "id": "d08",
+   "tpl": "doctext",
+   "start": 135.88,
+   "end": 152.19,
+   "at": "05.4@In 2002"
+  },
+  {
+   "id": "timeline-02",
+   "tpl": "timeline",
+   "start": 152.19,
+   "end": 163.0,
+   "at": "05.4@The result demonstrated"
+  },
+  {
+   "id": "balance",
+   "tpl": "compare",
+   "start": 163.0,
+   "end": 180.0,
+   "at": "05.5@A work of fiction"
+  },
+  {
+   "id": "folders",
+   "tpl": "folders",
+   "start": 180.0,
+   "end": 190.0,
+   "at": "17:00"
+  }
+ ]
+}

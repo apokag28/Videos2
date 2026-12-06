@@ -1,0 +1,54 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Oswald'; font-weight: 300 700; src: url('assets/fonts/Oswald-300-700.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('assets/fonts/IBMPlexMono-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400 700; src: url('assets/fonts/Inter-400-700.woff2') format('woff2'); }
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 40% 45%, #1a1714 0%, #0e0e0e 55%, #08090a 100%); overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
+.lbl .k { font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; }
+.lbl .t { font: 500 42px/1.1 'Oswald', sans-serif; letter-spacing: .06em; color: #ece6da; text-transform: uppercase; margin-top: 10px; }
+.lbl .d { font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; margin-top: 10px; }
+.lbl.big .t { font-size: 84px; font-weight: 600; letter-spacing: .02em; line-height: 1; margin-top: 14px; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+.top.photo { height: 420px; background: linear-gradient(180deg, rgba(8,9,10,.86) 0, rgba(8,9,10,.6) 210px, rgba(8,9,10,0) 100%); }
+.top.deep { height: 430px; background: linear-gradient(180deg, rgba(8,9,10,.94) 0, rgba(8,9,10,.78) 190px, rgba(8,9,10,0) 100%); }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6) 75%); }
+.cred { position: absolute; right: 96px; bottom: 26px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .12em;
+        color: rgba(236,230,218,.5); text-align: right; white-space: nowrap; text-transform: uppercase; }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.cond { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+.sans { font-family: 'Inter', sans-serif; }
+
+.nobg { background: none; }
+
+  </style>
+  <div id="root" data-composition-id="folders" data-width="1920" data-height="1080">
+    <div id="folders-w" class="w" data-layout-allow-overflow>
+<div id="folders-row" class="abs" style="inset:0"><div id="folders-f0" class="abs" style="left:252px;top:400px;width:260px;height:300px;border:1px solid rgba(236,230,218,.2);background:linear-gradient(180deg,#d9cdb4,#c4b597);padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.6)"><div style="font:500 30px/1.25 'IBM Plex Mono',monospace;color:#2a2620">STATE v. ADAMCIK</div></div>
+      <div id="folders-f1" class="abs" style="left:542px;top:400px;width:260px;height:300px;border:1px solid rgba(236,230,218,.2);background:linear-gradient(180deg,#d9cdb4,#c4b597);padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.6)"><div style="font:500 30px/1.25 'IBM Plex Mono',monospace;color:#2a2620">CONLEY v. STATE</div></div>
+      <div id="folders-f2" class="abs" style="left:832px;top:400px;width:260px;height:300px;border:1px solid rgba(236,230,218,.2);background:linear-gradient(180deg,#d9cdb4,#c4b597);padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.6)"><div style="font:500 30px/1.25 'IBM Plex Mono',monospace;color:#2a2620">PEOPLE v. HENNING</div></div>
+      <div id="folders-f3" class="abs" style="left:1122px;top:400px;width:260px;height:300px;border:1px solid rgba(236,230,218,.2);background:linear-gradient(180deg,#d9cdb4,#c4b597);padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.6)"><div style="font:500 30px/1.25 'IBM Plex Mono',monospace;color:#2a2620">UNITED STATES v. MONSALVATGE</div></div>
+      <div id="folders-f4" class="abs" style="left:1412px;top:400px;width:260px;height:300px;border:1px solid rgba(236,230,218,.2);background:linear-gradient(180deg,#d9cdb4,#c4b597);padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.6)"><div style="font:500 30px/1.25 'IBM Plex Mono',monospace;color:#2a2620">BYERS v. EDMONDSON</div></div></div>
+      <div class="band"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 10.5;
+      tl.fromTo('#folders-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#folders-f0', {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 0.3);
+      tl.fromTo('#folders-f1', {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 0.6);
+      tl.fromTo('#folders-f2', {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 0.9);
+      tl.fromTo('#folders-f3', {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 1.2);
+      tl.fromTo('#folders-f4', {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 1.5);
+      tl.fromTo('#folders-row', {scale: 1}, {scale: .94, duration: D, ease: 'sine.inOut'}, 0);
+      tl.to('#folders-row', {opacity: 0, duration: 1.6, ease: 'power2.in'}, Math.max(2.5, D - 1.8));
+      window.__timelines["folders"] = tl;
+    })();
+  </script>
+</template>

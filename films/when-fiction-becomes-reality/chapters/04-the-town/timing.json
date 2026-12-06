@@ -1,0 +1,148 @@
+{
+ "chapter": "04-the-town",
+ "length": 190.0,
+ "vo": {
+  "04.1": {
+   "start": 9.4,
+   "text": "In September 2010, Ben Affleck's The Town arrived in cinemas. Set in Boston, the crime thriller explored the lives of a group of professional robbers. Seven years later, the movie became the subject of an unusual federal appellate opinion. The judges were considering whether excerpts from this fictional production had been properly used as evidence in a real criminal trial.",
+   "src": "assets/vo/04.1.wav",
+   "dur": 25.229958333333332,
+   "take": "04.1-a.mp3"
+  },
+  "04.2": {
+   "start": 44.4,
+   "text": "The criminal investigation involved two robberies of check-cashing businesses in Queens, New York. The first occurred in February 2010. The second took place almost two years later. Investigators and prosecutors identified differences between the two incidents, alongside evidence connecting them. And there was an important chronological detail. The Town had been released between the dates of the two crimes.",
+   "src": "assets/vo/04.2.wav",
+   "dur": 28.949916666666667,
+   "take": "04.2-a.mp3"
+  },
+  "04.3": {
+   "start": 90.4,
+   "text": "During the 2013 criminal trial, the prosecution argued that the movie helped explain differences between the two robberies. Four excerpts were admitted into evidence. Three were actually shown to the jury, lasting a combined sixty-seven seconds. The film was not presented in isolation. It formed part of a larger body of evidence. Nevertheless, its use became a contested legal issue during the appeals.",
+   "src": "assets/vo/04.3.wav",
+   "dur": 28.6799375,
+   "take": "04.3-a.mp3"
+  },
+  "04.4": {
+   "start": 124.4,
+   "text": "The defence challenged the use of the film excerpts. The central question was whether their evidentiary value justified the risk of unfairly influencing the jury. In March 2017, the majority of the appellate court concluded that the trial judge had acted within the permitted limits of judicial discretion. One judge disagreed with that conclusion, but considered the error harmless and concurred in the judgment. Even within the court, the question was not entirely straightforward.",
+   "src": "assets/vo/04.4.wav",
+   "dur": 32.57995833333333,
+   "take": "04.4-a.mp3"
+  },
+  "04.5": {
+   "start": 163.4,
+   "text": "The convictions of Akeem Monsalvatge and Edward Byam were upheld on appeal. Part of Derrick Dunkley's judgment was reversed and his case was returned for resentencing. Hollywood fiction had become a genuine subject of federal judicial analysis.",
+   "src": "assets/vo/04.5.wav",
+   "dur": 15.749979166666666,
+   "take": "04.5-a.mp3"
+  }
+ },
+ "shots": [
+  {
+   "id": "card",
+   "tpl": "card",
+   "start": 0.0,
+   "end": 9.0,
+   "at": "10:50"
+  },
+  {
+   "id": "marquee",
+   "tpl": "illus",
+   "start": 9.0,
+   "end": 14.33,
+   "at": "04.1@In September 2010"
+  },
+  {
+   "id": "projector",
+   "tpl": "photo",
+   "start": 14.33,
+   "end": 20.37,
+   "at": "04.1@Set in Boston"
+  },
+  {
+   "id": "d06-heading",
+   "tpl": "doc",
+   "start": 20.37,
+   "end": 44.0,
+   "at": "04.1@Seven years later"
+  },
+  {
+   "id": "queens",
+   "tpl": "photo",
+   "start": 44.0,
+   "end": 50.87,
+   "at": "04.2@The criminal investigation"
+  },
+  {
+   "id": "robberies",
+   "tpl": "timeline",
+   "start": 50.87,
+   "end": 65.33,
+   "at": "04.2@The first occurred"
+  },
+  {
+   "id": "release",
+   "tpl": "timeline",
+   "start": 65.33,
+   "end": 90.0,
+   "at": "04.2@And there was"
+  },
+  {
+   "id": "d06-clips",
+   "tpl": "doc",
+   "start": 90.0,
+   "end": 98.53,
+   "at": "04.3@During the 2013"
+  },
+  {
+   "id": "frames",
+   "tpl": "frames",
+   "start": 98.53,
+   "end": 107.66,
+   "at": "04.3@Four excerpts"
+  },
+  {
+   "id": "runtime",
+   "tpl": "type",
+   "start": 107.66,
+   "end": 124.0,
+   "at": "04.3@The film was not"
+  },
+  {
+   "id": "scale",
+   "tpl": "compare",
+   "start": 124.0,
+   "end": 135.76,
+   "at": "04.4@The defence challenged"
+  },
+  {
+   "id": "d06-issue",
+   "tpl": "doc",
+   "start": 135.76,
+   "end": 145.45,
+   "at": "04.4@In March 2017"
+  },
+  {
+   "id": "opinions",
+   "tpl": "compare",
+   "start": 145.45,
+   "end": 163.0,
+   "at": "04.4@One judge disagreed"
+  },
+  {
+   "id": "d06-outcome",
+   "tpl": "doc",
+   "start": 163.0,
+   "end": 180.0,
+   "at": "04.5@The convictions"
+  },
+  {
+   "id": "book",
+   "tpl": "illus",
+   "start": 180.0,
+   "end": 190.0,
+   "at": "13:50"
+  }
+ ]
+}

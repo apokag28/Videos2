@@ -274,7 +274,7 @@ def _impact(peak_db=-10.0):
 def mix_bed(film, spec, cue, vo, length, chdir, out_wav):
     """Music for the chapter as one stereo WAV: each cue plays from its "in" point until the next cue (equal-power
     crossfades), every track is matched to OPEN_LUFS, and under each narration block the bed is measured and
-    lowered to UNDER_DB below that block's voice (SPEC: 15-22 dB)."""
+    lowered to UNDER_DB below that block's voice (SPEC: about 12 dB)."""
     n = int(length * RATE)
     bed = np.zeros((n, 2), np.float32)
     cues = sorted(({**c, "_t": max(0.0, cue(c["at"]))} for c in spec.get("music", [])), key=lambda c: c["_t"])
@@ -364,8 +364,23 @@ def _break_cost(words, j, gaps=None):
     return 4.0 - pause
 
 
-def _chunks(words, maxlen, target, gaps=None):
-    """Split words into pieces of at most maxlen characters, as even as possible, at good break points (DP)."""
+def read_floor(nwords):
+    """Seconds a caption of nwords needs on screen to be read: 0.5 s plus 0.3 s a word (HyperFrames' check warns
+    under three quarters of this)."""
+    return 0.5 + 0.3 * nwords
+
+
+def _short_cost(nwords, avail):
+    """Penalty for a piece that would be on screen for avail seconds, under its reading floor."""
+    if avail is None:
+        return 0.0
+    return 25.0 if avail < 0.75 * read_floor(nwords) + 0.03 else 0.0
+
+
+def _chunks(words, maxlen, target, gaps=None, starts=None, last_end=None):
+    """Split words into pieces of at most maxlen characters, as even as possible, at good break points (DP).
+    With starts (each word's start time) and last_end (when the last piece may leave the screen), pieces too short
+    in time to be read are avoided."""
     n = len(words)
     best = [(0.0, None)] + [(float("inf"), None)] * n
     for j in range(1, n + 1):
@@ -373,7 +388,10 @@ def _chunks(words, maxlen, target, gaps=None):
             ln = len(" ".join(words[i:j]))
             if ln > maxlen and j - i > 1:
                 break
-            cost = best[i][0] + ((ln - target) / 12) ** 2 + (_break_cost(words, j, gaps) * 2 if j < n else 0)
+            # on screen from the first word to the next piece, less the 0.05 s gap and the 0.1 s fade
+            avail = None if starts is None else ((starts[j] if j < n else last_end) - starts[i] - 0.15)
+            cost = best[i][0] + ((ln - target) / 12) ** 2 + (_break_cost(words, j, gaps) * 2 if j < n else 0) \
+                + _short_cost(j - i, avail)
             if cost < best[j][0]:
                 best[j] = (cost, i)
     out, j = [], n
@@ -399,7 +417,7 @@ def _two_lines(text, max_chars, gaps=None):
 def captions(vo, offset=0.0, max_chars=42, max_dur=6.5):
     """Caption cues from the narration: the script's own words (so names are spelled as in SOURCES.md), timed by
     the take's word timings. One sentence per cue where it fits in two lines of max_chars; longer sentences are
-    split into even pieces at clause breaks. Cues stay on screen 1.2-6.5 s and never overlap."""
+    split into even pieces at clause breaks. Cues stay on screen from their reading floor (at least 1.2 s) to 6.5 s and never overlap."""
     cues = []
     for v in vo.values():
         script = v["text"].split()
@@ -430,19 +448,24 @@ def captions(vo, offset=0.0, max_chars=42, max_dur=6.5):
                 cur = []
         if cur:
             sentences.append(cur)
-        for sent in sentences:
+        for si, sent in enumerate(sentences):
             ws = [script[i] for i in sent]
+            # the sentence's last piece may stay up until just before the next sentence (or 3 s at a block's end)
+            leave = times[sentences[si + 1][0]][0] - 0.05 if si + 1 < len(sentences) else times[sent[-1]][1] + 3.0
             text = " ".join(ws)
             dur = times[sent[-1]][1] - times[sent[0]][0]
             k = max(-(-len(text) // (2 * max_chars)), int(dur // max_dur) + 1)
             gaps = [0.0] + [times[sent[q]][0] - times[sent[q - 1]][1] for q in range(1, len(sent))]
-            pieces = _chunks(ws, 2 * max_chars, len(text) / k, gaps) if k > 1 else [(0, len(ws))]
+            starts = [times[q][0] for q in sent]
+            pieces = _chunks(ws, 2 * max_chars, len(text) / k, gaps, starts, max(times[sent[-1]][1] + 0.3, leave)) \
+                if k > 1 else [(0, len(ws))]
             for i, j in pieces:
                 cues.append([v["start"] + times[sent[i]][0] + offset, v["start"] + times[sent[j - 1]][1] + offset,
                              " ".join(ws[i:j]), gaps[i:j]])
     cues.sort(key=lambda c: c[0])
     for k in range(len(cues)):
-        cues[k][1] = min(max(cues[k][1] + 0.3, cues[k][0] + 1.2), cues[k][0] + max_dur + 0.5)
+        floor = max(1.2, read_floor(len(cues[k][2].split())))
+        cues[k][1] = min(max(cues[k][1] + 0.3, cues[k][0] + floor), cues[k][0] + max_dur + 0.5)
         if k + 1 < len(cues):
             cues[k][1] = min(cues[k][1], cues[k + 1][0] - 0.05)
     return [(a, b, _two_lines(t, max_chars, g)) for a, b, t, g in cues]
@@ -483,9 +506,14 @@ def main():
 
     # Narration: pace each recorded block and place it in its slot.
     vo = {}
+    prev_end = None
     for bid in spec["blocks"]:
         b = film.blocks[bid]
         start = b["slot"][0] - t0 + LEAD
+        if prev_end is not None and start < prev_end + MIN_GAP:  # the last block ran over its slot: wait for it
+            report.append(f"{bid}: starts {prev_end + MIN_GAP - start:.2f} s late, after the block before it")
+            start = prev_end + MIN_GAP
+        slot_left = b["slot"][1] - t0 - start
         mp3, wj = film.take(bid)
         if not mp3:
             vo[bid] = {"start": start, "words": None, "text": b["text"]}
@@ -493,10 +521,11 @@ def main():
             continue
         os.makedirs(os.path.join(chdir, "assets", "vo"), exist_ok=True)
         rel = f"assets/vo/{bid}.wav"
-        budget = b["slot"][1] - b["slot"][0] - LEAD - 0.8
-        target = b["slot"][1] - b["slot"][0] - LEAD - TAIL
+        budget = slot_left - 0.8
+        target = slot_left - TAIL
         words, dur = pace(mp3, wj, budget, target, os.path.join(chdir, rel))
         vo[bid] = {"start": start, "words": words, "text": b["text"], "src": rel, "dur": dur, "take": os.path.basename(mp3)}
+        prev_end = start + dur
         report.append(f"{bid}: {os.path.basename(mp3)} paced to {dur:.1f} s in a {b['slot'][1] - b['slot'][0]:.0f} s slot")
 
     def cue(at):

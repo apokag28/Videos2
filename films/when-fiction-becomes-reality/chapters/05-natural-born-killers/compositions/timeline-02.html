@@ -1,0 +1,58 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Oswald'; font-weight: 300 700; src: url('assets/fonts/Oswald-300-700.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('assets/fonts/IBMPlexMono-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400 700; src: url('assets/fonts/Inter-400-700.woff2') format('woff2'); }
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 40% 45%, #1a1714 0%, #0e0e0e 55%, #08090a 100%); overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
+.lbl .k { font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; }
+.lbl .t { font: 500 42px/1.1 'Oswald', sans-serif; letter-spacing: .06em; color: #ece6da; text-transform: uppercase; margin-top: 10px; }
+.lbl .d { font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; margin-top: 10px; }
+.lbl.big .t { font-size: 84px; font-weight: 600; letter-spacing: .02em; line-height: 1; margin-top: 14px; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+.top.photo { height: 420px; background: linear-gradient(180deg, rgba(8,9,10,.86) 0, rgba(8,9,10,.6) 210px, rgba(8,9,10,0) 100%); }
+.top.deep { height: 430px; background: linear-gradient(180deg, rgba(8,9,10,.94) 0, rgba(8,9,10,.78) 190px, rgba(8,9,10,0) 100%); }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6) 75%); }
+.cred { position: absolute; right: 96px; bottom: 26px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .12em;
+        color: rgba(236,230,218,.5); text-align: right; white-space: nowrap; text-transform: uppercase; }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.cond { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+.sans { font-family: 'Inter', sans-serif; }
+
+.nobg { background: none; }
+#timeline-02-line { position: absolute; left: 150px; top: 539px; width: 1620px; height: 2px; background: rgba(236,230,218,.3); transform-origin: 0 50%; }
+.timeline-02-tick { position: absolute; top: 525px; width: 2px; height: 30px; background: #ece6da; }
+.timeline-02-date { position: absolute; top: 420px; width: 440px; text-align: center; font: 600 64px/1 'Oswald', sans-serif; letter-spacing: .04em; color: #ece6da; }
+.timeline-02-txt { position: absolute; top: 590px; width: 440px; text-align: center; font: 400 32px/1.35 'Inter', sans-serif; color: rgba(236,230,218,.64); }
+.timeline-02-dot { position: absolute; top: 529px; width: 22px; height: 22px; border-radius: 50%; background: #e2a948; box-shadow: 0 0 24px #e2a948; }
+.timeline-02-lit .timeline-02-date { color: #e2a948; }
+  </style>
+  <div id="root" data-composition-id="timeline-02" data-width="1920" data-height="1080">
+    <div id="timeline-02-w" class="w" data-layout-allow-overflow>
+<div id="timeline-02-tl" class="abs" style="inset:0"><div id="timeline-02-beam" class="abs" style="inset:-200px;background:linear-gradient(112deg, transparent 30%, rgba(255,226,180,0.05) 39%, transparent 50%)"></div>
+      <div id="timeline-02-line"></div>
+      <div id="timeline-02-g0" class=""><div class="timeline-02-tick" style="left:447px"></div><div class="timeline-02-date" style="left:228px">1995</div><div class="timeline-02-txt" style="left:228px">Criminal incident</div></div>
+      <div id="timeline-02-g1" class=""><div class="timeline-02-tick" style="left:959px"></div><div class="timeline-02-date" style="left:740px">1998</div><div class="timeline-02-txt" style="left:740px">Claim allowed to proceed</div></div>
+      <div id="timeline-02-g2" class="timeline-02-lit"><div class="timeline-02-tick" style="left:1471px"></div><div class="timeline-02-date" style="left:1252px">2002</div><div class="timeline-02-txt" style="left:1252px">Claims against filmmakers dismissed</div><div class="timeline-02-dot" style="left:1461px"></div></div></div>
+      <div class="band"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 11.31;
+      tl.fromTo('#timeline-02-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#timeline-02-line', {scaleX: 0}, {scaleX: 1, duration: 1.1, ease: 'power2.inOut'}, .3);
+      tl.fromTo('#timeline-02-g0', {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 1.0);
+      tl.fromTo('#timeline-02-g1', {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 2.3);
+      tl.fromTo('#timeline-02-g2', {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'}, 3.6);
+      tl.fromTo('#timeline-02-beam', {x: -160}, {x: 160, duration: D, ease: 'sine.inOut'}, 0);
+      tl.fromTo('#timeline-02-tl', {scale: 1}, {scale: 1.025, duration: D, ease: 'sine.inOut'}, 0);
+      window.__timelines["timeline-02"] = tl;
+    })();
+  </script>
+</template>

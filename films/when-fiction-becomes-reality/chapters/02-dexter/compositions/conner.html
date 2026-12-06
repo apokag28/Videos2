@@ -1,0 +1,50 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Oswald'; font-weight: 300 700; src: url('assets/fonts/Oswald-300-700.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('assets/fonts/IBMPlexMono-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400 700; src: url('assets/fonts/Inter-400-700.woff2') format('woff2'); }
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 40% 45%, #1a1714 0%, #0e0e0e 55%, #08090a 100%); overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
+.lbl .k { font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; }
+.lbl .t { font: 500 42px/1.1 'Oswald', sans-serif; letter-spacing: .06em; color: #ece6da; text-transform: uppercase; margin-top: 10px; }
+.lbl .d { font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; margin-top: 10px; }
+.lbl.big .t { font-size: 84px; font-weight: 600; letter-spacing: .02em; line-height: 1; margin-top: 14px; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+.top.photo { height: 420px; background: linear-gradient(180deg, rgba(8,9,10,.86) 0, rgba(8,9,10,.6) 210px, rgba(8,9,10,0) 100%); }
+.top.deep { height: 430px; background: linear-gradient(180deg, rgba(8,9,10,.94) 0, rgba(8,9,10,.78) 190px, rgba(8,9,10,0) 100%); }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6) 75%); }
+.cred { position: absolute; right: 96px; bottom: 26px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .12em;
+        color: rgba(236,230,218,.5); text-align: right; white-space: nowrap; text-transform: uppercase; }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.cond { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+.sans { font-family: 'Inter', sans-serif; }
+
+.nobg { background: none; }
+#conner-col { position: absolute; left:192px; top:0; width:1536px; height:1080px; justify-content:center; align-items:center; display: flex; flex-direction: column; gap: 24px; text-align: center; transform-origin: 50% 50%; }
+#conner-col > div { text-wrap: balance; }
+#conner-w { background: radial-gradient(ellipse 50% 45% at 50% 50%, #1f1c19 0%, #0d0d0d 60%, #08090a 100%); }
+#conner-rule { width: 120px; height: 2px; background: #e2a948; opacity: .8; margin: 0 auto; transform-origin: 50% 50%; }
+  </style>
+  <div id="root" data-composition-id="conner" data-width="1920" data-height="1080">
+    <div id="conner-w" class="w" data-layout-allow-overflow>
+<div id="conner-col"><div id="conner-l0" style="font: 400 96px/1.1 'Oswald', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #ece6da;">Conner Conley</div><div id="conner-rule"></div><div id="conner-l1" style="font: 500 30px 'IBM Plex Mono', monospace; letter-spacing: .26em; text-transform: uppercase; color: #e2a948;">10 YEARS OLD</div></div>
+      <div class="band"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 12.46;
+      tl.fromTo('#conner-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#conner-l0', {opacity: 0, y: 0}, {opacity: 1, y: 0, duration: 1.8, ease: 'power3.out'}, 0.6);
+      tl.fromTo('#conner-l1', {opacity: 0, y: 0}, {opacity: 1, y: 0, duration: 1.8, ease: 'power3.out'}, 1.5);
+      tl.fromTo('#conner-rule', {scaleX: 0}, {scaleX: 1, duration: 1.2, ease: 'power2.inOut'}, 1.2);
+      tl.fromTo('#conner-col', {scale: 1}, {scale: 1.03, duration: D, ease: 'sine.inOut'}, 0);
+      window.__timelines["conner"] = tl;
+    })();
+  </script>
+</template>

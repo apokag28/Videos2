@@ -10,23 +10,23 @@ Status: `cleared` · `pending` · `replace`
 
 Attribution format from the script: *Asset title — creator — source URL — license and link — changes (crop,
 colour grade, muted audio)*. Save each license page next to the original. CC BY-SA adaptations must be shared alike:
-keep each such asset separable and review before publication.
+keep each such asset separable and review before publication. In the film: P04 (CC BY-SA 3.0) and P07 (CC BY-SA 4.0), each one shot, cropped and graded.
 
 ## Court documents
 
 | ID | File | What it shows | Holder | License | Use | Status |
 |---|---|---|---|---|---|---|
-| D01–D08 | `research/D0n-*.pdf` | court-authored opinion text | the courts | PD (government edicts doctrine) | court text only, never a database interface or headnotes; mask unneeded violent detail | D01–D04, D06–D08 downloaded; D05 pending (user download) |
+| D01–D08 | `research/D0n-*.pdf` | court-authored opinion text | the courts | PD (government edicts doctrine) | court text only, never a database interface or headnotes; mask unneeded violent detail | all obtained; D05 supplied by the producer 2026-12-06 |
 
 ## Footage, archive and images
 
 | ID | File | What it shows | Creator | License | Restrictions | Status |
 |---|---|---|---|---|---|---|
-| P01 | Pocatello_Banner.jpg | Pocatello Main Street panorama, January 2009, 3264×466 | 117FILMS / Ross Mitchell | CC BY-SA 3.0 | keep the wide crop; label as location context | pending |
-| P02 | Main_Street_in_downtown_Rising_Sun.jpg | Rising Sun Main Street, June 22, 2012 | Nyttend | PD | label as post-event location | pending |
-| P03 | Ohio_County_Indiana_Courthouse.jpg | Ohio County Courthouse, July 2003, 672×448 | Calvin Beale / USDA | PD (US government work) | small, inside a frame; never full screen | pending |
+| P01 | Pocatello_Banner.jpg | Pocatello Main Street panorama, January 2009, 3264×466 | 117FILMS / Ross Mitchell | CC BY-SA 3.0 | keep the wide crop; label as location context | not used: replaced by P09 |
+| P02 | Main_Street_in_downtown_Rising_Sun.jpg | Rising Sun Main Street, June 22, 2012 | Nyttend | PD | label as post-event location | not used: replaced by P12 |
+| P03 | Ohio_County_Indiana_Courthouse.jpg | Ohio County Courthouse, July 2003, 672×448 | Calvin Beale / USDA | PD (US government work) | small, inside a frame; never full screen | not used: replaced by P12 |
 | P04 | Rocklin,_California_-_Amtrak_station_and_Chamber_of_Commerce_building.jpg | Rocklin station, October 3, 2012 | T71024 | CC BY-SA 3.0 | location context, not the robbery | downloaded 2026-12-06 (Commons standard 3840 px thumbnail), license record saved |
-| P05 | Ditmars_Residential_Neighborhood_in_Fall_of_2012.jpg | Queens street, October 21, 2012 | Atomox | CC BY-SA 3.0 | not a crime scene | pending |
+| P05 | Ditmars_Residential_Neighborhood_in_Fall_of_2012.jpg | Queens street, October 21, 2012 | Atomox | CC BY-SA 3.0 | not a crime scene | not used: replaced by P13 |
 | P06 | Ponchatoula_Louisiana_July_2013_04.jpg | Ponchatoula, July 17, 2013, vertical | Polka Dots and Pastries | CC BY 2.0 | location context | downloaded 2026-12-06 (Commons standard 3840 px thumbnail), license record saved |
 | P07 | Ponchatoula_Creek,_Louisiana.jpg | Ponchatoula Creek, March 26, 2016 | Robert Bruce Ferguson | CC BY-SA 4.0 | no implication it is a crime location | downloaded, license record saved |
 | P08 | LoC ppmsca.77947 ([loc.gov/item/2023630107](https://www.loc.gov/item/2023630107/)) | Projectionist with a movie projector in a theater booth, 1958, B&W | Marion S. Trikosko, U.S. News & World Report | No known restrictions on publication (LoC) | stands in for V01; label ARCHIVE PHOTO · 1958 | downloaded 2026-12-06, license record saved |
@@ -35,10 +35,11 @@ keep each such asset separable and review before publication.
 | P11 | LoC highsm.70911 ([loc.gov/item/2023697544](https://www.loc.gov/item/2023697544/)) | Idaho Apartments neon sign, Pocatello, 2022 | Carol M. Highsmith | Public domain (as P09) | spare location context | downloaded 2026-12-06, license record saved |
 | P12 | Ohio_County_Courthouse,_413_Main_Street_(Rising_Sun,_Ind.)_-_DPLA_-_391cc77e....jpg ([Commons](https://commons.wikimedia.org/w/index.php?curid=157998777)) | Ohio County Courthouse, Main Street, Rising Sun, Indiana; undated archival slide | Indiana Landmarks | CC BY 4.0 (per Openverse; confirm on Commons) | location context; label undated; replaces P02 and P03 | downloaded 2026-12-06, license record saved |
 | P13 | Roosevelt_Avenue_Jackson_Avenue_Station_Station.jpg ([Commons](https://commons.wikimedia.org/w/index.php?curid=180899485)) | Roosevelt Avenue subway station wall, Queens, New York | Kidfly182 | CC BY 4.0 (per Openverse; confirm on Commons) | location context, not a crime scene; replaces P05 | downloaded 2026-12-06, license record saved |
-| V01 | How_a_Film_Projector_Works.webm | projector mechanism, 1920×1080, 8:49 | Bill Hammack / engineerguy | CC BY 3.0 | mute the narration; pick in/out points after review | pending |
-| V02 | FREE_real_VHS_static.webm | VHS static, 640×480, 6:21 | Caleb Minear | CC0 1.0 | inside 4:3 TV frames only | pending |
+| P14 | LoC ppmsca.03112 ([loc.gov/item/2003654377](https://www.loc.gov/item/2003654377/)) | Man working with a projector in a movie theater, February 9, 1958, B&W (same booth and job as P08) | Marion S. Trikosko, U.S. News & World Report | No known restrictions on publication (LoC) | stands in for V01 (Prologue: projector crop; Chapter IV: booth-window crop, labelled THROUGH A PROJECTION BOOTH WINDOW); label ARCHIVE PHOTO · 1958 | downloaded 2026-12-06, license record saved |
+| V01 | How_a_Film_Projector_Works.webm | projector mechanism, 1920×1080, 8:49 | Bill Hammack / engineerguy | CC BY 3.0 | mute the narration; pick in/out points after review | replaced by P14 (Commons refused the download) |
+| V02 | FREE_real_VHS_static.webm | VHS static, 640×480, 6:21 | Caleb Minear | CC0 1.0 | inside 4:3 TV frames only | replaced by V02G (Commons refused the download) |
 
-P01–P07 and V01–V02 are from Wikimedia Commons (`commons.wikimedia.org/wiki/File:<file>`); P08–P11 from the Library of Congress. Commons refuses most downloads from this container (HTTP 429); P01, P02, P03 and P05 were not downloaded: P09–P13 replace them. P12 and P13 came through one polite request each at a standard thumbnail size.
+P01–P07, P12, P13 and V01–V02 are from Wikimedia Commons (`commons.wikimedia.org/wiki/File:<file>`); P08–P11 and P14 from the Library of Congress. P10 and P11 are spares, not in the film. Commons refuses most downloads from this container (HTTP 429); P01, P02, P03 and P05 were not downloaded: P09–P13 replace them. P12 and P13 came through one polite request each at a standard thumbnail size.
 
 ## Music and sound
 
@@ -58,7 +59,7 @@ CC BY-SA music is excluded: under CC 4.0 syncing music to picture makes the film
 
 | ID | Used in | Dataset | Attribution required on screen | Status |
 |---|---|---|---|---|
-| G1 | MG01 maps (Pocatello, Rising Sun, Rocklin, Queens, Ponchatoula) | Natural Earth admin-1 states and populated places | none required (PD); credit "Made with Natural Earth" | pending |
+| G1 | MG01 maps (Pocatello, Rising Sun, Rocklin, Queens, Ponchatoula) | Natural Earth admin-1 states and populated places | none required (PD); credit "Made with Natural Earth" | in use; credited on the maps and in the description |
 
 ## Generated media
 
@@ -66,7 +67,8 @@ Generated media never stands in for a record of a real event or a real person's 
 
 | ID | File | Tool and model | Prompt (short) | Date | On-screen label | Status |
 |---|---|---|---|---|---|---|
-| A1 | `audio/narration/ryan/NN.N-x.mp3` (git-ignored; flow qZJwYskSfFDTkLBPylA8) | ElevenLabs TTS, eleven_v4, library voice *Ryan – American Documentary Narrator* (GQQpeRnV5mCWTgxKhGo5) | the text of NARRATION.md, block by block, 2 takes | 2026-12-05 | none needed: a narrator, not a real person in the story; credit the voice | 25 blocks recorded; 00.2 and 03.1–03.5 wait for D05 |
+| A1 | `audio/narration/ryan/NN.N-x.mp3` (git-ignored; flow qZJwYskSfFDTkLBPylA8) | ElevenLabs TTS, eleven_v4, library voice *Ryan – American Documentary Narrator* (GQQpeRnV5mCWTgxKhGo5) | the text of NARRATION.md, block by block, 2 takes | 2026-12-05 | none needed: a narrator, not a real person in the story; credit the voice | all 31 blocks recorded (00.2 and 03.1–03.5 on 2026-12-06) |
+| V02G | `archive/V02G-static-generated.mp4` | ffmpeg noise filter (command in `assets.json`) | television static texture, 640×480, 24 fps | 2026-12-06 | ILLUSTRATION · TELEVISION STATIC | in use (Prologue, Chapter V) |
 
 ## People: releases and consent
 
@@ -78,6 +80,4 @@ Generated media never stands in for a record of a real event or a real person's 
 
 Narration: ElevenLabs voice *Ryan – American Documentary Narrator* · Court records: Idaho Supreme Court; Indiana Court of Appeals; Indiana Supreme
 Court; California Court of Appeal, Third District; US Court of Appeals for the Second Circuit; Louisiana Court of
-Appeal, First Circuit · Photographs: Ross Mitchell / 117FILMS; Nyttend; Calvin Beale / USDA; T71024; Atomox; Polka
-Dots and Pastries; Robert Bruce Ferguson; Indiana Landmarks; Kidfly182 (Wikimedia Commons, licenses as listed) · Footage: Bill Hammack /
-engineerguy; Caleb Minear · Archive photographs: Library of Congress, Prints & Photographs Division (Carol M. Highsmith Archive; U.S. News & World Report Collection, photo by Marion S. Trikosko) · Music: “as it was before” by Smiling Cynic; “Atmospheric” by KonstantinPazuzuStudio; “Laura” by Lifeless; “Universal Drone” by Jesse Keller; “A forgotten promise” by zero-project; “The darkest hour” by zero-project (CC BY 3.0, via Jamendo) · Map data: Natural Earth · Fonts: Oswald, IBM Plex Mono, Inter (SIL OFL; bundled in `build/fonts/` from Google Fonts)
+Appeal, First Circuit · Photographs: T71024; Polka Dots and Pastries; Robert Bruce Ferguson; Indiana Landmarks; Kidfly182 (Wikimedia Commons, licenses as listed) · Archive photographs: Library of Congress, Prints & Photographs Division (Carol M. Highsmith Archive; U.S. News & World Report Collection, photo by Marion S. Trikosko) · Music: “as it was before” by Smiling Cynic; “Atmospheric” by KonstantinPazuzuStudio; “Laura” by Lifeless; “Universal Drone” by Jesse Keller; “A forgotten promise” by zero-project; “The darkest hour” by zero-project (CC BY 3.0, via Jamendo) · Map data: Natural Earth · Fonts: Oswald, IBM Plex Mono, Inter (SIL OFL; bundled in `build/fonts/` from Google Fonts)

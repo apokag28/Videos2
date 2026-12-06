@@ -1,0 +1,61 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Oswald'; font-weight: 300 700; src: url('assets/fonts/Oswald-300-700.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('assets/fonts/IBMPlexMono-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400 700; src: url('assets/fonts/Inter-400-700.woff2') format('woff2'); }
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 40% 45%, #1a1714 0%, #0e0e0e 55%, #08090a 100%); overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
+.lbl .k { font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; }
+.lbl .t { font: 500 42px/1.1 'Oswald', sans-serif; letter-spacing: .06em; color: #ece6da; text-transform: uppercase; margin-top: 10px; }
+.lbl .d { font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; margin-top: 10px; }
+.lbl.big .t { font-size: 84px; font-weight: 600; letter-spacing: .02em; line-height: 1; margin-top: 14px; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+.top.photo { height: 420px; background: linear-gradient(180deg, rgba(8,9,10,.86) 0, rgba(8,9,10,.6) 210px, rgba(8,9,10,0) 100%); }
+.top.deep { height: 430px; background: linear-gradient(180deg, rgba(8,9,10,.94) 0, rgba(8,9,10,.78) 190px, rgba(8,9,10,0) 100%); }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6) 75%); }
+.cred { position: absolute; right: 96px; bottom: 26px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .12em;
+        color: rgba(236,230,218,.5); text-align: right; white-space: nowrap; text-transform: uppercase; }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.cond { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+.sans { font-family: 'Inter', sans-serif; }
+
+.nobg { background: none; }
+
+  </style>
+  <div id="root" data-composition-id="controller" data-width="1920" data-height="1080">
+    <div id="controller-w" class="w" data-layout-allow-overflow>
+<svg id="controller-art" class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
+        <defs><linearGradient id="controller-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24221f"/><stop offset="1" stop-color="#121110"/></linearGradient>
+        <radialGradient id="controller-sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="960" cy="800" rx="420" ry="46" fill="url(#controller-sh)"/>
+        <path d="M700 420 Q760 360 860 370 L1060 370 Q1160 360 1220 420 Q1300 520 1320 650 Q1335 760 1250 770 Q1190 775 1140 690 L1100 640 L820 640 L780 690 Q730 775 670 770 Q585 760 600 650 Q620 520 700 420 Z" fill="url(#controller-g)" stroke="rgba(236,230,218,.55)" stroke-width="2.5"/>
+        <path d="M742 462 h36 v-36 h36 v36 h36 v36 h-36 v36 h-36 v-36 h-36 Z" transform="translate(-20 20)" fill="#1d1b19" stroke="rgba(236,230,218,.55)" stroke-width="2"/>
+        <circle class="controller-btn" cx="1160" cy="443" r="17" fill="#1d1b19" stroke="rgba(236,230,218,.55)" stroke-width="2"/><circle class="controller-btn" cx="1202" cy="485" r="17" fill="#1d1b19" stroke="rgba(236,230,218,.55)" stroke-width="2"/><circle class="controller-btn" cx="1160" cy="527" r="17" fill="#1d1b19" stroke="rgba(236,230,218,.55)" stroke-width="2"/><circle class="controller-btn" cx="1118" cy="485" r="17" fill="#1d1b19" stroke="rgba(236,230,218,.55)" stroke-width="2"/>
+        <rect x="905" y="462" width="40" height="16" rx="8" fill="none" stroke="rgba(236,230,218,.55)" stroke-width="2"/>
+        <rect x="975" y="462" width="40" height="16" rx="8" fill="none" stroke="rgba(236,230,218,.55)" stroke-width="2"/>
+        <circle cx="860" cy="575" r="40" fill="#151413" stroke="rgba(236,230,218,.55)" stroke-width="2"/><circle cx="860" cy="575" r="23" fill="#201e1c" stroke="rgba(236,230,218,.55)" stroke-width="1.5"/>
+        <circle cx="1060" cy="575" r="40" fill="#151413" stroke="rgba(236,230,218,.55)" stroke-width="2"/><circle cx="1060" cy="575" r="23" fill="#201e1c" stroke="rgba(236,230,218,.55)" stroke-width="1.5"/>
+        </svg>
+      <div class="top"></div>
+      <div id="controller-lbl" class="lbl"><div class="t">ILLUSTRATION</div></div>
+      <div class="band"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 6.35;
+      tl.fromTo('#controller-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#controller-art', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 1.4, ease: 'power3.out'}, .2);
+      tl.fromTo('#controller-art', {scale: 1}, {scale: 1.05, duration: D, ease: 'sine.inOut', transformOrigin: '50% 55%'}, 0);
+      tl.to('.controller-btn', {fill: '#e2a948', duration: .25, stagger: .7}, 1.6);
+      tl.to('.controller-btn', {fill: '#1d1b19', duration: .6, stagger: .7}, 2.1);
+      tl.fromTo('#controller-lbl > div', {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out', stagger: .15}, 0.5);
+      window.__timelines["controller"] = tl;
+    })();
+  </script>
+</template>

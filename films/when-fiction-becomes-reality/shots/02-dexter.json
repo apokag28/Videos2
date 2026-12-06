@@ -130,7 +130,8 @@
       14
      ]
     ],
-    "focus_last": true
+    "focus_last": true,
+    "tag": "COURT RECORDS · CONLEY v. STATE · INDIANA · 2021–2022"
    },
    "src": [
     "D03",
@@ -268,5 +269,33 @@
    }
   }
  ],
- "chapter": "02-dexter"
+ "chapter": "02-dexter",
+ "music": [
+  {
+   "src": "M02",
+   "at": "04:30",
+   "in": 60
+  },
+  {
+   "src": "M01",
+   "at": "02.2@In November 2009-2",
+   "in": 100
+  },
+  {
+   "src": "M04",
+   "at": "05:48",
+   "in": 40
+  },
+  {
+   "src": "M03",
+   "at": "02.5@Fiction can become-1",
+   "in": 80
+  }
+ ],
+ "sfx": [
+  {
+   "type": "impact",
+   "at": "04:31.2"
+  }
+ ]
 }

@@ -8,12 +8,13 @@
 #root { position: absolute; inset: 0; overflow: hidden; }
 .w { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 40% 45%, #1a1714 0%, #0e0e0e 55%, #08090a 100%); overflow: hidden; }
 .abs { position: absolute; }
-.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; }
+.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
 .lbl .k { font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; }
 .lbl .t { font: 500 42px/1.1 'Oswald', sans-serif; letter-spacing: .06em; color: #ece6da; text-transform: uppercase; margin-top: 10px; }
 .lbl .d { font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; margin-top: 10px; }
 .lbl.big .t { font-size: 84px; font-weight: 600; letter-spacing: .02em; line-height: 1; margin-top: 14px; }
 .top { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+.top.photo { height: 420px; background: linear-gradient(180deg, rgba(8,9,10,.86) 0, rgba(8,9,10,.6) 210px, rgba(8,9,10,0) 100%); }
 .top.deep { height: 430px; background: linear-gradient(180deg, rgba(8,9,10,.94) 0, rgba(8,9,10,.78) 190px, rgba(8,9,10,0) 100%); }
 .band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6) 75%); }
 .cred { position: absolute; right: 96px; bottom: 26px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .12em;
@@ -24,6 +25,7 @@
 
 .nobg { background: none; }
 #cassie-end-col { position: absolute; left:192px; top:0; width:1536px; height:1080px; justify-content:center; align-items:center; display: flex; flex-direction: column; gap: 24px; text-align: center; transform-origin: 50% 50%; }
+#cassie-end-col > div { text-wrap: balance; }
 #cassie-end-w { background: radial-gradient(ellipse 50% 45% at 50% 50%, #1f1c19 0%, #0d0d0d 60%, #08090a 100%); }
 #cassie-end-rule { width: 120px; height: 2px; background: #e2a948; opacity: .8; margin: 0 auto; transform-origin: 50% 50%; }
   </style>

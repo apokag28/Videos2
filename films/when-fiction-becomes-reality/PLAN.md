@@ -18,9 +18,10 @@ Chosen: the **Standard** ElevenLabs scenario (2 takes per block, about 34,000 cr
 | Tools and downloads | Done: D01–D04, D06 (PDF), D07, D08 (Caselaw Access Project), Natural Earth, P07. P01–P06, V01, V02 throttled by Wikimedia (HTTP 429); `tools/fetch_assets.py` retries them. |
 | Fact check | 36 of 44 claims verified, no narration change. R01 checked against the APA resolution you supplied (S40 verified). Open: D05 *People v. Henning* (S21–S26, S43, and block 00.2), Draper's conviction year (S42). |
 | Voice auditions ★ | Robert, Michael, Magnus, Simone, 2 takes each on 00.2 + 00.3 (3,544 credits). You chose **Ryan – American Documentary Narrator** instead. |
-| Final read | 25 of 31 blocks recorded with Ryan, 2 takes each (plus a slower pair for 00.3). 00.2 and Chapter III wait for D05. |
+| Final read | All 31 blocks recorded with Ryan, 2 takes each (plus a slower pair for 00.3). 00.2 and Chapter III recorded 2026-12-06 after you supplied D05. |
 | Shot lists and templates (2026-12-06) | Done: `shots/NN-*.json` for all seven parts (100 shots), `SPEC.md`, `build/templates.py` (all templates), `tools/build_chapter.py`. Chapter I built and checked (`hyperframes check` ok); draft render for the sample-sequence approval ★. Shots on missing photos and clips show a labelled placeholder until the files arrive. |
 | Review round 1 (2026-12-06) | You asked for music, subtitles, photos and new graphics. Music: six CC BY 3.0 tracks (M01–M06), mixed under the voice. Photos: Library of Congress and Openverse replacements (P08–P13) for the Commons files that were blocked. Graphics: three style-frame directions; you chose **A · Evidence Room**, burned-in subtitles and louder music (about 12 dB under the voice). Chapter I rebuilt in that look. |
+| All chapters (2026-12-06) | Prologue, II, III, IV, V and Epilogue built in the Evidence Room template, like Chapter I, with narration, music, burned-in subtitles and labelled sources; every chapter passes `hyperframes check` with no errors. *People v. Henning* (D05, your PDF) verified Chapter III and block 00.2 with no narration change. V01 and V02 (Commons refused them) are replaced by the 1958 Library of Congress projection-booth photo (P14) and generated static (V02G). Draft renders, the assembled master at −14 LUFS, the film `.srt` (`delivery/`) and `DESCRIPTION.md` follow. Still open: Draper's conviction year (S42), the SILOTT logo (text for now). |
 
 ## Decisions
 
@@ -28,7 +29,7 @@ Chosen: the **Standard** ElevenLabs scenario (2 takes per block, about 34,000 cr
 |---|---|---|
 | 1 | Narration voice | **Ryan – American Documentary Narrator** (your pick). |
 | 2 | ElevenLabs budget | **Standard**, about 34,000 credits. |
-| 3 | MG06 screens, projector, controller, city | Layered 2.5D graphics plus the real projector footage (V01), not full 3D. |
+| 3 | MG06 screens, projector, controller, city | Layered 2.5D graphics plus 1958 projection-booth photos (P08, P14; V01 could not be downloaded), not full 3D. |
 | 4 | Music | You pick 5–7 tracks (YouTube Audio Library, Freesound CC0 / CC BY); I cut and mix. No generated music. |
 | 5 | Where the files live | Repo is **public**. Court text (PD), ledgers and committed photos are fine there; narration audio is git-ignored, so keep the chosen takes in your Drive or Git LFS. Natural Earth re-downloads from `assets.json`. |
 | 6 | Getting the master out | Final render and assembly on your computer, or a smaller review copy from here. |

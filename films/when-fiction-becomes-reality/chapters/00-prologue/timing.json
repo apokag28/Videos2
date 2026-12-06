@@ -1,0 +1,120 @@
+{
+ "chapter": "00-prologue",
+ "length": 80.0,
+ "vo": {
+  "00.1": {
+   "start": 12.4,
+   "text": "A movie ends, and the lights come back on. A television episode finishes, and the credits begin to roll. A video game lets us switch off the console and return to reality. For most of us, the difference between these worlds is obvious. But criminal investigations have sometimes revealed a far more complicated relationship.",
+   "src": "assets/vo/00.1.wav",
+   "dur": 22.239916666666666,
+   "take": "00.1-a.mp3"
+  },
+  "00.2": {
+   "start": 38.4,
+   "text": "In Idaho, recordings connected a murder investigation to a famous horror movie. In California, a defendant's experience with Grand Theft Auto became part of his legal defence. And in New York, federal prosecutors presented excerpts from a Hollywood thriller to a real jury. These are not urban legends. They are documented criminal cases.",
+   "src": "assets/vo/00.2.wav",
+   "dur": 23.1,
+   "take": "00.2-a.mp3"
+  },
+  "00.3": {
+   "start": 64.4,
+   "text": "But when a crime resembles something we have seen on a screen, does that tell us what caused it?",
+   "src": "assets/vo/00.3.wav",
+   "dur": 7.12,
+   "take": "00.3-d-slow.mp3"
+  }
+ },
+ "shots": [
+  {
+   "id": "black",
+   "tpl": "type",
+   "start": 0.0,
+   "end": 3.0,
+   "at": "00:00"
+  },
+  {
+   "id": "projector",
+   "tpl": "photo",
+   "start": 3.0,
+   "end": 7.0,
+   "at": "00:03"
+  },
+  {
+   "id": "static",
+   "tpl": "footage",
+   "start": 7.0,
+   "end": 9.0,
+   "at": "00:07"
+  },
+  {
+   "id": "d06-sweep",
+   "tpl": "doc",
+   "start": 9.0,
+   "end": 12.0,
+   "at": "00:09"
+  },
+  {
+   "id": "cinema",
+   "tpl": "illus",
+   "start": 12.0,
+   "end": 15.69,
+   "at": "00.1@A movie ends"
+  },
+  {
+   "id": "tv",
+   "tpl": "illus",
+   "start": 15.69,
+   "end": 20.18,
+   "at": "00.1@A television episode"
+  },
+  {
+   "id": "monitor",
+   "tpl": "illus",
+   "start": 20.18,
+   "end": 29.1,
+   "at": "00.1@A video game"
+  },
+  {
+   "id": "pages",
+   "tpl": "docstack",
+   "start": 29.1,
+   "end": 38.0,
+   "at": "00.1@But criminal investigations"
+  },
+  {
+   "id": "d01-p1",
+   "tpl": "doc",
+   "start": 38.0,
+   "end": 43.83,
+   "at": "00.2@In Idaho"
+  },
+  {
+   "id": "d05-p1",
+   "tpl": "doc",
+   "start": 43.83,
+   "end": 50.08,
+   "at": "00.2@In California"
+  },
+  {
+   "id": "d06-town",
+   "tpl": "doc",
+   "start": 50.08,
+   "end": 64.0,
+   "at": "00.2@And in New York"
+  },
+  {
+   "id": "divider",
+   "tpl": "compare",
+   "start": 64.0,
+   "end": 72.0,
+   "at": "00.3@But when a crime"
+  },
+  {
+   "id": "main-title",
+   "tpl": "type",
+   "start": 72.0,
+   "end": 80.0,
+   "at": "01:12"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Oswald'; font-weight: 300 700; src: url('assets/fonts/Oswald-300-700.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('assets/fonts/IBMPlexMono-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400 700; src: url('assets/fonts/Inter-400-700.woff2') format('woff2'); }
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 40% 45%, #1a1714 0%, #0e0e0e 55%, #08090a 100%); overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
+.lbl .k { font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; }
+.lbl .t { font: 500 42px/1.1 'Oswald', sans-serif; letter-spacing: .06em; color: #ece6da; text-transform: uppercase; margin-top: 10px; }
+.lbl .d { font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; margin-top: 10px; }
+.lbl.big .t { font-size: 84px; font-weight: 600; letter-spacing: .02em; line-height: 1; margin-top: 14px; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+.top.photo { height: 420px; background: linear-gradient(180deg, rgba(8,9,10,.86) 0, rgba(8,9,10,.6) 210px, rgba(8,9,10,0) 100%); }
+.top.deep { height: 430px; background: linear-gradient(180deg, rgba(8,9,10,.94) 0, rgba(8,9,10,.78) 190px, rgba(8,9,10,0) 100%); }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6) 75%); }
+.cred { position: absolute; right: 96px; bottom: 26px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .12em;
+        color: rgba(236,230,218,.5); text-align: right; white-space: nowrap; text-transform: uppercase; }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.cond { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+.sans { font-family: 'Inter', sans-serif; }
+
+.nobg { background: none; }
+
+  </style>
+  <div id="root" data-composition-id="book" data-width="1920" data-height="1080">
+    <div id="book-w" class="w" data-layout-allow-overflow>
+<svg id="book-art" class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
+        <defs><linearGradient id="book-beam-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e6dccb" stop-opacity=".22"/><stop offset="1" stop-color="#e6dccb" stop-opacity="0"/></linearGradient>
+        <radialGradient id="book-scr-g" cx=".5" cy=".5" r=".65"><stop offset="0" stop-color="#e6dccb"/><stop offset="1" stop-color="#8e8473"/></radialGradient></defs>
+        <polygon id="book-beam" points="560,660 790,660 1660,560 1100,250" fill="url(#book-beam-g)"/>
+        <rect id="book-scr" x="1100" y="250" width="560" height="310" fill="url(#book-scr-g)" stroke="rgba(0,0,0,.6)" stroke-width="8"/>
+        <path d="M440 650 Q560 625 665 660 L665 860 Q560 828 440 850 Z" fill="#d9cfbd" stroke="rgba(236,230,218,.5)" stroke-width="2"/>
+        <path d="M890 650 Q770 625 665 660 L665 860 Q770 828 890 850 Z" fill="#cfc4b0" stroke="rgba(236,230,218,.5)" stroke-width="2"/>
+        <path d="M430 855 Q560 835 665 868 Q770 835 900 855 L900 872 Q770 852 665 884 Q560 852 430 872 Z" fill="#2a2724"/>
+        <line class="book-row" x1="468" y1="676" x2="640" y2="684" stroke="#6d665b" stroke-width="5" stroke-linecap="round"/><line class="book-row" x1="690" y1="684" x2="862" y2="692" stroke="#6d665b" stroke-width="5" stroke-linecap="round"/><line class="book-row" x1="471" y1="700" x2="640" y2="708" stroke="#6d665b" stroke-width="5" stroke-linecap="round"/><line class="book-row" x1="690" y1="708" x2="859" y2="716" stroke="#6d665b" stroke-width="5" stroke-linecap="round"/><line class="book-row" x1="474" y1="724" x2="640" y2="732" stroke="#6d665b" stroke-width="5" stroke-linecap="round"/><line class="book-row" x1="690" y1="732" x2="856" y2="740" stroke="#6d665b" stroke-width="5" stroke-linecap="round"/><line class="book-row" x1="477" y1="748" x2="640" y2="756" stroke="#6d665b" stroke-width="5" stroke-linecap="round"/><line class="book-row" x1="690" y1="756" x2="853" y2="764" stroke="#6d665b" stroke-width="5" stroke-linecap="round"/><line class="book-row" x1="480" y1="772" x2="640" y2="780" stroke="#6d665b" stroke-width="5" stroke-linecap="round"/><line class="book-row" x1="690" y1="780" x2="850" y2="788" stroke="#6d665b" stroke-width="5" stroke-linecap="round"/><line class="book-row" x1="483" y1="796" x2="640" y2="804" stroke="#6d665b" stroke-width="5" stroke-linecap="round"/><line class="book-row" x1="690" y1="804" x2="847" y2="812" stroke="#6d665b" stroke-width="5" stroke-linecap="round"/><line class="book-row" x1="486" y1="820" x2="640" y2="828" stroke="#6d665b" stroke-width="5" stroke-linecap="round"/><line class="book-row" x1="690" y1="828" x2="844" y2="836" stroke="#6d665b" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      <div class="top"></div>
+      <div id="book-lbl" class="lbl"><div class="t">ILLUSTRATION</div></div>
+      <div class="band"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 10.5;
+      tl.fromTo('#book-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#book-art', {opacity: 0}, {opacity: 1, duration: 1.2, ease: 'sine.out'}, .2);
+      tl.fromTo('.book-row', {opacity: 0}, {opacity: 1, duration: .3, stagger: .08}, .6);
+      tl.fromTo('#book-beam', {opacity: 0}, {opacity: 1, duration: 2.4, ease: 'sine.inOut'}, 2.2);
+      tl.fromTo('#book-scr', {opacity: .08}, {opacity: 1, duration: 2.4, ease: 'sine.inOut'}, 2.8);
+      tl.fromTo('#book-art', {scale: 1}, {scale: 1.04, duration: D, ease: 'sine.inOut', transformOrigin: '50% 55%'}, 0);
+      tl.fromTo('#book-lbl > div', {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out', stagger: .15}, 0.5);
+      window.__timelines["book"] = tl;
+    })();
+  </script>
+</template>

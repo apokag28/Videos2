@@ -8,12 +8,13 @@
 #root { position: absolute; inset: 0; overflow: hidden; }
 .w { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 40% 45%, #1a1714 0%, #0e0e0e 55%, #08090a 100%); overflow: hidden; }
 .abs { position: absolute; }
-.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; }
+.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
 .lbl .k { font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; }
 .lbl .t { font: 500 42px/1.1 'Oswald', sans-serif; letter-spacing: .06em; color: #ece6da; text-transform: uppercase; margin-top: 10px; }
 .lbl .d { font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; margin-top: 10px; }
 .lbl.big .t { font-size: 84px; font-weight: 600; letter-spacing: .02em; line-height: 1; margin-top: 14px; }
 .top { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+.top.photo { height: 420px; background: linear-gradient(180deg, rgba(8,9,10,.86) 0, rgba(8,9,10,.6) 210px, rgba(8,9,10,0) 100%); }
 .top.deep { height: 430px; background: linear-gradient(180deg, rgba(8,9,10,.94) 0, rgba(8,9,10,.78) 190px, rgba(8,9,10,0) 100%); }
 .band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6) 75%); }
 .cred { position: absolute; right: 96px; bottom: 26px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .12em;
@@ -75,7 +76,7 @@
       tl.fromTo('#subs-c0', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 9.400);
       tl.fromTo('#subs-c0', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 13.310);
       tl.fromTo('#subs-c1', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 13.460);
-      tl.fromTo('#subs-c1', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 17.360);
+      tl.fromTo('#subs-c1', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 17.460);
       tl.fromTo('#subs-c2', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 18.310);
       tl.fromTo('#subs-c2', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 20.160);
       tl.fromTo('#subs-c3', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 20.310);
@@ -83,7 +84,7 @@
       tl.fromTo('#subs-c4', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 24.180);
       tl.fromTo('#subs-c4', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 26.070);
       tl.fromTo('#subs-c5', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 26.220);
-      tl.fromTo('#subs-c5', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 29.300);
+      tl.fromTo('#subs-c5', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 29.320);
       tl.fromTo('#subs-c6', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 30.250);
       tl.fromTo('#subs-c6', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 34.840);
       tl.fromTo('#subs-c7', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 44.400);
@@ -111,7 +112,7 @@
       tl.fromTo('#subs-c18', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 105.520);
       tl.fromTo('#subs-c18', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 108.360);
       tl.fromTo('#subs-c19', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 109.310);
-      tl.fromTo('#subs-c19', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 112.630);
+      tl.fromTo('#subs-c19', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 112.710);
       tl.fromTo('#subs-c20', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 112.910);
       tl.fromTo('#subs-c20', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 116.750);
       tl.fromTo('#subs-c21', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 124.400);
@@ -135,7 +136,7 @@
       tl.fromTo('#subs-c30', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 163.400);
       tl.fromTo('#subs-c30', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 166.840);
       tl.fromTo('#subs-c31', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 167.100);
-      tl.fromTo('#subs-c31', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 170.240);
+      tl.fromTo('#subs-c31', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 170.500);
       tl.fromTo('#subs-c32', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 171.190);
       tl.fromTo('#subs-c32', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 174.360);
       tl.fromTo('#subs-c33', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 174.510);

@@ -62,3 +62,23 @@ Pace is words per minute of speech. Every take fits its slot except 06.2-a. Bloc
 | 06.3-b | 13.8 s | 17 s | 152 |  |  |
 
 Default pick where nobody has listened yet: take a, except 00.3 (d) and 06.2 (b). Change any pick here after listening.
+
+## 2026-12-06: 00.2 and Chapter III (after D05 arrived)
+
+Same voice, model and flow, 2 takes per block (4,528 credits). Checked with Whisper against NARRATION.md: no take drops, adds or
+changes a word ("offenses" is Whisper's spelling). All fit their slots; take a is the default.
+
+| Take | Length | Slot | Pace | Whisper difference |
+|---|---:|---:|---:|---|
+| 00.2-a | 21.8 s | 26 s | 149 |  |
+| 00.2-b | 22.4 s | 26 s | 145 |  |
+| 03.1-a | 26.0 s | 35 s | 143 |  |
+| 03.1-b | 25.1 s | 35 s | 148 |  |
+| 03.2-a | 27.0 s | 34 s | 136 | - offences + offenses |
+| 03.2-b | 26.7 s | 34 s | 137 | - offences + offenses |
+| 03.3-a | 26.7 s | 34 s | 159 |  |
+| 03.3-b | 26.2 s | 34 s | 162 |  |
+| 03.4-a | 27.0 s | 39 s | 155 |  |
+| 03.4-b | 27.0 s | 39 s | 155 |  |
+| 03.5-a | 13.0 s | 17 s | 161 |  |
+| 03.5-b | 13.3 s | 17 s | 158 |  |

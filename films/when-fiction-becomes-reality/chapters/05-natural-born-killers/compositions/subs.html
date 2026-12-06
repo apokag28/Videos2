@@ -1,0 +1,150 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Oswald'; font-weight: 300 700; src: url('assets/fonts/Oswald-300-700.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('assets/fonts/IBMPlexMono-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400 700; src: url('assets/fonts/Inter-400-700.woff2') format('woff2'); }
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 40% 45%, #1a1714 0%, #0e0e0e 55%, #08090a 100%); overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
+.lbl .k { font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; }
+.lbl .t { font: 500 42px/1.1 'Oswald', sans-serif; letter-spacing: .06em; color: #ece6da; text-transform: uppercase; margin-top: 10px; }
+.lbl .d { font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; margin-top: 10px; }
+.lbl.big .t { font-size: 84px; font-weight: 600; letter-spacing: .02em; line-height: 1; margin-top: 14px; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+.top.photo { height: 420px; background: linear-gradient(180deg, rgba(8,9,10,.86) 0, rgba(8,9,10,.6) 210px, rgba(8,9,10,0) 100%); }
+.top.deep { height: 430px; background: linear-gradient(180deg, rgba(8,9,10,.94) 0, rgba(8,9,10,.78) 190px, rgba(8,9,10,0) 100%); }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6) 75%); }
+.cred { position: absolute; right: 96px; bottom: 26px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .12em;
+        color: rgba(236,230,218,.5); text-align: right; white-space: nowrap; text-transform: uppercase; }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.cond { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+.sans { font-family: 'Inter', sans-serif; }
+
+.nobg { background: none; }
+.subs-c { position: absolute; left: 140px; right: 140px; bottom: 60px; text-align: center; opacity: 0;
+  font: 600 44px/1.42 'Inter', sans-serif; color: #fff; }
+.subs-l { background: rgba(8,9,10,.72); padding: .1em .42em; border-radius: 4px; -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  </style>
+  <div id="root" data-composition-id="subs" data-width="1920" data-height="1080">
+    <div id="subs-w" class="w nobg" data-layout-allow-overflow>
+      <div id="subs-c0" class="subs-c"><span class="subs-l">In 1994, Oliver Stone released</span><br><span class="subs-l">Natural Born Killers, a controversial film</span></div>
+      <div id="subs-c1" class="subs-c"><span class="subs-l">examining violence, celebrity and the</span><br><span class="subs-l">media&#x27;s fascination with criminals.</span></div>
+      <div id="subs-c2" class="subs-c"><span class="subs-l">Its exaggerated visual</span><br><span class="subs-l">style deliberately blurred</span></div>
+      <div id="subs-c3" class="subs-c"><span class="subs-l">the boundaries between news,</span><br><span class="subs-l">entertainment and fiction.</span></div>
+      <div id="subs-c4" class="subs-c"><span class="subs-l">The following year, a violent criminal case</span><br><span class="subs-l">would lead to an extraordinary lawsuit.</span></div>
+      <div id="subs-c5" class="subs-c"><span class="subs-l">Rather than focusing exclusively</span><br><span class="subs-l">on the people who committed the crimes,</span></div>
+      <div id="subs-c6" class="subs-c"><span class="subs-l">the lawsuit also challenged</span><br><span class="subs-l">the responsibility of the filmmakers.</span></div>
+      <div id="subs-c7" class="subs-c"><span class="subs-l">In March 1995, Patsy Byers was working</span><br><span class="subs-l">in a convenience store</span></div>
+      <div id="subs-c8" class="subs-c"><span class="subs-l">in Ponchatoula, Louisiana,</span><br><span class="subs-l">when she was shot during a robbery.</span></div>
+      <div id="subs-c9" class="subs-c"><span class="subs-l">She suffered permanent paralysis.</span></div>
+      <div id="subs-c10" class="subs-c"><span class="subs-l">The incident involved Sarah Edmondson</span><br><span class="subs-l">and was connected to another serious crime</span></div>
+      <div id="subs-c11" class="subs-c"><span class="subs-l">committed by her companion, Benjamin Darrus,</span><br><span class="subs-l">in which William Savage was killed.</span></div>
+      <div id="subs-c12" class="subs-c"><span class="subs-l">Byers subsequently pursued a civil lawsuit</span></div>
+      <div id="subs-c13" class="subs-c"><span class="subs-l">that included allegations</span><br><span class="subs-l">concerning Natural Born Killers.</span></div>
+      <div id="subs-c14" class="subs-c"><span class="subs-l">Byers&#x27;s lawsuit alleged</span><br><span class="subs-l">that the defendants</span></div>
+      <div id="subs-c15" class="subs-c"><span class="subs-l">had been inspired by Natural Born Killers.</span></div>
+      <div id="subs-c16" class="subs-c"><span class="subs-l">It sought to hold the film&#x27;s director</span><br><span class="subs-l">and production interests</span></div>
+      <div id="subs-c17" class="subs-c"><span class="subs-l">responsible alongside other defendants.</span></div>
+      <div id="subs-c18" class="subs-c"><span class="subs-l">In 1998, a Louisiana appellate</span><br><span class="subs-l">court allowed the claim</span></div>
+      <div id="subs-c19" class="subs-c"><span class="subs-l">against the Hollywood</span><br><span class="subs-l">defendants to proceed.</span></div>
+      <div id="subs-c20" class="subs-c"><span class="subs-l">That ruling did not mean</span><br><span class="subs-l">the filmmakers had been found liable.</span></div>
+      <div id="subs-c21" class="subs-c"><span class="subs-l">It meant that the allegations could</span><br><span class="subs-l">be examined further through the legal process.</span></div>
+      <div id="subs-c22" class="subs-c"><span class="subs-l">The litigation eventually raised</span><br><span class="subs-l">a fundamental First Amendment question.</span></div>
+      <div id="subs-c23" class="subs-c"><span class="subs-l">Can a fictional film</span><br><span class="subs-l">be held legally responsible</span></div>
+      <div id="subs-c24" class="subs-c"><span class="subs-l">when someone allegedly</span><br><span class="subs-l">imitates its violence?</span></div>
+      <div id="subs-c25" class="subs-c"><span class="subs-l">In 2002, the Louisiana Court</span><br><span class="subs-l">of Appeal upheld the dismissal</span></div>
+      <div id="subs-c26" class="subs-c"><span class="subs-l">of the claims against</span><br><span class="subs-l">the Hollywood defendants.</span></div>
+      <div id="subs-c27" class="subs-c"><span class="subs-l">After examining the film,</span><br><span class="subs-l">the court concluded that its portrayal</span></div>
+      <div id="subs-c28" class="subs-c"><span class="subs-l">of violence did not satisfy</span><br><span class="subs-l">the legal standard for incitement.</span></div>
+      <div id="subs-c29" class="subs-c"><span class="subs-l">The result demonstrated the difference</span><br><span class="subs-l">between alleging fictional influence</span></div>
+      <div id="subs-c30" class="subs-c"><span class="subs-l">and establishing legal responsibility</span><br><span class="subs-l">on the part of a filmmaker.</span></div>
+      <div id="subs-c31" class="subs-c"><span class="subs-l">A work of fiction may be disturbing,</span><br><span class="subs-l">provocative or controversial.</span></div>
+      <div id="subs-c32" class="subs-c"><span class="subs-l">But the legal question is not</span><br><span class="subs-l">simply whether it depicts violence.</span></div>
+      <div id="subs-c33" class="subs-c"><span class="subs-l">It is whether the evidence</span><br><span class="subs-l">establishes the particular form</span></div>
+      <div id="subs-c34" class="subs-c"><span class="subs-l">of responsibility alleged.</span></div>
+      
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 190.0;
+      
+      tl.fromTo('#subs-c0', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 9.400);
+      tl.fromTo('#subs-c0', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 15.190);
+      tl.fromTo('#subs-c1', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 15.340);
+      tl.fromTo('#subs-c1', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 19.610);
+      tl.fromTo('#subs-c2', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 19.760);
+      tl.fromTo('#subs-c2', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 23.723);
+      tl.fromTo('#subs-c3', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 23.873);
+      tl.fromTo('#subs-c3', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 27.373);
+      tl.fromTo('#subs-c4', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 28.227);
+      tl.fromTo('#subs-c4', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 32.927);
+      tl.fromTo('#subs-c5', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 33.780);
+      tl.fromTo('#subs-c5', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 37.500);
+      tl.fromTo('#subs-c6', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 37.720);
+      tl.fromTo('#subs-c6', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 41.280);
+      tl.fromTo('#subs-c7', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 44.400);
+      tl.fromTo('#subs-c7', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 48.830);
+      tl.fromTo('#subs-c8', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 48.980);
+      tl.fromTo('#subs-c8', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 53.280);
+      tl.fromTo('#subs-c9', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 54.230);
+      tl.fromTo('#subs-c9', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 56.230);
+      tl.fromTo('#subs-c10', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 57.180);
+      tl.fromTo('#subs-c10', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 61.540);
+      tl.fromTo('#subs-c11', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 61.690);
+      tl.fromTo('#subs-c11', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 66.870);
+      tl.fromTo('#subs-c12', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 67.820);
+      tl.fromTo('#subs-c12', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 70.610);
+      tl.fromTo('#subs-c13', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 70.760);
+      tl.fromTo('#subs-c13', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 74.180);
+      tl.fromTo('#subs-c14', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 91.080);
+      tl.fromTo('#subs-c14', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 92.970);
+      tl.fromTo('#subs-c15', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 93.120);
+      tl.fromTo('#subs-c15', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 95.760);
+      tl.fromTo('#subs-c16', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 96.710);
+      tl.fromTo('#subs-c16', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 99.660);
+      tl.fromTo('#subs-c17', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 99.810);
+      tl.fromTo('#subs-c17', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 102.770);
+      tl.fromTo('#subs-c18', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 103.720);
+      tl.fromTo('#subs-c18', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 107.590);
+      tl.fromTo('#subs-c19', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 107.740);
+      tl.fromTo('#subs-c19', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 110.100);
+      tl.fromTo('#subs-c20', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 111.050);
+      tl.fromTo('#subs-c20', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 114.750);
+      tl.fromTo('#subs-c21', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 115.600);
+      tl.fromTo('#subs-c21', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 119.900);
+      tl.fromTo('#subs-c22', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 124.400);
+      tl.fromTo('#subs-c22', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 128.880);
+      tl.fromTo('#subs-c23', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 129.830);
+      tl.fromTo('#subs-c23', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 132.340);
+      tl.fromTo('#subs-c24', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 132.490);
+      tl.fromTo('#subs-c24', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 135.330);
+      tl.fromTo('#subs-c25', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 136.280);
+      tl.fromTo('#subs-c25', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 140.550);
+      tl.fromTo('#subs-c26', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 140.700);
+      tl.fromTo('#subs-c26', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 143.200);
+      tl.fromTo('#subs-c27', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 144.110);
+      tl.fromTo('#subs-c27', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 147.730);
+      tl.fromTo('#subs-c28', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 147.880);
+      tl.fromTo('#subs-c28', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 151.640);
+      tl.fromTo('#subs-c29', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 152.590);
+      tl.fromTo('#subs-c29', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 156.300);
+      tl.fromTo('#subs-c30', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 156.450);
+      tl.fromTo('#subs-c30', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 160.370);
+      tl.fromTo('#subs-c31', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 163.400);
+      tl.fromTo('#subs-c31', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 167.740);
+      tl.fromTo('#subs-c32', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 167.920);
+      tl.fromTo('#subs-c32', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 171.740);
+      tl.fromTo('#subs-c33', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 172.540);
+      tl.fromTo('#subs-c33', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 175.410);
+      tl.fromTo('#subs-c34', {opacity: 0}, {opacity: 1, duration: .1, ease: 'none'}, 175.560);
+      tl.fromTo('#subs-c34', {opacity: 1}, {opacity: 0, duration: .1, ease: 'none', immediateRender: false}, 177.340);
+      window.__timelines["subs"] = tl;
+    })();
+  </script>
+</template>

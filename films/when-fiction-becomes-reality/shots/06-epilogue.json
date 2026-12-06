@@ -91,7 +91,7 @@
       "role": "date"
      },
      {
-      "t": "“Attributing violence to violent video gaming is not scientifically sound.”",
+      "t": "“Attributing violence to violent video gaming is not scientifically sound …”",
       "role": "quote"
      },
      {
@@ -190,7 +190,11 @@
     "layout": "credits",
     "lines": [
      {
-      "t": "Narration: ElevenLabs voice Ryan · Photographs and footage: Wikimedia Commons contributors (licenses in the description) · Map data: Natural Earth",
+      "t": "Narration: ElevenLabs voice Ryan · Photographs: Library of Congress (Carol M. Highsmith Archive; U.S. News & World Report Collection) · Indiana Landmarks, Kidfly182, Polka Dots and Pastries, Robert Bruce Ferguson, T71024 (Wikimedia Commons) · Map data: Natural Earth",
+      "role": "small"
+     },
+     {
+      "t": "Music (CC BY 3.0, via Jamendo): Smiling Cynic · KonstantinPazuzuStudio · Lifeless · Jesse Keller · zero-project",
       "role": "small"
      },
      {
@@ -206,5 +210,13 @@
    }
   }
  ],
- "chapter": "06-epilogue"
+ "chapter": "06-epilogue",
+ "music": [
+  {
+   "src": "M05",
+   "at": "17:10",
+   "fade_in": 2,
+   "fade_out": 5
+  }
+ ]
 }

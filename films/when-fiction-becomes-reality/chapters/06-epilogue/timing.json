@@ -1,0 +1,92 @@
+{
+ "chapter": "06-epilogue",
+ "length": 110.0,
+ "vo": {
+  "06.1": {
+   "start": 9.4,
+   "text": "Five cases. Five different relationships between fiction and criminal behaviour. In some, the connection appeared in recorded statements. In others, it emerged through witness testimony, legal arguments or comparisons examined by judges. These differences are important. Evidence that someone was interested in a fictional character is not the same as proof of causation. And an allegation that a movie influenced behaviour is not a finding of legal responsibility.",
+   "src": "assets/vo/06.1.wav",
+   "dur": 29.92,
+   "take": "06.1-a.mp3"
+  },
+  "06.2": {
+   "start": 40.4,
+   "text": "In 2020, the American Psychological Association reaffirmed that there was insufficient scientific evidence to establish a causal connection between violent video games and violent behaviour. Research into aggression should not be confused with proof that entertainment causes serious criminal violence. Individual circumstances matter. So does personal responsibility. Fiction is only one possible element in a much more complicated human story.",
+   "src": "assets/vo/06.2.wav",
+   "dur": 28.88,
+   "take": "06.2-b.mp3"
+  },
+  "06.3": {
+   "start": 69.93,
+   "text": "Fiction allows us to explore the darkest aspects of human nature from a position of safety. But reality has no script, no second take and no alternative ending. The consequences belong to real people.",
+   "src": "assets/vo/06.3.wav",
+   "dur": 13.99,
+   "take": "06.3-a.mp3"
+  }
+ },
+ "shots": [
+  {
+   "id": "evidence",
+   "tpl": "fragments",
+   "start": 0.0,
+   "end": 9.32,
+   "at": "17:10"
+  },
+  {
+   "id": "matrix",
+   "tpl": "matrix",
+   "start": 9.32,
+   "end": 40.0,
+   "at": "06.1@Five cases"
+  },
+  {
+   "id": "apa",
+   "tpl": "type",
+   "start": 40.0,
+   "end": 52.24,
+   "at": "06.2@In 2020"
+  },
+  {
+   "id": "no-arrows",
+   "tpl": "compare",
+   "start": 52.24,
+   "end": 58.9,
+   "at": "06.2@Research into aggression"
+  },
+  {
+   "id": "not-causation",
+   "tpl": "type",
+   "start": 58.9,
+   "end": 69.53,
+   "at": "06.2@Individual circumstances"
+  },
+  {
+   "id": "screen-off",
+   "tpl": "illus",
+   "start": 69.53,
+   "end": 85.0,
+   "at": "06.3@Fiction allows"
+  },
+  {
+   "id": "remembrance",
+   "tpl": "type",
+   "start": 85.0,
+   "end": 93.0,
+   "at": "18:35"
+  },
+  {
+   "id": "sources",
+   "tpl": "type",
+   "start": 93.0,
+   "end": 101.0,
+   "at": "18:43"
+  },
+  {
+   "id": "credits",
+   "tpl": "type",
+   "start": 101.0,
+   "end": 110.0,
+   "at": "18:51"
+  }
+ ]
+}

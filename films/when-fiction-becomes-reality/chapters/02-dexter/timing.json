@@ -1,0 +1,148 @@
+{
+ "chapter": "02-dexter",
+ "length": 190.0,
+ "vo": {
+  "02.1": {
+   "start": 9.4,
+   "text": "In 2006, Dexter introduced television audiences to a forensic analyst who secretly lived a second life as a murderer. The series explored a disturbing moral contradiction: its central character committed terrible acts, yet audiences were invited to understand him. Three years after its premiere, a criminal case in Indiana would eventually bring the character's name into testimony examined by the courts.",
+   "src": "assets/vo/02.1.wav",
+   "dur": 27.409916666666668,
+   "take": "02.1-a.mp3"
+  },
+  "02.2": {
+   "start": 44.4,
+   "text": "Rising Sun is a small community on the Ohio River. In November 2009, seventeen-year-old Andrew Conley killed his ten-year-old brother, Conner. He subsequently confessed to police and pleaded guilty to murder. The legal proceedings examined not only the crime, but also his age, personal circumstances and mental health. Among the testimony considered during sentencing was a reference to Dexter.",
+   "src": "assets/vo/02.2.wav",
+   "dur": 29.009854166666667,
+   "take": "02.2-a.mp3"
+  },
+  "02.3": {
+   "start": 90.4,
+   "text": "A 2021 Indiana appellate opinion summarizes testimony describing Conley's interest in crime programmes, including Dexter and CSI. The witness also described his identification with Dexter's central character. This is a documented connection, but its meaning has limits. The testimony helps establish that the character was relevant to his interests. It does not independently explain why he killed his brother.",
+   "src": "assets/vo/02.3.wav",
+   "dur": 28.8099375,
+   "take": "02.3-a.mp3"
+  },
+  "02.4": {
+   "start": 124.4,
+   "text": "Conley was sentenced to life imprisonment without the possibility of parole in 2010. The Indiana Supreme Court upheld his sentence in 2012. In 2021, an appeals court ordered a new sentencing hearing after finding shortcomings in his legal representation. But in March 2022, the Indiana Supreme Court rejected the ineffective-assistance claim and upheld the denial of post-conviction relief. His case illustrates why a criminal investigation cannot be reduced to a person's television preferences.",
+   "src": "assets/vo/02.4.wav",
+   "dur": 34.85991666666666,
+   "take": "02.4-a.mp3"
+  },
+  "02.5": {
+   "start": 163.4,
+   "text": "Fiction can become part of a person's identity. But admiration for a fictional character is not, on its own, an explanation for violence. In this case, the human cost was the life of a ten-year-old child.",
+   "src": "assets/vo/02.5.wav",
+   "dur": 14.1,
+   "take": "02.5-a.mp3"
+  }
+ },
+ "shots": [
+  {
+   "id": "card",
+   "tpl": "card",
+   "start": 0.0,
+   "end": 9.0,
+   "at": "04:30"
+  },
+  {
+   "id": "tv",
+   "tpl": "illus",
+   "start": 9.0,
+   "end": 18.21,
+   "at": "02.1@In 2006"
+  },
+  {
+   "id": "identities",
+   "tpl": "compare",
+   "start": 18.21,
+   "end": 28.58,
+   "at": "02.1@The series explored"
+  },
+  {
+   "id": "map",
+   "tpl": "map",
+   "start": 28.58,
+   "end": 44.0,
+   "at": "02.1@Three years after"
+  },
+  {
+   "id": "rising-sun",
+   "tpl": "photo",
+   "start": 44.0,
+   "end": 48.41,
+   "at": "02.2@Rising Sun is"
+  },
+  {
+   "id": "conner",
+   "tpl": "type",
+   "start": 48.41,
+   "end": 60.37,
+   "at": "02.2@In November 2009"
+  },
+  {
+   "id": "courthouse",
+   "tpl": "photo",
+   "start": 60.37,
+   "end": 78.0,
+   "at": "02.2@The legal proceedings"
+  },
+  {
+   "id": "folder",
+   "tpl": "docstack",
+   "start": 78.0,
+   "end": 90.0,
+   "at": "05:48"
+  },
+  {
+   "id": "d03-dexter",
+   "tpl": "doc",
+   "start": 90.0,
+   "end": 100.17,
+   "at": "02.3@A 2021 Indiana"
+  },
+  {
+   "id": "d03-identify",
+   "tpl": "doc",
+   "start": 100.17,
+   "end": 105.38,
+   "at": "02.3@The witness also"
+  },
+  {
+   "id": "limits",
+   "tpl": "compare",
+   "start": 105.38,
+   "end": 124.0,
+   "at": "02.3@This is a documented"
+  },
+  {
+   "id": "courthouse-2",
+   "tpl": "photo",
+   "start": 124.0,
+   "end": 130.17,
+   "at": "02.4@Conley was sentenced"
+  },
+  {
+   "id": "rulings",
+   "tpl": "timeline",
+   "start": 130.17,
+   "end": 142.77,
+   "at": "02.4@The Indiana Supreme Court upheld"
+  },
+  {
+   "id": "d04",
+   "tpl": "doc",
+   "start": 142.77,
+   "end": 163.0,
+   "at": "02.4@But in March 2022"
+  },
+  {
+   "id": "conner-end",
+   "tpl": "type",
+   "start": 163.0,
+   "end": 190.0,
+   "at": "02.5@Fiction can become"
+  }
+ ]
+}

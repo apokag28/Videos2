@@ -27,19 +27,19 @@ But when a crime resembles something we have seen on a screen, does that tell us
 
 | Shot | Starts | Picture | On screen | Sources |
 |---|---|---|---|---|
-| black | 00:00 | `TITLE` Type, title layout |  |  |
-| projector | 00:03 | `ARCHIVE` V01 in a full frame |  | V01 |
-| static | 00:07 | `ARCHIVE` V02 in a tv frame |  | V02 |
-| d06-sweep | 00:09 | `ARCHIVE` D06 p. 1 (lit left to right) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 1 | D06 |
-| cinema | 00.1@A movie ends | `ILLUS` Illustration: cinema | ILLUSTRATION |  |
-| tv | 00.1@A television episode | `ILLUS` Illustration: tv | ILLUSTRATION |  |
-| monitor | 00.1@A video game | `ILLUS` Illustration: monitor | ILLUSTRATION |  |
-| pages | 00.1@But criminal investigations | `ARCHIVE` Pages stacked: D01 p. 1, D03 p. 1, D06 p. 1 |  | D01, D03, D06 |
-| d01-p1 | 00.2@In Idaho | `ARCHIVE` D01 p. 1, lit: “IN THE SUPREME COURT OF THE STATE OF IDAHO”; “Filed: January 25, 2012” (the rest dimmed) | COURT RECORD · STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012 · P. 1 | D01, S5 |
-| d05-p1 | 00.2@In California | `ARCHIVE` D05 p. 1, lit: “Grand Theft Auto” (the rest dimmed) **pending** | COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 1 | D05, S21 |
-| d06-town | 00.2@And in New York | `ARCHIVE` D06 p. 5, lit: “The Town” (the rest dimmed) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 5 | D06, Q3 |
-| divider | 00.3@But when a crime | `DIAGRAM` Comparison (divider): FICTION \| REALITY | EVIDENCE |  |
-| main-title | 01:12 | `TITLE` Type, title layout | When Fiction Becomes Reality / Crimes inspired by movies, television and video games |  |
+| black | 00:00 (00:00.0) | `TITLE` Type, title layout |  |  |
+| projector | 00:03 (00:03.0) | `ARCHIVE` P14, full, slow push | ARCHIVE PHOTO · A PROJECTION BOOTH · 1958 | P14 |
+| static | 00:07 (00:07.0) | `ARCHIVE` V02G in a tv frame | ILLUSTRATION · TELEVISION STATIC | V02G |
+| d06-sweep | 00:09 (00:09.0) | `ARCHIVE` D06 p. 1 (lit left to right) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 1 | D06 |
+| cinema | 00.1@A movie ends (00:12.0) | `ILLUS` Illustration: cinema | ILLUSTRATION |  |
+| tv | 00.1@A television episode (00:15.7) | `ILLUS` Illustration: tv | ILLUSTRATION |  |
+| monitor | 00.1@A video game (00:20.2) | `ILLUS` Illustration: monitor | ILLUSTRATION |  |
+| pages | 00.1@But criminal investigations (00:29.1) | `ARCHIVE` Pages stacked: D01 p. 1, D03 p. 1, D06 p. 1 | COURT RECORDS · IDAHO, INDIANA, 2ND CIRCUIT · 2012–2021 | D01, D03, D06 |
+| d01-p1 | 00.2@In Idaho (00:38.0) | `ARCHIVE` D01 p. 1, lit: “IN THE SUPREME COURT OF THE STATE OF IDAHO”; “Filed: January 25, 2012” (the rest dimmed) | COURT RECORD · STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012 · P. 1 | D01, S5 |
+| d05-p1 | 00.2@In California (00:43.8) | `ARCHIVE` D05 p. 1, lit: “Grand Theft Auto” (the rest dimmed) | COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 1 | D05, S21 |
+| d06-town | 00.2@And in New York (00:50.1) | `ARCHIVE` D06 p. 5, lit: “The Town” (the rest dimmed) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 5 | D06, Q3 |
+| divider | 00.3@But when a crime (01:04.0) | `DIAGRAM` Comparison (divider): FICTION \| REALITY | EVIDENCE |  |
+| main-title | 01:12 (01:12.0) | `TITLE` Type, title layout | When Fiction Becomes Reality / Crimes inspired by movies, television and video games |  |
 
 ---
 
@@ -67,11 +67,11 @@ The film is remembered as a milestone in horror cinema. But Cassie was not a cha
 | Shot | Starts | Picture | On screen | Sources |
 |---|---|---|---|---|
 | card | 01:20 (01:20.0) | `TITLE` Chapter card, filmstrip motif | CHAPTER I / Scream / The Recorded Evidence / POCATELLO, IDAHO / 2006 |  |
-| projector | 01.1@In 1996 (01:29.0) | `ARCHIVE` V01 in a full frame |  | V01 |
+| projector | 01.1@In 1996 (01:29.0) | `ARCHIVE` P08, full, slow push | ARCHIVE PHOTO · A PROJECTION BOOTH · 1958 | P08 |
 | film-info | 01.1@Its characters (01:37.9) | `TITLE` Type, screen layout | SCREAM / 1996 / Directed by Wes Craven | S1, W1 |
 | decade | 01.1@The distinction (01:43.8) | `DIAGRAM` Timeline: 1996 Scream released → 2006 Idaho murder investigation |  | S1, S3 |
 | map | 01.1@investigation+0.9 (01:54.4) | `MAP` Map: the lower 48 zoom to Idaho, pin on Pocatello | POCATELLO, IDAHO | G1, W2 |
-| pocatello | 01.2@Cassie Jo (02:04.0) | `ARCHIVE` P01, banner, slow push | LOCATION · POCATELLO, IDAHO · JANUARY 2009 — NOT THE SCENE | P01 |
+| pocatello | 01.2@Cassie Jo (02:04.0) | `ARCHIVE` P09, full, slow push | LOCATION · NEAR POCATELLO, IDAHO · 2022 — NOT THE SCENE | P09 |
 | cassie | 01.2@In September 2006 (02:13.0) | `TITLE` Type, memorial layout | Cassie Jo Stoddart / 16 YEARS OLD | S2 |
 | d01-victim | 01.2@were subsequently charged (02:20.7) | `ARCHIVE` D01 p. 1, lit: “TOREY MICHAEL ADAMCIK”; “the victim, Cassie Jo Stoddart (Stoddart)” (everything else masked) | COURT RECORD · STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012 · P. 1 | D01, S4 |
 | camcorder | 02:36 (02:36.0) | `ILLUS` Illustration: camcorder | ILLUSTRATION — RECORDINGS REFERENCED IN COURT |  |
@@ -108,27 +108,25 @@ Fiction can become part of a person's identity. But admiration for a fictional c
 
 | Shot | Starts | Picture | On screen | Sources |
 |---|---|---|---|---|
-| card | 04:30 | `TITLE` Chapter card, doclayers motif | CHAPTER II / Dexter / Identifying with Fiction / RISING SUN, INDIANA / 2009 |  |
-| tv | 02.1@In 2006 | `ILLUS` Illustration: tv | DEXTER / 2006 / CRIME DRAMA / ILLUSTRATION | S10 |
-| identities | 02.1@The series explored | `DIAGRAM` Comparison (overlap): PUBLIC IDENTITY \| SECRET IDENTITY |  |  |
-| map | 02.1@Three years after | `MAP` Map: the lower 48 zoom to Indiana, pin on Rising Sun | RISING SUN, INDIANA | G1 |
-| rising-sun | 02.2@Rising Sun is | `ARCHIVE` P02, full, slow push | LOCATION · RISING SUN, INDIANA · JUNE 2012 — NOT THE SCENE | P02 |
-| conner | 02.2@In November 2009 | `TITLE` Type, memorial layout | Conner Conley / 10 YEARS OLD | S12 |
-| courthouse | 02.2@The legal proceedings | `ARCHIVE` P03, framed, slow push | OHIO COUNTY COURTHOUSE, RISING SUN · JULY 2003 | P03 |
-| folder | 05:48 | `ARCHIVE` Pages stacked: D03 p. 1, D04 p. 1, D03 p. 14 |  | D03, D04 |
-| d03-dexter | 02.3@A 2021 Indiana | `ARCHIVE` D03 p. 14, lit: “Conley likes crime shows, like Dexter”; “and CSI, and that Conley “wanted to be just like [Dexter].”” (everything else masked) | COURT RECORD · CONLEY v. STATE · INDIANA COURT OF APPEALS · 2021 · P. 14 | D03, Q2 |
-| d03-identify | 02.3@The witness also | `ARCHIVE` D03 p. 14, lit: “wanted to be just like [Dexter]” (everything else masked) | COURT RECORD · CONLEY v. STATE · INDIANA COURT OF APPEALS · 2021 · P. 14 | D03, Q2 |
-| limits | 02.3@This is a documented | `DIAGRAM` Comparison (incomplete): DOCUMENTED INTEREST \| PROVEN CAUSE |  |  |
-| courthouse-2 | 02.4@Conley was sentenced | `ARCHIVE` P03, framed, slow push | OHIO COUNTY COURTHOUSE, RISING SUN · JULY 2003 | P03 |
-| rulings | 02.4@The Indiana Supreme Court upheld | `DIAGRAM` Timeline: 2010 Life without parole → 2012 Sentence upheld → 2021 New hearing ordered → 2022 Claim rejected; denial of relief upheld |  | S16, S17, S18, S19 |
-| d04 | 02.4@But in March 2022 | `ARCHIVE` D04 p. 1, lit: “March 23, 2022” (the rest dimmed) | COURT RECORD · CONLEY v. STATE · INDIANA SUPREME COURT · 2022 · P. 1 | D04, S19 |
-| conner-end | 02.5@Fiction can become | `TITLE` Type, memorial layout | Conner Conley / 2009 |  |
+| card | 04:30 (04:30.0) | `TITLE` Chapter card, doclayers motif | CHAPTER II / Dexter / Identifying with Fiction / RISING SUN, INDIANA / 2009 |  |
+| tv | 02.1@In 2006 (04:39.0) | `ILLUS` Illustration: tv | DEXTER / 2006 / CRIME DRAMA / ILLUSTRATION | S10 |
+| identities | 02.1@The series explored (04:48.2) | `DIAGRAM` Comparison (overlap): PUBLIC IDENTITY \| SECRET IDENTITY |  |  |
+| map | 02.1@Three years after (04:58.6) | `MAP` Map: the lower 48 zoom to Indiana, pin on Rising Sun | RISING SUN, INDIANA | G1 |
+| rising-sun | 02.2@Rising Sun is (05:14.0) | `ARCHIVE` P12, full, slow push | ARCHIVE PHOTO · RISING SUN, INDIANA · OHIO COUNTY COURTHOUSE, MAIN STREET · UNDATED | P12 |
+| conner | 02.2@In November 2009 (05:18.4) | `TITLE` Type, memorial layout | Conner Conley / 10 YEARS OLD | S12 |
+| courthouse | 02.2@The legal proceedings (05:30.4) | `ARCHIVE` P12, framed, slow push | ARCHIVE PHOTO · OHIO COUNTY COURTHOUSE · RISING SUN, INDIANA · UNDATED | P12 |
+| folder | 05:48 (05:48.0) | `ARCHIVE` Pages stacked: D03 p. 1, D04 p. 1, D03 p. 14 | COURT RECORDS · CONLEY v. STATE · INDIANA · 2021–2022 | D03, D04 |
+| d03-dexter | 02.3@A 2021 Indiana (06:00.0) | `ARCHIVE` D03 p. 14, lit: “Conley likes crime shows, like Dexter”; “and CSI, and that Conley “wanted to be just like [Dexter].”” (everything else masked) | COURT RECORD · CONLEY v. STATE · INDIANA COURT OF APPEALS · 2021 · P. 14 | D03, Q2 |
+| d03-identify | 02.3@The witness also (06:10.2) | `ARCHIVE` D03 p. 14, lit: “wanted to be just like [Dexter]” (everything else masked) | COURT RECORD · CONLEY v. STATE · INDIANA COURT OF APPEALS · 2021 · P. 14 | D03, Q2 |
+| limits | 02.3@This is a documented (06:15.4) | `DIAGRAM` Comparison (incomplete): DOCUMENTED INTEREST \| PROVEN CAUSE |  |  |
+| courthouse-2 | 02.4@Conley was sentenced (06:34.0) | `ARCHIVE` P12, framed, slow push | ARCHIVE PHOTO · OHIO COUNTY COURTHOUSE · RISING SUN, INDIANA · UNDATED | P12 |
+| rulings | 02.4@The Indiana Supreme Court upheld (06:40.2) | `DIAGRAM` Timeline: 2010 Life without parole → 2012 Sentence upheld → 2021 New hearing ordered → 2022 Claim rejected; denial of relief upheld |  | S16, S17, S18, S19 |
+| d04 | 02.4@But in March 2022 (06:52.8) | `ARCHIVE` D04 p. 1, lit: “March 23, 2022” (the rest dimmed) | COURT RECORD · CONLEY v. STATE · INDIANA SUPREME COURT · 2022 · P. 1 | D04, S19 |
+| conner-end | 02.5@Fiction can become (07:13.0) | `TITLE` Type, memorial layout | Conner Conley / 2009 |  |
 
 ---
 
 ## III — GTA: A defence built around a game (07:40–10:50)
-
-> D05: People v. Henning not yet obtained; narration and D05 shots wait for it
 
 ### Narration
 
@@ -151,22 +149,22 @@ The court record links the game to Henning's account of his mental state. It doe
 
 | Shot | Starts | Picture | On screen | Sources |
 |---|---|---|---|---|
-| card | 07:40 | `TITLE` Chapter card, pixelgrid motif | CHAPTER III / Grand Theft Auto / A Defence Built Around a Game / ROCKLIN, CALIFORNIA / 2007 |  |
-| controller | 03.1@Grand Theft Auto changed | `ILLUS` Illustration: controller | ILLUSTRATION |  |
-| city | 03.1@Instead of watching | `ILLUS` Illustration: city | ILLUSTRATION |  |
-| release | 03.1@In 2007, an incident | `TITLE` Type, screen layout **pending** | GRAND THEFT AUTO: SAN ANDREAS / RELEASED 2004 | S43 |
-| map | 03.1@The defendant | `MAP` Map: the lower 48 zoom to California, pin on Rocklin | ROCKLIN, CALIFORNIA | G1 |
-| rocklin | 03.2@In July 2007 | `ARCHIVE` P04, full, slow push | LOCATION · ROCKLIN, CALIFORNIA · OCTOBER 2012 — NOT THE SCENE | P04 |
-| d05-caption | 03.2@He was subsequently | `ARCHIVE` D05 p. 1, lit: “C060371” (the rest dimmed) **pending** |  | D05 |
-| offences | 03.2@Henning was convicted | `TITLE` Type, left layout **pending** | JULY 2007 / CRIMINAL OFFENCES | S22, S24 |
-| d05-room | 08:58 | `ARCHIVE` D05 p. 1 (read across the page) **pending** |  | D05 |
-| d05-game | 03.3@Henning maintained | `ARCHIVE` D05 p. 1, lit: “Grand Theft Auto” (everything else masked) **pending** |  | D05, S25 |
-| questions | 03.3@The appellate court | `DIAGRAM` Comparison (none): PROCEDURAL QUESTION \| FACTUAL BASIS |  |  |
-| d05-date | 03.4@In October 2009 | `ARCHIVE` D05 p. 1, lit: “2009” (the rest dimmed) **pending** |  | D05, S26 |
-| errors | 03.4@However | `DIAGRAM` Comparison (sequence): PROCEDURAL ERRORS FOUND \| ERRORS DEEMED HARMLESS **pending** |  | S26 |
-| d05-affirmed | 03.4@The conviction was affirmed | `ARCHIVE` D05 p. 1, lit: “affirmed” (the rest dimmed) **pending** |  | D05, S26 |
-| city-soft | 03.5@The court record | `ILLUS` Illustration: city | ILLUSTRATION |  |
-| lights-out | 10:40 | `ILLUS` Illustration: city | ILLUSTRATION |  |
+| card | 07:40 (07:40.0) | `TITLE` Chapter card, pixelgrid motif | CHAPTER III / Grand Theft Auto / A Defence Built Around a Game / ROCKLIN, CALIFORNIA / 2007 |  |
+| controller | 03.1@Grand Theft Auto changed (07:49.0) | `ILLUS` Illustration: controller | ILLUSTRATION |  |
+| city | 03.1@Instead of watching (07:54.9) | `ILLUS` Illustration: city | ILLUSTRATION |  |
+| release | 03.1@In 2007, an incident (08:01.8) | `TITLE` Type, screen layout | GRAND THEFT AUTO: SAN ANDREAS / RELEASED 2004 | S43 |
+| map | 03.1@The defendant (08:09.2) | `MAP` Map: the lower 48 zoom to California, pin on Rocklin | ROCKLIN, CALIFORNIA | G1 |
+| rocklin | 03.2@In July 2007 (08:24.0) | `ARCHIVE` P04, full, slow push | LOCATION · ROCKLIN, CALIFORNIA · OCTOBER 2012 — NOT THE SCENE | P04 |
+| d05-caption | 03.2@He was subsequently (08:30.7) | `ARCHIVE` D05 p. 1, lit: “JAISEN LEE HENNING,”; “C060371” (the rest dimmed) | COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 1 | D05 |
+| offences | 03.2@Henning was convicted (08:42.1) | `TITLE` Type, left layout | JULY 2007 / CRIMINAL OFFENCES | S22, S24 |
+| d05-room | 08:58 (08:58.0) | `ARCHIVE` D05 p. 3 (read across the page) | COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 3 | D05 |
+| d05-game | 03.3@Henning maintained (09:10.0) | `ARCHIVE` D05 p. 2, lit: “he committed his crimes while believing he was merely following the goals of the video game he had been playing” (everything else masked) | COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 2 | D05, S25 |
+| questions | 03.3@The appellate court (09:15.8) | `DIAGRAM` Comparison (none): PROCEDURAL QUESTION \| FACTUAL BASIS |  |  |
+| d05-date | 03.4@In October 2009 (09:44.0) | `ARCHIVE` D05 p. 1, lit: “IN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA”; “Filed 10/14/09” (the rest dimmed) | COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 1 | D05, S26 |
+| errors | 03.4@However (09:53.3) | `DIAGRAM` Comparison (sequence): PROCEDURAL ERRORS FOUND \| ERRORS DEEMED HARMLESS |  | S26 |
+| d05-affirmed | 03.4@The conviction was affirmed (10:01.2) | `ARCHIVE` D05 p. 3, lit: “We shall therefore affirm the judgment.” (the rest dimmed) | COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 3 | D05, S26 |
+| city-soft | 03.5@The court record (10:23.0) | `ILLUS` Illustration: city | ILLUSTRATION |  |
+| lights-out | 10:40 (10:40.0) | `ILLUS` Illustration: city | ILLUSTRATION |  |
 
 ---
 
@@ -193,21 +191,21 @@ The convictions of Akeem Monsalvatge and Edward Byam were upheld on appeal. Part
 
 | Shot | Starts | Picture | On screen | Sources |
 |---|---|---|---|---|
-| card | 10:50 | `TITLE` Chapter card, streetgrid motif | CHAPTER IV / The Town / Hollywood in Court / QUEENS, NEW YORK / 2010–2017 |  |
-| marquee | 04.1@In September 2010 | `ILLUS` Illustration: marquee | THE TOWN / SEPTEMBER 2010 / ILLUSTRATION | S27 |
-| projector | 04.1@Set in Boston | `ARCHIVE` V01 in a full frame |  | V01 |
-| d06-heading | 04.1@Seven years later | `ARCHIVE` D06 p. 1, lit: “United States Court of Appeals”; “March 8, 2017” (the rest dimmed) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 1 | D06, S32 |
-| queens | 04.2@The criminal investigation | `ARCHIVE` P05, full, slow push | LOCATION · QUEENS, NEW YORK · OCTOBER 2012 — NOT THE SCENE | P05 |
-| robberies | 04.2@The first occurred | `DIAGRAM` Timeline: FEB 2010 First robbery → FEB 2012 Second robbery |  | S28 |
-| release | 04.2@And there was | `DIAGRAM` Timeline: FEB 2010 First robbery → SEP 2010 Film released → FEB 2012 Second robbery |  | S28, S29 |
-| d06-clips | 04.3@During the 2013 | `ARCHIVE` D06 p. 5, lit: “played three of four The Town movie clips admitted by the district court (lasting a total of one minute and seven seconds)” (the rest dimmed) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 5 | D06, Q3, S30, S31 |
-| frames | 04.3@Four excerpts | `DIAGRAM` Film frames, 3 of 4 lit |  | S31 |
-| runtime | 04.3@The film was not | `TITLE` Type, number layout | 01:07 / TOTAL FOOTAGE SHOWN TO THE JURY | S31 |
-| scale | 04.4@The defence challenged | `DIAGRAM` Comparison (scale): RELEVANCE \| UNFAIR PREJUDICE |  |  |
-| d06-issue | 04.4@In March 2017 | `ARCHIVE` D06 p. 2, lit: “whether the district court abused its discretion in admitting into evidence clips from the 2010 film The Town”; “did not abuse its discretion in admitting the film clips into evidence” (the rest dimmed) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 2 | D06, S32 |
-| opinions | 04.4@One judge disagreed | `DIAGRAM` Comparison (none): MAJORITY OPINION \| CONCURRING OPINION |  | S32 |
-| d06-outcome | 04.5@The convictions | `ARCHIVE` D06 p. 2, lit: “Monsalvatge”; “Byam”; “Dunkley” (the rest dimmed) |  | D06, S33 |
-| book | 13:50 | `ILLUS` Illustration: book-to-screen | ILLUSTRATION |  |
+| card | 10:50 (10:50.0) | `TITLE` Chapter card, streetgrid motif | CHAPTER IV / The Town / Hollywood in Court / QUEENS, NEW YORK / 2010–2017 |  |
+| marquee | 04.1@In September 2010 (10:59.0) | `ILLUS` Illustration: marquee | THE TOWN / SEPTEMBER 2010 / ILLUSTRATION | S27 |
+| projector | 04.1@Set in Boston (11:04.3) | `ARCHIVE` P14, full, slow push | ARCHIVE PHOTO · THROUGH A PROJECTION BOOTH WINDOW · 1958 | P14 |
+| d06-heading | 04.1@Seven years later (11:10.4) | `ARCHIVE` D06 p. 1, lit: “United States Court of Appeals”; “March 8, 2017” (the rest dimmed) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 1 | D06, S32 |
+| queens | 04.2@The criminal investigation (11:34.0) | `ARCHIVE` P13, full, slow push | LOCATION · QUEENS, NEW YORK · ROOSEVELT AVENUE STATION — NOT THE SCENE | P13 |
+| robberies | 04.2@The first occurred (11:40.9) | `DIAGRAM` Timeline: FEB 2010 First robbery → FEB 2012 Second robbery |  | S28 |
+| release | 04.2@And there was (11:55.3) | `DIAGRAM` Timeline: FEB 2010 First robbery → SEP 2010 Film released → FEB 2012 Second robbery |  | S28, S29 |
+| d06-clips | 04.3@During the 2013 (12:20.0) | `ARCHIVE` D06 p. 5, lit: “played three of four The Town movie clips admitted by the district court (lasting a total of one minute and seven seconds)” (the rest dimmed) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 5 | D06, Q3, S30, S31 |
+| frames | 04.3@Four excerpts (12:28.5) | `DIAGRAM` Film frames, 3 of 4 lit |  | S31 |
+| runtime | 04.3@The film was not (12:37.7) | `TITLE` Type, number layout | 01:07 / TOTAL FOOTAGE SHOWN TO THE JURY | S31 |
+| scale | 04.4@The defence challenged (12:54.0) | `DIAGRAM` Comparison (scale): RELEVANCE \| UNFAIR PREJUDICE |  |  |
+| d06-issue | 04.4@In March 2017 (13:05.8) | `ARCHIVE` D06 p. 2, lit: “whether the district court abused its discretion in admitting into evidence clips from the 2010 film The Town”; “did not abuse its discretion in admitting the film clips into evidence” (the rest dimmed) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 2 | D06, S32 |
+| opinions | 04.4@One judge disagreed (13:15.5) | `DIAGRAM` Comparison (none): MAJORITY OPINION \| CONCURRING OPINION |  | S32 |
+| d06-outcome | 04.5@The convictions (13:33.0) | `ARCHIVE` D06 p. 2, lit: “Monsalvatge”; “Byam”; “Dunkley” (the rest dimmed) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 2 | D06, S33 |
+| book | 13:50 (13:50.0) | `ILLUS` Illustration: book-to-screen | ILLUSTRATION |  |
 
 ---
 
@@ -234,22 +232,22 @@ A work of fiction may be disturbing, provocative or controversial. But the legal
 
 | Shot | Starts | Picture | On screen | Sources |
 |---|---|---|---|---|
-| card | 14:00 | `TITLE` Chapter card, columns motif | CHAPTER V / Natural Born Killers / Who Is Responsible? / LOUISIANA / 1995–2002 |  |
-| static | 05.1@In 1994 | `ARCHIVE` V02 in a tv3 frame |  | V02 |
-| film-info | 05.1@Its exaggerated | `TITLE` Type, screen layout | NATURAL BORN KILLERS / 1994 / Oliver Stone | S34 |
-| layers | 05.1@The following year | `TITLE` Type, layers layout | MEDIA / VIOLENCE / RESPONSIBILITY |  |
-| map | 05.2@In March 1995 | `MAP` Map: the lower 48 zoom to Louisiana, pin on Ponchatoula | PONCHATOULA, LOUISIANA | G1 |
-| ponchatoula | 05.2@She suffered | `ARCHIVE` P06, vertical, slow push | LOCATION · PONCHATOULA, LOUISIANA · JULY 2013 — NOT THE SCENE | P06 |
-| names | 05.2@The incident involved | `TITLE` Type, memorial-pair layout | Patsy Byers / William Savage | S35, S36 |
-| creek | 15:18 | `ARCHIVE` P07, full, slow push | LANDSCAPE · PONCHATOULA CREEK · MARCH 2016 — NOT A CRIME LOCATION | P07 |
-| d07-text | 05.3@Byers's lawsuit | `ARCHIVE` Court text typeset on paper: “pick at build: the allegation that the film inspired the crimes” | COURT RECORD · BYERS v. EDMONDSON · LA. COURT OF APPEAL · 1998 | D07, S37 |
-| timeline-98 | 05.3@In 1998 | `DIAGRAM` Timeline: 1995 Criminal incident → 1998 Civil appeal decided |  | S35, S38 |
-| not-liable | 05.3@That ruling did not | `DIAGRAM` Comparison (right-unlit): CLAIM ALLOWED TO PROCEED \| LIABILITY ESTABLISHED |  | S38 |
-| expression | 05.4@The litigation | `TITLE` Type, title layout | Freedom of Expression |  |
-| d08 | 05.4@In 2002 | `ARCHIVE` Court text typeset on paper: “Based on our viewing of the film, we conclude that nothing in it constitutes incitement.” | COURT RECORD · BYERS v. EDMONDSON · LA. COURT OF APPEAL · 2002 | D08, Q4, S39 |
-| timeline-02 | 05.4@The result demonstrated | `DIAGRAM` Timeline: 1995 Criminal incident → 1998 Claim allowed to proceed → 2002 Claims against filmmakers dismissed |  | S39 |
-| balance | 05.5@A work of fiction | `DIAGRAM` Comparison (balance): EXPRESSION \| RESPONSIBILITY |  |  |
-| folders | 17:00 | `DIAGRAM` Case folders: STATE v. ADAMCIK, CONLEY v. STATE, PEOPLE v. HENNING, UNITED STATES v. MONSALVATGE, BYERS v. EDMONDSON |  |  |
+| card | 14:00 (14:00.0) | `TITLE` Chapter card, columns motif | CHAPTER V / Natural Born Killers / Who Is Responsible? / LOUISIANA / 1995–2002 |  |
+| static | 05.1@In 1994 (14:09.0) | `ARCHIVE` V02G in a tv3 frame | ILLUSTRATION · TELEVISION STATIC | V02G |
+| film-info | 05.1@Its exaggerated (14:20.7) | `TITLE` Type, screen layout | NATURAL BORN KILLERS / 1994 / Oliver Stone | S34 |
+| layers | 05.1@The following year (14:27.8) | `TITLE` Type, layers layout | MEDIA / VIOLENCE / RESPONSIBILITY |  |
+| map | 05.2@In March 1995 (14:44.0) | `MAP` Map: the lower 48 zoom to Louisiana, pin on Ponchatoula | PONCHATOULA, LOUISIANA | G1 |
+| ponchatoula | 05.2@She suffered (14:53.8) | `ARCHIVE` P06, vertical, slow push | LOCATION · PONCHATOULA, LOUISIANA · JULY 2013 — NOT THE SCENE | P06 |
+| names | 05.2@The incident involved (14:56.8) | `TITLE` Type, memorial-pair layout | Patsy Byers / William Savage | S35, S36 |
+| creek | 15:18 (15:18.0) | `ARCHIVE` P07, full, slow push | LANDSCAPE · PONCHATOULA CREEK · MARCH 2016 — NOT A CRIME LOCATION | P07 |
+| d07-text | 05.3@Byers's lawsuit (15:30.7) | `ARCHIVE` Court text typeset on paper: “The new allegations asserted that Edmondson and Darrus “went upon a crime spree culminating in the shooting and permanent injury to Patsy Ann Byers as a result of seeing and becoming inspired by the movie ‘Natural Born Killers’ produced, directed and distributed by the Hollywood defendants.”” | COURT RECORD · BYERS v. EDMONDSON · LA. COURT OF APPEAL · 1998 | D07, S37, Q6 |
+| timeline-98 | 05.3@In 1998 (15:43.3) | `DIAGRAM` Timeline: 1995 Criminal incident → 1998 Civil appeal decided |  | S35, S38 |
+| not-liable | 05.3@That ruling did not (15:50.6) | `DIAGRAM` Comparison (right-unlit): CLAIM ALLOWED TO PROCEED \| LIABILITY ESTABLISHED |  | S38 |
+| expression | 05.4@The litigation (16:04.0) | `TITLE` Type, title layout | Freedom of Expression |  |
+| d08 | 05.4@In 2002 (16:15.9) | `ARCHIVE` Court text typeset on paper: “Based on our viewing of the film, we conclude that nothing in it constitutes incitement.” | COURT RECORD · BYERS v. EDMONDSON · LA. COURT OF APPEAL · 2002 | D08, Q4, S39 |
+| timeline-02 | 05.4@The result demonstrated (16:32.2) | `DIAGRAM` Timeline: 1995 Criminal incident → 1998 Claim allowed to proceed → 2002 Claims against filmmakers dismissed |  | S39 |
+| balance | 05.5@A work of fiction (16:43.0) | `DIAGRAM` Comparison (balance): EXPRESSION \| RESPONSIBILITY |  |  |
+| folders | 17:00 (17:00.0) | `DIAGRAM` Case folders: STATE v. ADAMCIK, CONLEY v. STATE, PEOPLE v. HENNING, UNITED STATES v. MONSALVATGE, BYERS v. EDMONDSON |  |  |
 
 ---
 
@@ -270,12 +268,12 @@ Fiction allows us to explore the darkest aspects of human nature from a position
 
 | Shot | Starts | Picture | On screen | Sources |
 |---|---|---|---|---|
-| evidence | 17:10 | `TEXT` fragments | EVIDENCE | D01, D03, D05, D06, D08 |
-| matrix | 06.1@Five cases | `DIAGRAM` Table: SCREAM: Recorded references; DEXTER: Witness testimony; GTA: Defendant's legal argument; THE TOWN: Evidence admitted at trial; NATURAL BORN KILLERS: Disputed civil allegations |  |  |
-| apa | 06.2@In 2020 | `TITLE` Type, quote layout | AMERICAN PSYCHOLOGICAL ASSOCIATION / 2020 / “Attributing violence to violent video gaming is not scientifically sound.” / APA, RESOLUTION ON VIOLENT VIDEO GAMES, FEBRUARY 2020 REVISION | R01, S40, Q5 |
-| no-arrows | 06.2@Research into aggression | `DIAGRAM` Panels: EXPOSURE · AGGRESSION · CRIMINAL VIOLENCE |  | S40 |
-| not-causation | 06.2@Individual circumstances | `TITLE` Type, title layout | Influence is not the same as causation |  |
-| screen-off | 06.3@Fiction allows | `ILLUS` Illustration: cinema | ILLUSTRATION |  |
-| remembrance | 18:35 | `TITLE` Type, credits layout | In remembrance of Cassie Jo Stoddart, Conner Conley and William Savage, / and in recognition of Patsy Byers and everyone affected by these crimes. |  |
-| sources | 18:43 | `TITLE` Type, credits layout | RESEARCH SOURCES / Idaho, Indiana, California, federal and Louisiana courts |  |
-| credits | 18:51 | `TITLE` Type, credits layout | Narration: ElevenLabs voice Ryan · Photographs and footage: Wikimedia Commons contributors (licenses in the description) · Map data: Natural Earth / Full credits and sources in the description / SILOTT |  |
+| evidence | 17:10 (17:10.0) | `TEXT` fragments | EVIDENCE | D01, D03, D05, D06, D08 |
+| matrix | 06.1@Five cases (17:19.3) | `DIAGRAM` Table: SCREAM: Recorded references; DEXTER: Witness testimony; GTA: Defendant's legal argument; THE TOWN: Evidence admitted at trial; NATURAL BORN KILLERS: Disputed civil allegations |  |  |
+| apa | 06.2@In 2020 (17:50.0) | `TITLE` Type, quote layout | AMERICAN PSYCHOLOGICAL ASSOCIATION / 2020 / “Attributing violence to violent video gaming is not scientifically sound …” / APA, RESOLUTION ON VIOLENT VIDEO GAMES, FEBRUARY 2020 REVISION | R01, S40, Q5 |
+| no-arrows | 06.2@Research into aggression (18:02.2) | `DIAGRAM` Panels: EXPOSURE · AGGRESSION · CRIMINAL VIOLENCE |  | S40 |
+| not-causation | 06.2@Individual circumstances (18:08.9) | `TITLE` Type, title layout | Influence is not the same as causation |  |
+| screen-off | 06.3@Fiction allows (18:19.5) | `ILLUS` Illustration: cinema | ILLUSTRATION |  |
+| remembrance | 18:35 (18:35.0) | `TITLE` Type, credits layout | In remembrance of Cassie Jo Stoddart, Conner Conley and William Savage, / and in recognition of Patsy Byers and everyone affected by these crimes. |  |
+| sources | 18:43 (18:43.0) | `TITLE` Type, credits layout | RESEARCH SOURCES / Idaho, Indiana, California, federal and Louisiana courts |  |
+| credits | 18:51 (18:51.0) | `TITLE` Type, credits layout | Narration: ElevenLabs voice Ryan · Photographs: Library of Congress (Carol M. Highsmith Archive; U.S. News & World Report Collection) · Indiana Landmarks, Kidfly182, Polka Dots and Pastries, Robert Bruce Ferguson, T71024 (Wikimedia Commons) · Map data: Natural Earth / Music (CC BY 3.0, via Jamendo): Smiling Cynic · KonstantinPazuzuStudio · Lifeless · Jesse Keller · zero-project / Full credits and sources in the description / SILOTT |  |

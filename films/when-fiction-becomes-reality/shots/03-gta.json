@@ -9,7 +9,6 @@
   "03.4",
   "03.5"
  ],
- "pending": "D05: People v. Henning not yet obtained; narration and D05 shots wait for it",
  "shots": [
   {
    "id": "card",
@@ -61,8 +60,7 @@
    },
    "src": [
     "S43"
-   ],
-   "pending": "D05"
+   ]
   },
   {
    "id": "map",
@@ -98,14 +96,15 @@
     "src": "D05",
     "page": 1,
     "light": [
+     "JAISEN LEE HENNING,",
      "C060371"
     ],
-    "mode": "highlight"
+    "mode": "highlight",
+    "tag": "COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 1"
    },
    "src": [
     "D05"
-   ],
-   "pending": "D05"
+   ]
   },
   {
    "id": "offences",
@@ -127,8 +126,7 @@
    "src": [
     "S22",
     "S24"
-   ],
-   "pending": "D05"
+   ]
   },
   {
    "id": "d05-room",
@@ -136,13 +134,13 @@
    "tpl": "doc",
    "p": {
     "src": "D05",
-    "page": 1,
-    "mode": "reading"
+    "page": 3,
+    "mode": "reading",
+    "tag": "COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 3"
    },
    "src": [
     "D05"
-   ],
-   "pending": "D05"
+   ]
   },
   {
    "id": "d05-game",
@@ -150,16 +148,17 @@
    "tpl": "doc",
    "p": {
     "src": "D05",
+    "page": 2,
     "mode": "isolate",
     "light": [
-     "Grand Theft Auto"
-    ]
+     "he committed his crimes while believing he was merely following the goals of the video game he had been playing"
+    ],
+    "tag": "COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 2"
    },
    "src": [
     "D05",
     "S25"
-   ],
-   "pending": "D05"
+   ]
   },
   {
    "id": "questions",
@@ -180,15 +179,16 @@
     "src": "D05",
     "page": 1,
     "light": [
-     "2009"
+     "IN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA",
+     "Filed 10/14/09"
     ],
-    "mode": "highlight"
+    "mode": "highlight",
+    "tag": "COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 1"
    },
    "src": [
     "D05",
     "S26"
-   ],
-   "pending": "D05"
+   ]
   },
   {
    "id": "errors",
@@ -201,8 +201,7 @@
    },
    "src": [
     "S26"
-   ],
-   "pending": "D05"
+   ]
   },
   {
    "id": "d05-affirmed",
@@ -210,16 +209,17 @@
    "tpl": "doc",
    "p": {
     "src": "D05",
+    "page": 3,
     "mode": "highlight",
     "light": [
-     "affirmed"
-    ]
+     "We shall therefore affirm the judgment."
+    ],
+    "tag": "COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 3"
    },
    "src": [
     "D05",
     "S26"
-   ],
-   "pending": "D05"
+   ]
   },
   {
    "id": "city-soft",
@@ -242,5 +242,28 @@
    }
   }
  ],
- "chapter": "03-gta"
+ "chapter": "03-gta",
+ "music": [
+  {
+   "src": "M04",
+   "at": "07:40",
+   "in": 110
+  },
+  {
+   "src": "M02",
+   "at": "08:58",
+   "in": 30
+  },
+  {
+   "src": "M01",
+   "at": "03.5@The court record-1",
+   "in": 180
+  }
+ ],
+ "sfx": [
+  {
+   "type": "impact",
+   "at": "07:41.2"
+  }
+ ]
 }

@@ -1,0 +1,67 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Oswald'; font-weight: 300 700; src: url('assets/fonts/Oswald-300-700.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('assets/fonts/IBMPlexMono-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400 700; src: url('assets/fonts/Inter-400-700.woff2') format('woff2'); }
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 40% 45%, #1a1714 0%, #0e0e0e 55%, #08090a 100%); overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
+.lbl .k { font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; }
+.lbl .t { font: 500 42px/1.1 'Oswald', sans-serif; letter-spacing: .06em; color: #ece6da; text-transform: uppercase; margin-top: 10px; }
+.lbl .d { font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; margin-top: 10px; }
+.lbl.big .t { font-size: 84px; font-weight: 600; letter-spacing: .02em; line-height: 1; margin-top: 14px; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+.top.photo { height: 420px; background: linear-gradient(180deg, rgba(8,9,10,.86) 0, rgba(8,9,10,.6) 210px, rgba(8,9,10,0) 100%); }
+.top.deep { height: 430px; background: linear-gradient(180deg, rgba(8,9,10,.94) 0, rgba(8,9,10,.78) 190px, rgba(8,9,10,0) 100%); }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6) 75%); }
+.cred { position: absolute; right: 96px; bottom: 26px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .12em;
+        color: rgba(236,230,218,.5); text-align: right; white-space: nowrap; text-transform: uppercase; }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.cond { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+.sans { font-family: 'Inter', sans-serif; }
+
+.nobg { background: none; }
+
+#d03-identify-w { background: radial-gradient(ellipse 60% 55% at 50% 50%, #2a2520 0%, #141312 55%, #08090a 100%); }
+#d03-identify-stage { position: absolute; inset: 0; transform: perspective(2600px) rotateX(7deg) rotateZ(-1.6deg); transform-origin: 960px 520px; }
+#d03-identify-cam { position: absolute; left: 0; top: 0; width: 2700.0px; height: 3494.1px; overflow: hidden;
+  transform-origin: 0 0; box-shadow: 0 50px 110px rgba(0,0,0,.75), 0 4px 12px rgba(0,0,0,.5); }
+#d03-identify-tint { position: absolute; inset: 0; background: #f1e8d6; mix-blend-mode: multiply; }
+.d03-identify-hl { background: rgba(240,184,40,.58); mix-blend-mode: multiply; border-radius: 4px; transform-origin: 0 50%; }
+#d03-identify-sweep { position: absolute; top: 0; left: -2700.0px; width: 5400.0px; height: 100%;
+  background: linear-gradient(90deg, rgba(11,10,9,0) 0%, rgba(11,10,9,0) 44%, rgba(11,10,9,.9) 56%, rgba(11,10,9,.9) 100%); }
+#d03-identify-lamp { position: absolute; inset: 0; background: radial-gradient(ellipse 52% 36% at 50% 48.1%,
+  rgba(255,214,160,.06) 0%, rgba(10,8,6,.22) 48%, rgba(6,6,6,.84) 100%); }
+  </style>
+  <div id="root" data-composition-id="d03-identify" data-width="1920" data-height="1080">
+    <div id="d03-identify-w" class="w" data-layout-allow-overflow>
+
+      <div id="d03-identify-stage" data-layout-allow-overflow>
+        <div id="d03-identify-cam" data-layout-allow-overflow>
+          <img id="d03-identify-pg" src="assets/pages/D03-p14-318-iso8091.png" class="abs" style="left:0;top:0;width:100%;height:100%" alt="">
+          <div id="d03-identify-tint"></div>
+          
+          <div id="d03-identify-m0-0" class="abs d03-identify-hl" style="left:1010.1px;top:395.9px;width:815.9px;height:86.0px"></div>
+        </div>
+      </div>
+      <div id="d03-identify-lamp"></div>
+      <div class="top deep"></div>
+      <div id="d03-identify-lbl" class="lbl"><div class="k">COURT RECORD</div><div class="t">CONLEY v. STATE</div><div class="d">INDIANA COURT OF APPEALS · 2021 · P. 14</div></div>
+      <div class="band"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 5.71;
+      tl.fromTo('#d03-identify-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
+      tl.fromTo('#d03-identify-lbl > div', {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out', stagger: .15}, 0.4);
+      tl.fromTo('#d03-identify-cam', {x: -387.1, y: 103.1, scale: 0.9500}, {x: -458.0, y: 81.1, scale: 1.0000, duration: 5.71, ease: 'sine.inOut'}, 0);
+      tl.fromTo('#d03-identify-m0-0', {scaleX: 0}, {scaleX: 1, duration: 0.61, ease: 'power2.inOut'}, 0.60);
+      window.__timelines["d03-identify"] = tl;
+    })();
+  </script>
+</template>

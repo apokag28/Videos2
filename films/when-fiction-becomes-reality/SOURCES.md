@@ -16,7 +16,7 @@ editorial headnotes are not. Files are in `research/` (fetched by `tools/fetch_a
 | D02 | State v. Draper | Idaho Supreme Court, 2011 Opinion No. 98, filed September 13, 2011, Docket 34667 | court PDF via cases.justia.com, 37 pp. | read |
 | D03 | Andrew Conley v. State | Court of Appeals of Indiana, February 23, 2021, No. 19A-PC-3085 | court PDF via cases.justia.com, 57 pp. | read |
 | D04 | Andrew Conley v. State | Indiana Supreme Court, decided March 23, 2022, No. 21S-PC-256 | court PDF via cases.justia.com, 17 pp. | read |
-| D05 | People v. Henning | California Court of Appeal, 3rd Dist., October 14, 2009, C060371 | **not obtained**: the site refuses automated downloads. Needs a copy from you | missing |
+| D05 | People v. Henning | California Court of Appeal, 3rd Dist., filed October 14, 2009, C060371, certified for publication | copy supplied by the producer 2026-12-06: `research/D05-people-v-henning-2009.pdf` (28 pp.) | verified |
 | D06 | United States v. Monsalvatge | US Court of Appeals, 2nd Cir., decided March 8, 2017, Nos. 14-1113 etc. | court PDF via cases.justia.com, 54 pp. | read |
 | D07 | Byers v. Edmondson | Louisiana Court of Appeal, 1st Cir., May 15, 1998, No. 97 CA 0831, 712 So. 2d 681 | text from Harvard Caselaw Access Project (static.case.law), OCR | read |
 | D08 | Byers v. Edmondson | Louisiana Court of Appeal, 1st Cir., June 5, 2002, No. 2001 CA 1184, 826 So. 2d 551; writ denied, La. Supreme Court, October 4, 2002, No. 2002-C-1811 | text from Harvard Caselaw Access Project, OCR | read |
@@ -51,12 +51,12 @@ The OCR misreads a few words (e.g. "Ponehatoula", "Natural Bom Killers"); quote 
 | S18 | In 2021 the Court of Appeals ordered a new sentencing hearing for ineffective assistance of counsel | D03 p. 56: "affirm in part, reverse in part, and remand with instructions to conduct a new sentencing hearing" | verified |
 | S19 | In March 2022 the Indiana Supreme Court rejected the claim and upheld the denial of post-conviction relief | D04 p. 1: decided March 23, 2022; "We hold Conley did not receive ineffective assistance of counsel and affirm the post-conviction court" | verified |
 | S20 | *Grand Theft Auto* changed how millions of players experienced fictional cities | editorial framing, no figure given | verified as framing |
-| S21 | Jaisen Lee Henning argued his experience of playing *GTA* was relevant to his mental state | D05 | **to check: D05 missing** |
-| S22 | In July 2007 he attempted to rob a business in Rocklin, California, and was apprehended | D05 | **to check: D05 missing** |
-| S23 | The record describes extended gaming, serious substance use and hallucinations | D05 | **to check: D05 missing** |
-| S24 | Convicted of attempted robbery and several related offences | D05 | **to check: D05 missing** |
-| S25 | He maintained he believed he was following the game's objectives | D05 | **to check: D05 missing** |
-| S26 | In October 2009 the Court of Appeal found errors in how the insanity plea was handled, held them not reversible, and affirmed | D05 | **to check: D05 missing** |
+| S21 | Jaisen Lee Henning argued his experience of playing *GTA* was relevant to his mental state | D05 p. 2 (“believing he was merely following the goals of the video game”) | verified |
+| S22 | In July 2007 he attempted to rob a business in Rocklin, California, and was apprehended | D05 pp. 3–5 (July 7, 2007, Rocklin Days Inn; apprehended after a police chase) | verified |
+| S23 | The record describes extended gaming, serious substance use and hallucinations | D05 p. 3 (10-hour session of *GTA: San Andreas*; awake about a week on methamphetamine; hallucinating) | verified |
+| S24 | Convicted of attempted robbery and several related offences | D05 p. 2 (burglary, attempted robbery, assault with a firearm, evading a police officer, possession of a sawed-off shotgun) | verified |
+| S25 | He maintained he believed he was following the game's objectives | D05 p. 2 | verified |
+| S26 | In October 2009 the Court of Appeal found errors in how the insanity plea was handled, held them not reversible, and affirmed | D05 pp. 1–3, 6 (filed 10/14/09; errors harmless given “abundant, uncontradicted evidence” of no factual basis for insanity; judgment affirmed). Four defence-obtained evaluations found no basis: pp. 6, 18–19 | verified |
 | S27 | *The Town* (Ben Affleck) reached cinemas in September 2010; set in Boston | D06 p. 13, fn. 13: "released on September 17, 2010" | verified (director and setting: common knowledge; add W1 if wanted) |
 | S28 | Two robberies of check-cashing businesses in Queens: February 2010, and almost two years later | D06 pp. 2–4: Pay-O-Matic check-cashing stores in Queens, February 24, 2010, and February 14, 2012, "almost two years later" | verified |
 | S29 | *The Town* was released between the two robberies | D06 (September 17, 2010, between the two dates) | verified |
@@ -73,7 +73,7 @@ The OCR misreads a few words (e.g. "Ponehatoula", "Natural Bom Killers"); quote 
 | S40 | In 2020 the APA reaffirmed there was insufficient scientific evidence of a causal link between violent video games and violent behaviour | R01 p. 1: "Attributing violence to violent video gaming is not scientifically sound and draws attention away from other factors"; p. 2: "Insufficient research has examined whether violent video game use causes lethal violence." The same resolution calls the link between violent games and *aggression* "one of the most studied and best established", which the narration's next sentence (aggression research is not proof of serious criminal violence) reflects fairly | verified as a fair summary. Keep "reaffirmed" (a revision that kept the position); the "entertainment" sentence is the film's own framing |
 | S41 | Spans: *Scream* → Idaho "ten years later"; *Dexter* → Indiana "three years after its premiere"; *The Town* → appeal "seven years later"; NBK → crime "the following year" | 1996 → 2006; 2006 → 2009; 2010 → 2017; 1994 → 1995 | verified |
 | S42 | On screen (03:35): "2007 convictions" for Draper and Adamcik | D01: Adamcik convicted June 8, 2007. Draper's conviction date is not in D02 | **needs source for Draper**, or label the card "2007: Adamcik convicted" |
-| S43 | On screen (08:13): GRAND THEFT AUTO: SAN ANDREAS / RELEASED 2004 | W1 for 2004; D05 for the edition | **to check: D05 missing** |
+| S43 | On screen (08:13): GRAND THEFT AUTO: SAN ANDREAS / RELEASED 2004 | W1 for 2004; D05 p. 3 for the edition | verified |
 | S44 | On screen (06:44): Conley timeline cards 2010, 2012, 2021, 2022 | S16–S19 | verified |
 
 ## Quotes
@@ -87,7 +87,8 @@ and mask violent detail that the story does not need.
 | Q2 | Indiana Court of Appeals | "Conley likes crime shows, like Dexter and CSI, and that Conley 'wanted to be just like [Dexter].'" | D03 p. 14 | verified |
 | Q3 | Second Circuit | "played three of four The Town movie clips admitted by the district court (lasting a total of one minute and seven seconds)" | D06 p. 5 | verified |
 | Q4 | Louisiana Court of Appeal | "Based on our viewing of the film, we conclude that nothing in it constitutes incitement." | D08 | verified |
-| Q5 | American Psychological Association, Resolution on Violent Video Games (2020) | "Attributing violence to violent video gaming is not scientifically sound" | R01 p. 1 | verified; on screen as typed text with the source line, not an image of APA's page (APA's copyright: a short quotation, fair use is the producer's call) |
+| Q5 | American Psychological Association, Resolution on Violent Video Games (2020) | "Attributing violence to violent video gaming is not scientifically sound" | R01 p. 1 | verified; the sentence continues ("and draws attention away from other factors"), so the screen ends it with an ellipsis; on screen as typed text with the source line, not an image of APA's page (APA's copyright: a short quotation, fair use is the producer's call) |
+| Q6 | Louisiana Court of Appeal, quoting Byers's amended petition | "The new allegations asserted that Edmondson and Darrus “went upon a crime spree culminating in the shooting and permanent injury to Patsy Ann Byers as a result of seeing and becoming inspired by the movie ‘Natural Born Killers’ produced, directed and distributed by the Hollywood defendants.”" | D07 (Caselaw Access Project text; the OCR page mark before "permanent" removed) | verified; whole sentence, typeset as court text (Chapter V) |
 
 ## Numbers and data
 
@@ -106,7 +107,7 @@ them, show no portraits, and say nothing about them beyond the record.
 
 - 2026-12-05: register built from the production script (v1).
 - 2026-12-05: fact check against D01–D04 and D06–D08. No narration change needed. "Darrus" kept (the court
-  record's spelling). Open: D05 (Chapter III, 5 blocks), Draper's conviction year (on-screen card).
+  record's spelling). Open: Draper's conviction year (on-screen card).
 - 2026-12-05: R01 checked against the APA resolution (2020 revision) supplied by the user. Block 06.2 is a fair
   summary; no change. Q5 added for the on-screen quotation.
 - 2026-12-05: Q1 completed: the sentence ends "real life terms." on the next printed line of D01 p. 6.

@@ -20,14 +20,21 @@
   {
    "id": "projector",
    "at": "00:03",
-   "tpl": "footage",
+   "tpl": "photo",
    "p": {
-    "src": "V01",
-    "frame": "full",
-    "grade": "desaturate"
+    "src": "P14",
+    "fit": "full",
+    "crop": [
+     0.49,
+     0.1,
+     0.975,
+     0.505
+    ],
+    "push": 0.06,
+    "label": "ARCHIVE PHOTO · A PROJECTION BOOTH · 1958"
    },
    "src": [
-    "V01"
+    "P14"
    ]
   },
   {
@@ -35,11 +42,12 @@
    "at": "00:07",
    "tpl": "footage",
    "p": {
-    "src": "V02",
-    "frame": "tv"
+    "src": "V02G",
+    "frame": "tv",
+    "label": "ILLUSTRATION · TELEVISION STATIC"
    },
    "src": [
-    "V02"
+    "V02G"
    ]
   },
   {
@@ -102,7 +110,8 @@
       "D06",
       1
      ]
-    ]
+    ],
+    "tag": "COURT RECORDS · IDAHO, INDIANA, 2ND CIRCUIT · 2012–2021"
    },
    "src": [
     "D01",
@@ -145,8 +154,7 @@
    "src": [
     "D05",
     "S21"
-   ],
-   "pending": "D05"
+   ]
   },
   {
    "id": "d06-town",
@@ -196,5 +204,24 @@
    }
   }
  ],
- "chapter": "00-prologue"
+ "chapter": "00-prologue",
+ "music": [
+  {
+   "src": "M04",
+   "at": "00:03",
+   "in": 40,
+   "fade_in": 3
+  },
+  {
+   "src": "M06",
+   "at": "00.3@But when a crime-3",
+   "fade_out": 2.5
+  }
+ ],
+ "sfx": [
+  {
+   "type": "impact",
+   "at": "01:12.2"
+  }
+ ]
 }

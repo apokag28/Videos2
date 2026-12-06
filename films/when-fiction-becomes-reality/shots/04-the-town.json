@@ -42,15 +42,21 @@
   {
    "id": "projector",
    "at": "04.1@Set in Boston",
-   "tpl": "footage",
+   "tpl": "photo",
    "p": {
-    "src": "V01",
-    "frame": "full",
-    "grade": "desaturate",
-    "end": "beam-to-line"
+    "src": "P14",
+    "fit": "full",
+    "crop": [
+     0.04,
+     0.17,
+     0.4,
+     0.48
+    ],
+    "push": 0.05,
+    "label": "ARCHIVE PHOTO · THROUGH A PROJECTION BOOTH WINDOW · 1958"
    },
    "src": [
-    "V01"
+    "P14"
    ]
   },
   {
@@ -251,7 +257,8 @@
      "Monsalvatge",
      "Byam",
      "Dunkley"
-    ]
+    ],
+    "tag": "COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 2"
    },
    "src": [
     "D06",
@@ -269,5 +276,28 @@
    }
   }
  ],
- "chapter": "04-the-town"
+ "chapter": "04-the-town",
+ "music": [
+  {
+   "src": "M02",
+   "at": "10:50",
+   "in": 120
+  },
+  {
+   "src": "M04",
+   "at": "04.2@The criminal investigation-1",
+   "in": 160
+  },
+  {
+   "src": "M03",
+   "at": "04.5@The convictions-1",
+   "in": 150
+  }
+ ],
+ "sfx": [
+  {
+   "type": "impact",
+   "at": "10:51.2"
+  }
+ ]
 }
