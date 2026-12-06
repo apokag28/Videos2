@@ -15,14 +15,15 @@
 .serif { font-family: 'Playfair Display', serif; }
 
 .nobg { background: none; }
-
+#pocatello-ph { position: absolute; left: 0.0px; top: -87.0px; width: 1920.0px; height: 1254.0px;
+   }
   </style>
   <div id="root" data-composition-id="pocatello" data-width="1920" data-height="1080">
     <div id="pocatello-w" class="w" data-layout-allow-overflow>
-
-      <div id="pocatello-ph" class="abs mono" style="left:192px;top:470px;width:1536px;text-align:center;font-size:26px;color:rgba(228,224,215,.62)">
-        PENDING ASSET<br><span style="font-size:28px;color:rgba(228,224,215,.62)">P01: Wikimedia Commons download refused (HTTP 429); needs a manual download</span></div>
-      <div id="pocatello-lbl" class="lbl">LOCATION · POCATELLO, IDAHO · JANUARY 2009 — NOT THE SCENE</div>
+<img id="pocatello-ph" src="assets/media/P09-near-pocatello-2022.jpg" alt="">
+      <div class="band"></div>
+      <div id="pocatello-lbl" class="lbl">LOCATION · NEAR POCATELLO, IDAHO · 2022 — NOT THE SCENE</div>
+      <div id="pocatello-cr" class="cred" data-layout-ignore>PHOTO: CAROL M. HIGHSMITH · NO KNOWN RESTRICTIONS · LIBRARY OF CONGRESS</div>
     </div>
   </div>
   <script>
@@ -30,8 +31,9 @@
       const tl = gsap.timeline({ paused: true });
       const D = 9.51;
       tl.fromTo('#pocatello-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
-tl.fromTo('#pocatello-ph', {opacity: 0, y: 0}, {opacity: 1, y: 0, duration: 0.6, ease: 'power3.out'}, 0.2);
-      tl.fromTo('#pocatello-ph', {scale: 1}, {scale: 1.04, duration: D, ease: 'sine.inOut'}, 0);
+tl.fromTo('#pocatello-ph', {scale: 1}, {scale: 1.05, duration: D, ease: 'sine.inOut'}, 0);
+      tl.fromTo('#pocatello-lbl', {opacity: 0, y: 0}, {opacity: 1, y: 0, duration: 0.6, ease: 'power3.out'}, 0.6);
+      tl.fromTo('#pocatello-cr', {opacity: 0, y: 0}, {opacity: 1, y: 0, duration: 0.6, ease: 'power3.out'}, 0.8);
       window.__timelines["pocatello"] = tl;
     })();
   </script>

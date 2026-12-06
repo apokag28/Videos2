@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>A2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,500;1,700;1,900&family=Libre+Franklin:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Courier+Prime:wght@400;700&display=block">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+.abs { position: absolute; }
+.grain { position: absolute; inset: -50px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.1'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>"); opacity: .10; mix-blend-mode: overlay; pointer-events: none; }
+
+body { background: #08090a; color: #ece6da; font-family: 'IBM Plex Mono', monospace; }
+.sub { position: absolute; left: 0; right: 0; bottom: 74px; text-align: center; font: 600 46px/1.28 Inter, sans-serif;
+  color: #fff; text-shadow: 0 2px 3px rgba(0,0,0,.9), 0 0 24px rgba(0,0,0,.65); }
+.vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 46%, transparent 45%, rgba(0,0,0,.72) 100%); }
+.kick { font: 500 26px 'IBM Plex Mono'; letter-spacing: .28em; color: #e2a948; }
+.cred { position: absolute; right: 96px; bottom: 30px; font: 400 18px 'IBM Plex Mono'; letter-spacing: .12em; color: rgba(236,230,218,.55); }
+
+.desk { position: absolute; inset: 0; background: #0a0a0a; }
+.stage { position: absolute; inset: 0; perspective: 2600px; }
+.pg { position: absolute; left: -147px; top: -1559px; transform: rotateX(9deg) rotateZ(-2.5deg); transform-origin: 51.5% 75.4%;
+  box-shadow: 0 50px 90px rgba(0,0,0,.75); }
+.hl { position: absolute; background: rgba(240,184,40,.6); mix-blend-mode: multiply; border-radius: 4px;
+  transform: skewX(-8deg) scaleX(1.02) scaleY(1.3); }
+.light { position: absolute; inset: 0; background: radial-gradient(ellipse 52% 34% at 50% 50%, rgba(255,214,160,.05) 0%, rgba(10,8,6,.30) 45%, rgba(6,6,6,.88) 100%); }
+
+</style></head><body><div class="desk"></div><div class="stage"><div class="pg" style="width:2150px;height:2782px"><img src="img/D01-p6-masked.png" style="width:100%;height:100%;display:block"><div class="hl" style="left:49.88%;top:73.89%;width:38.38%;height:1.36%"></div><div class="hl" style="left:14.71%;top:75.63%;width:4.84%;height:1.36%"></div></div></div><div class="light"></div>
+<div class="abs" style="left:96px;top:72px">
+  <div class="kick">COURT RECORD</div>
+  <div style="font:500 30px Oswald;letter-spacing:.1em;margin-top:10px">STATE v. ADAMCIK &nbsp;·&nbsp; IDAHO SUPREME COURT &nbsp;·&nbsp; 2012</div>
+  <div style="font:400 22px 'IBM Plex Mono';letter-spacing:.16em;color:#948c80;margin-top:8px">TRANSCRIPT REPRODUCED IN THE OPINION · P. 6</div>
+</div>
+<div class="sub">contains an explicit reference to Scream.</div><div class="vig" style="opacity:.6"></div><div class="grain"></div></body></html>

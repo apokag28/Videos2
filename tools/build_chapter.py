@@ -239,6 +239,221 @@ def resolve_beats(p, cue, start):
     return p
 
 
+# ---------------------------------------------------------------- music bed and captions
+
+OPEN_LUFS, UNDER_DB, XF_MUSIC = -27.0, 17.0, 3.0  # music in holds; how far under the voice it sits; crossfade (s)
+
+
+def _decode(path, start, dur):
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", path,
+                          "-ac", "2", "-ar", str(RATE), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(pcm, dtype=np.float32).reshape(-1, 2).copy()
+
+
+def _lufs(x):
+    """Integrated loudness (BS.1770, gated) measured by ffmpeg's ebur128 filter."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-f", "f32le", "-ar", str(RATE), "-ac", "2", "-i", "-",
+                        "-af", "ebur128", "-f", "null", "-"], input=x.astype(np.float32).tobytes(), capture_output=True)
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr.decode())
+    return float(m[-1]) if m else -70.0
+
+
+def _impact(peak_db=-10.0):
+    """One low impact for a chapter card: a falling sine with a soft noise thump, about 2 s."""
+    n = int(2.2 * RATE)
+    t = np.arange(n) / RATE
+    f = 30 + 32 * np.exp(-t * 3.0)
+    tone = np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-t * 2.2)
+    noise = np.convolve(np.random.default_rng(3).normal(0, 1, n), np.ones(60) / 60, "same") * np.exp(-t * 14)
+    y = tone + 0.25 * noise
+    y *= np.minimum(1, t / 0.008)
+    y = y / np.max(np.abs(y)) * 10 ** (peak_db / 20)
+    return np.stack([y, y], 1).astype(np.float32)
+
+
+def mix_bed(film, spec, cue, vo, length, chdir, out_wav):
+    """Music for the chapter as one stereo WAV: each cue plays from its "in" point until the next cue (equal-power
+    crossfades), every track is matched to OPEN_LUFS, and under each narration block the bed is measured and
+    lowered to UNDER_DB below that block's voice (SPEC: 15-22 dB)."""
+    n = int(length * RATE)
+    bed = np.zeros((n, 2), np.float32)
+    cues = sorted(({**c, "_t": max(0.0, cue(c["at"]))} for c in spec.get("music", [])), key=lambda c: c["_t"])
+    for i, c in enumerate(cues):
+        t0 = c["_t"]
+        t1 = min(length, cues[i + 1]["_t"] + XF_MUSIC) if i + 1 < len(cues) else length
+        path = film.asset(c["src"])
+        if not path:
+            print(f"  music {c['src']} missing: skipped")
+            continue
+        x = _decode(path, c.get("in", 0.0), t1 - t0)
+        x *= 10 ** ((OPEN_LUFS + c.get("gain", 0.0) - _lufs(x)) / 20)
+        m = len(x)
+        ramp_in = int((c.get("fade_in", XF_MUSIC if i else 2.0)) * RATE)
+        ramp_out = int((XF_MUSIC if i + 1 < len(cues) else c.get("fade_out", 4.0)) * RATE)
+        g = np.ones(m, np.float32)
+        if ramp_in:
+            g[:min(ramp_in, m)] = np.sin(np.linspace(0, np.pi / 2, min(ramp_in, m)))
+        if ramp_out:
+            k = min(ramp_out, m)
+            g[m - k:] *= np.cos(np.linspace(0, np.pi / 2, k))
+        a = int(t0 * RATE)
+        bed[a:a + m] += (x * g[:, None])[:n - a]
+    # Duck under the narration: a control curve at 100 Hz, 0.8 s down and 2 s back up, then sample-accurate.
+    cr = 100
+    m = int(length * cr) + 1
+    duck = np.zeros(m)  # dB to take off, per control step
+    for v in vo.values():
+        if not v.get("words"):
+            continue
+        a = int(max(0.0, v["start"] + v["words"][0]["s"] - 0.6) * cr)
+        b = int(min(length, v["start"] + v["words"][-1]["e"] + 1.0) * cr)
+        voice = _lufs(np.repeat(_decode(os.path.join(chdir, v["src"]), 0, v["dur"])[:, :1], 2, 1))
+        music = _lufs(bed[a * RATE // cr:b * RATE // cr])
+        duck[a:b] = float(np.clip(music - (voice - UNDER_DB), 6.0, 30.0)) if music > -60 else 0.0
+    env = duck.copy()
+    for i in range(1, m):  # release: rises are instant here, falls take ~2 s
+        env[i] = max(duck[i], env[i - 1] - 12 / (2.0 * cr))
+    for i in range(m - 2, -1, -1):  # attack, run backwards: start dipping 0.8 s before the voice
+        env[i] = max(env[i], env[i + 1] - 12 / (0.8 * cr))
+    gain = 10 ** (-np.interp(np.arange(n) / RATE, np.arange(m) / cr, env) / 20)
+    bed *= gain[:, None].astype(np.float32)
+    for sfx in spec.get("sfx", []):  # effects sit on top of the duck
+        if sfx.get("type") == "impact":
+            y = _impact(sfx.get("peak_db", -10.0))
+            a = int(max(0.0, cue(sfx["at"])) * RATE)
+            bed[a:a + len(y)] += y[:n - a]
+    peak = np.max(np.abs(bed)) if n else 0
+    if peak > 0.89:
+        bed *= 0.89 / peak
+    with wave.open(out_wav, "wb") as f:
+        f.setnchannels(2)
+        f.setsampwidth(2)
+        f.setframerate(RATE)
+        f.writeframes((np.clip(bed, -1, 1) * 32767).astype(np.int16).tobytes())
+    return [(c["src"], round(c["_t"], 2)) for c in cues]
+
+
+def _srt_time(t):
+    ms = int(round(t * 1000))
+    return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+
+ABBREV = {"v.", "vs.", "u.s.", "mr.", "mrs.", "ms.", "dr.", "st.", "no.", "jr.", "sr.", "inc.", "co.", "ct.", "app."}
+WEAK_END = {"a", "an", "the", "of", "to", "in", "on", "at", "by", "for", "with", "and", "or", "but", "his", "her",
+            "their", "its", "was", "were", "is", "be", "that", "from", "as"}
+BREAK_BEFORE = {"and", "but", "or", "because", "that", "which", "who", "when", "while", "where", "after", "before",
+                "to", "in", "of", "with", "from", "for", "as", "if", "than", "although", "since", "until"}
+
+
+def _break_cost(words, j, gaps=None):
+    """How bad it is to break between words[j-1] and words[j] (lower is better). A pause the narrator took
+    there (gaps[j], seconds) marks a phrase boundary."""
+    prev = words[j - 1]
+    pause = min(2.0, 12 * max(0.0, gaps[j] - 0.04)) if gaps else 0.0
+    if re.search(r"[,;:\u2014\u2013]$", prev):
+        return 0.0
+    if re.sub(r"\W", "", prev.lower()) in WEAK_END:
+        return 9.0
+    if words[j].lower() in BREAK_BEFORE:
+        return 1.5 - pause / 2
+    cap = lambda w: w[:1].isupper() or w[:1].isdigit()  # noqa: E731
+    if cap(prev) and cap(words[j]):
+        return 8.0 - pause  # inside a name or title ("Idaho Supreme | Court")
+    if cap(prev) and j >= 2 and cap(words[j - 2]):
+        return 7.0 - pause  # a name and the word it qualifies ("Supreme Court | opinion")
+    return 4.0 - pause
+
+
+def _chunks(words, maxlen, target, gaps=None):
+    """Split words into pieces of at most maxlen characters, as even as possible, at good break points (DP)."""
+    n = len(words)
+    best = [(0.0, None)] + [(float("inf"), None)] * n
+    for j in range(1, n + 1):
+        for i in range(j - 1, -1, -1):
+            ln = len(" ".join(words[i:j]))
+            if ln > maxlen and j - i > 1:
+                break
+            cost = best[i][0] + ((ln - target) / 12) ** 2 + (_break_cost(words, j, gaps) * 2 if j < n else 0)
+            if cost < best[j][0]:
+                best[j] = (cost, i)
+    out, j = [], n
+    while j:
+        i = best[j][1]
+        out.append((i, j))
+        j = i
+    return out[::-1]
+
+
+def _two_lines(text, max_chars, gaps=None):
+    words = text.split()
+    if len(text) <= max_chars or len(words) < 2:
+        return [text]
+
+    def cost(j):
+        a, b = len(" ".join(words[:j])), len(" ".join(words[j:]))
+        return abs(a - b) / 4 + _break_cost(words, j, gaps) + (40 if max(a, b) > max_chars else 0)
+    j = min(range(1, len(words)), key=cost)
+    return [" ".join(words[:j]), " ".join(words[j:])]
+
+
+def captions(vo, offset=0.0, max_chars=42, max_dur=6.5):
+    """Caption cues from the narration: the script's own words (so names are spelled as in SOURCES.md), timed by
+    the take's word timings. One sentence per cue where it fits in two lines of max_chars; longer sentences are
+    split into even pieces at clause breaks. Cues stay on screen 1.2-6.5 s and never overlap."""
+    cues = []
+    for v in vo.values():
+        script = v["text"].split()
+        if v.get("words"):
+            heard = [norm_words(w["w"])[0] if norm_words(w["w"]) else "" for w in v["words"]]
+            snorm = [norm_words(w)[0] if norm_words(w) else "" for w in script]
+            sm = difflib.SequenceMatcher(a=snorm, b=heard, autojunk=False)
+            times = [None] * len(script)
+            for a0, b0, k in sm.get_matching_blocks():
+                for j in range(k):
+                    w = v["words"][b0 + j]
+                    times[a0 + j] = (w["s"], w["e"])
+        else:
+            times = [(i * 0.42, i * 0.42 + 0.38) for i in range(len(script))]
+        known = [i for i, t in enumerate(times) if t]
+        for i in range(len(script)):  # words the take changed: interpolate between their neighbours
+            if times[i] is None:
+                lo = max([k for k in known if k < i], default=None)
+                hi = min([k for k in known if k > i], default=None)
+                s0 = times[lo][1] if lo is not None else (times[hi][0] if hi is not None else 0)
+                s1 = times[hi][0] if hi is not None else s0 + 0.3
+                times[i] = (s0, max(s0 + 0.05, s1))
+        sentences, cur = [], []
+        for i, w in enumerate(script):
+            cur.append(i)
+            if re.search(r"[.?!][\"'\u201d\u2019)]?$", w) and w.lower() not in ABBREV and not re.match(r"^([A-Z]\.)+$", w):
+                sentences.append(cur)
+                cur = []
+        if cur:
+            sentences.append(cur)
+        for sent in sentences:
+            ws = [script[i] for i in sent]
+            text = " ".join(ws)
+            dur = times[sent[-1]][1] - times[sent[0]][0]
+            k = max(-(-len(text) // (2 * max_chars)), int(dur // max_dur) + 1)
+            gaps = [0.0] + [times[sent[q]][0] - times[sent[q - 1]][1] for q in range(1, len(sent))]
+            pieces = _chunks(ws, 2 * max_chars, len(text) / k, gaps) if k > 1 else [(0, len(ws))]
+            for i, j in pieces:
+                cues.append([v["start"] + times[sent[i]][0] + offset, v["start"] + times[sent[j - 1]][1] + offset,
+                             " ".join(ws[i:j]), gaps[i:j]])
+    cues.sort(key=lambda c: c[0])
+    for k in range(len(cues)):
+        cues[k][1] = min(max(cues[k][1] + 0.3, cues[k][0] + 1.2), cues[k][0] + max_dur + 0.5)
+        if k + 1 < len(cues):
+            cues[k][1] = min(cues[k][1], cues[k + 1][0] - 0.05)
+    return [(a, b, _two_lines(t, max_chars, g)) for a, b, t, g in cues]
+
+
+def write_srt(cues, path):
+    with open(path, "w", encoding="utf-8") as f:
+        for k, (a, b, lines) in enumerate(cues, 1):
+            f.write(f"{k}\n{_srt_time(a)} --> {_srt_time(b)}\n" + "\n".join(lines) + "\n\n")
+
+
 def load_templates(film):
     spec = importlib.util.spec_from_file_location("templates", os.path.join(film, "build", "templates.py"))
     mod = importlib.util.module_from_spec(spec)
@@ -351,10 +566,23 @@ def main():
     host_html += (f'\n      <div id="fx" data-composition-id="fx" data-composition-src="compositions/fx.html" data-start="0" '
                   f'data-duration="{length}" data-track-index="3" data-track-kind="graphics" data-width="1920" '
                   f'data-height="1080" style="z-index:500"></div>')
+    bed_info = None
+    if spec.get("music") or spec.get("sfx"):
+        os.makedirs(os.path.join(chdir, "assets", "music"), exist_ok=True)
+        bed_info = mix_bed(film, spec, cue, vo, length, chdir, os.path.join(chdir, "assets", "music", "bed.wav"))
+        report.append("music: " + ", ".join(f"{m} at {t:.1f} s" for m, t in bed_info))
+    caps = captions(vo)
+    write_srt(caps, os.path.join(chdir, "captions.srt"))
+    json.dump([{"start": round(a, 3), "end": round(b, 3), "lines": l} for a, b, l in caps],
+              open(os.path.join(chdir, "captions.json"), "w"), indent=1, ensure_ascii=False)
+    report.append(f"captions: {len(caps)} cues -> captions.srt")
     audio_html = "\n".join(
         f'      <audio id="vo-{bid.replace(".", "-")}" class="clip" src="{v["src"]}" data-start="{round(v["start"], 3)}" '
         f'data-duration="{round(v["dur"], 3)}" data-track-index="4" data-volume="1"></audio>'
         for bid, v in vo.items() if v.get("src"))
+    if bed_info is not None:
+        audio_html += (f'\n      <audio id="music-bed" class="clip" src="assets/music/bed.wav" data-start="0" '
+                       f'data-duration="{length}" data-track-index="5" data-volume="1"></audio>')
     index = f"""<!doctype html>
 <html lang="en" data-resolution="landscape">
   <head>

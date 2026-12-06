@@ -50,7 +50,7 @@ def get(url):
     return retrying(once)
 
 
-def download(url, path):
+def download(url, path, retries=5):
     def once():
         tmp = path + ".part"
         req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -61,7 +61,7 @@ def download(url, path):
                     break
                 f.write(chunk)
         os.replace(tmp, path)
-    retrying(once)
+    retrying(once, retries)
 
 
 def strip_html(s):
@@ -121,20 +121,29 @@ def main():
             if "commons" in e:
                 time.sleep(1.5)  # the Commons API rate-limits bursts (HTTP 429)
                 ii, lic = commons_info(e["commons"], e.get("width"))
-                # Wikimedia throttles downloads of large originals: take a scaled copy ("width", for
-                # images) or a server transcode ("transcode", e.g. "480p.vp9.webm", for video) instead.
-                url = ii["url"]
+                # Take the original. Wikimedia answers resized copies at non-standard widths with HTTP 429,
+                # so a scaled copy ("width") or a server transcode ("transcode", e.g. "480p.vp9.webm") is only
+                # the fallback when the original itself is refused.
+                urls = [ii["url"]]
                 if e.get("width") and ii.get("thumburl"):
-                    url = ii["thumburl"]
+                    urls.append(ii["thumburl"])
                 elif e.get("transcode"):
-                    url = (url.replace("/wikipedia/commons/", "/wikipedia/commons/transcoded/", 1)
-                           + "/" + url.rsplit("/", 1)[1] + "." + e["transcode"])
-                lic["downloaded_url"] = url
-                if args.force or not os.path.exists(dest) or (url == ii["url"] and os.path.getsize(dest) != ii["size"]):
+                    urls.append(ii["url"].replace("/wikipedia/commons/", "/wikipedia/commons/transcoded/", 1)
+                                + "/" + ii["url"].rsplit("/", 1)[1] + "." + e["transcode"])
+                if args.force or not os.path.exists(dest) or os.path.getsize(dest) != ii["size"]:
                     print(f"{e['id']}: {e['commons']}")
-                    download(url, dest)
-                    time.sleep(10)
+                    for i, url in enumerate(urls):
+                        try:
+                            download(url, dest, retries=2 if i + 1 < len(urls) else 5)
+                            break
+                        except Exception as err:
+                            if i + 1 == len(urls):
+                                raise
+                            print(f"   original refused ({err}); trying the scaled copy")
+                    lic["downloaded_url"] = url
+                    time.sleep(5)
                 else:
+                    lic["downloaded_url"] = urls[0]
                     print(f"{e['id']}: present")
                 with open(dest + ".license.json", "w", encoding="utf-8") as f:
                     json.dump(lic, f, indent=2, ensure_ascii=False)

@@ -482,13 +482,13 @@ def map(sid, dur, p, ctx, xfade=0.5):  # noqa: A001
 def _credit(ctx, aid):
     lic = ctx.license(aid)
     who = (lic.get("creator") or "").strip()
-    return f"PHOTO: {who} · {lic.get('license', '')} · WIKIMEDIA COMMONS".upper() if lic else ""
+    return f"PHOTO: {who} · {lic.get('license', '')} · {lic.get('source') or 'WIKIMEDIA COMMONS'}".upper() if lic else ""
 
 
 def photo(sid, dur, p, ctx, xfade=0.5):
     rel = ctx.asset(p["src"])
     if not rel:
-        return placeholder(sid, dur, f"{p['src']}: Wikimedia Commons download refused (HTTP 429); needs a manual download", p.get("label"), xfade)
+        return placeholder(sid, dur, f"{p['src']}: not downloaded yet", p.get("label"), xfade)
     w, h = Image.open(os.path.join(ctx.chdir, rel)).size
     fit, push = p.get("fit", "full"), p.get("push", .03)
     if fit == "banner":
@@ -516,7 +516,7 @@ def footage(sid, dur, p, ctx, xfade=0.5):
     lic = ctx.license(p["src"]) if rel else {}
     label = p.get("label") or ("ARCHIVE FOOTAGE · " + (lic.get("file", p["src"]).rsplit(".", 1)[0].replace("_", " ")).upper())
     if not rel:
-        return placeholder(sid, dur, f"{p['src']}: Wikimedia Commons download refused (HTTP 429); needs a manual download", label, xfade)
+        return placeholder(sid, dur, f"{p['src']}: not downloaded yet", label, xfade)
     frame = p.get("frame", "full")
     vids = []
     boxes = {"full": [(0, 0, 1920, 1080)], "tv": [(480, 180, 960, 720)],

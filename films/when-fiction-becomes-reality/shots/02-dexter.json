@@ -68,12 +68,13 @@
    "at": "02.2@Rising Sun is",
    "tpl": "photo",
    "p": {
-    "src": "P02",
+    "src": "P12",
     "fit": "full",
-    "label": "LOCATION · RISING SUN, INDIANA · JUNE 2012 — NOT THE SCENE"
+    "label": "RISING SUN, INDIANA · MAIN STREET · ARCHIVE PHOTO, UNDATED",
+    "push": 0.05
    },
    "src": [
-    "P02"
+    "P12"
    ]
   },
   {
@@ -102,12 +103,12 @@
    "at": "02.2@The legal proceedings",
    "tpl": "photo",
    "p": {
-    "src": "P03",
+    "src": "P12",
     "fit": "framed",
-    "label": "OHIO COUNTY COURTHOUSE, RISING SUN · JULY 2003"
+    "label": "OHIO COUNTY COURTHOUSE, RISING SUN · ARCHIVE PHOTO, UNDATED"
    },
    "src": [
-    "P03"
+    "P12"
    ]
   },
   {
@@ -188,13 +189,13 @@
    "at": "02.4@Conley was sentenced",
    "tpl": "photo",
    "p": {
-    "src": "P03",
+    "src": "P12",
     "fit": "framed",
     "push": 0.02,
-    "label": "OHIO COUNTY COURTHOUSE, RISING SUN · JULY 2003"
+    "label": "OHIO COUNTY COURTHOUSE, RISING SUN · ARCHIVE PHOTO, UNDATED"
    },
    "src": [
-    "P03"
+    "P12"
    ]
   },
   {

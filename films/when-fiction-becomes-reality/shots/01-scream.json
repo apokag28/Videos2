@@ -9,6 +9,31 @@
   "01.4",
   "01.5"
  ],
+ "chapter": "01-scream",
+ "music": [
+  {
+   "src": "M02",
+   "at": "01:20"
+  },
+  {
+   "src": "M01",
+   "at": "01.2@Cassie Jo-2"
+  },
+  {
+   "src": "M04",
+   "at": "02:36"
+  },
+  {
+   "src": "M03",
+   "at": "01.5@The film is remembered-1"
+  }
+ ],
+ "sfx": [
+  {
+   "type": "impact",
+   "at": "01:21.2"
+  }
+ ],
  "shots": [
   {
    "id": "card",
@@ -26,14 +51,15 @@
   {
    "id": "projector",
    "at": "01.1@In 1996",
-   "tpl": "footage",
+   "tpl": "photo",
    "p": {
-    "src": "V01",
-    "frame": "full",
-    "grade": "desaturate"
+    "src": "P08",
+    "fit": "full",
+    "push": 0.05,
+    "label": "ARCHIVE PHOTO · A PROJECTION BOOTH · 1958"
    },
    "src": [
-    "V01"
+    "P08"
    ]
   },
   {
@@ -104,12 +130,13 @@
    "at": "01.2@Cassie Jo",
    "tpl": "photo",
    "p": {
-    "src": "P01",
-    "fit": "banner",
-    "label": "LOCATION · POCATELLO, IDAHO · JANUARY 2009 — NOT THE SCENE"
+    "src": "P09",
+    "fit": "full",
+    "push": 0.05,
+    "label": "LOCATION · NEAR POCATELLO, IDAHO · 2022 — NOT THE SCENE"
    },
    "src": [
-    "P01"
+    "P09"
    ]
   },
   {
@@ -300,6 +327,5 @@
     "fadeout": true
    }
   }
- ],
- "chapter": "01-scream"
+ ]
 }

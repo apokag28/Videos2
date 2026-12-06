@@ -25,20 +25,34 @@ keep each such asset separable and review before publication.
 | P01 | Pocatello_Banner.jpg | Pocatello Main Street panorama, January 2009, 3264×466 | 117FILMS / Ross Mitchell | CC BY-SA 3.0 | keep the wide crop; label as location context | pending |
 | P02 | Main_Street_in_downtown_Rising_Sun.jpg | Rising Sun Main Street, June 22, 2012 | Nyttend | PD | label as post-event location | pending |
 | P03 | Ohio_County_Indiana_Courthouse.jpg | Ohio County Courthouse, July 2003, 672×448 | Calvin Beale / USDA | PD (US government work) | small, inside a frame; never full screen | pending |
-| P04 | Rocklin,_California_-_Amtrak_station_and_Chamber_of_Commerce_building.jpg | Rocklin station, October 3, 2012 | T71024 | CC BY-SA 3.0 | location context, not the robbery | pending |
+| P04 | Rocklin,_California_-_Amtrak_station_and_Chamber_of_Commerce_building.jpg | Rocklin station, October 3, 2012 | T71024 | CC BY-SA 3.0 | location context, not the robbery | downloaded 2026-12-06 (Commons standard 3840 px thumbnail), license record saved |
 | P05 | Ditmars_Residential_Neighborhood_in_Fall_of_2012.jpg | Queens street, October 21, 2012 | Atomox | CC BY-SA 3.0 | not a crime scene | pending |
-| P06 | Ponchatoula_Louisiana_July_2013_04.jpg | Ponchatoula, July 17, 2013, vertical | Polka Dots and Pastries | CC BY 2.0 | location context | pending |
+| P06 | Ponchatoula_Louisiana_July_2013_04.jpg | Ponchatoula, July 17, 2013, vertical | Polka Dots and Pastries | CC BY 2.0 | location context | downloaded 2026-12-06 (Commons standard 3840 px thumbnail), license record saved |
 | P07 | Ponchatoula_Creek,_Louisiana.jpg | Ponchatoula Creek, March 26, 2016 | Robert Bruce Ferguson | CC BY-SA 4.0 | no implication it is a crime location | downloaded, license record saved |
+| P08 | LoC ppmsca.77947 ([loc.gov/item/2023630107](https://www.loc.gov/item/2023630107/)) | Projectionist with a movie projector in a theater booth, 1958, B&W | Marion S. Trikosko, U.S. News & World Report | No known restrictions on publication (LoC) | stands in for V01; label ARCHIVE PHOTO · 1958 | downloaded 2026-12-06, license record saved |
+| P09 | LoC highsm.71007 ([loc.gov/item/2023697628](https://www.loc.gov/item/2023697628/)) | Eastern Idaho plains and hills near Pocatello, 2022 | Carol M. Highsmith | Public domain (Highsmith gift to LoC; no known restrictions) | location context, never the scene; stands in for P01 | downloaded 2026-12-06, license record saved |
+| P10 | LoC highsm.70986 ([loc.gov/item/2023697615](https://www.loc.gov/item/2023697615/)) | Landscape between Pocatello and Blackfoot, 2022 | Carol M. Highsmith | Public domain (as P09) | spare location context | downloaded 2026-12-06, license record saved |
+| P11 | LoC highsm.70911 ([loc.gov/item/2023697544](https://www.loc.gov/item/2023697544/)) | Idaho Apartments neon sign, Pocatello, 2022 | Carol M. Highsmith | Public domain (as P09) | spare location context | downloaded 2026-12-06, license record saved |
+| P12 | Ohio_County_Courthouse,_413_Main_Street_(Rising_Sun,_Ind.)_-_DPLA_-_391cc77e....jpg ([Commons](https://commons.wikimedia.org/w/index.php?curid=157998777)) | Ohio County Courthouse, Main Street, Rising Sun, Indiana; undated archival slide | Indiana Landmarks | CC BY 4.0 (per Openverse; confirm on Commons) | location context; label undated; replaces P02 and P03 | downloaded 2026-12-06, license record saved |
+| P13 | Roosevelt_Avenue_Jackson_Avenue_Station_Station.jpg ([Commons](https://commons.wikimedia.org/w/index.php?curid=180899485)) | Roosevelt Avenue subway station wall, Queens, New York | Kidfly182 | CC BY 4.0 (per Openverse; confirm on Commons) | location context, not a crime scene; replaces P05 | downloaded 2026-12-06, license record saved |
 | V01 | How_a_Film_Projector_Works.webm | projector mechanism, 1920×1080, 8:49 | Bill Hammack / engineerguy | CC BY 3.0 | mute the narration; pick in/out points after review | pending |
 | V02 | FREE_real_VHS_static.webm | VHS static, 640×480, 6:21 | Caleb Minear | CC0 1.0 | inside 4:3 TV frames only | pending |
 
-All from Wikimedia Commons (`commons.wikimedia.org/wiki/File:<file>`), reachable from this container.
+P01–P07 and V01–V02 are from Wikimedia Commons (`commons.wikimedia.org/wiki/File:<file>`); P08–P11 from the Library of Congress. Commons refuses most downloads from this container (HTTP 429); P01, P02, P03 and P05 were not downloaded: P09–P13 replace them. P12 and P13 came through one polite request each at a standard thumbnail size.
 
 ## Music and sound
 
 | ID | File | Track / effect | Source | License | Credit line | Status |
 |---|---|---|---|---|---|---|
-| M1 | | score per section (see PLAN.md) | YouTube Audio Library, Freesound (CC0 / CC BY only), OpenGameArt, or original | | | to choose |
+| M01 | `audio/music/M01-as-it-was-before.mp3` | *as it was before* — Smiling Cynic | [Jamendo](https://www.jamendo.com/track/1180670) via Openverse | CC BY 3.0 | “as it was before” by Smiling Cynic (CC BY 3.0) | sparse piano: Ch I Cassie, reflective passages; downloaded 2026-12-06 |
+| M02 | `audio/music/M02-atmospheric.mp3` | *Atmospheric* — KonstantinPazuzuStudio | [Jamendo](https://www.jamendo.com/track/2326400) via Openverse | CC BY 3.0 | “Atmospheric” by KonstantinPazuzuStudio (CC BY 3.0) | soft piano and strings: Ch I introduction; downloaded 2026-12-06 |
+| M03 | `audio/music/M03-laura.mp3` | *Laura* — Lifeless | [Jamendo](https://www.jamendo.com/track/1355941) via Openverse | CC BY 3.0 | “Laura” by Lifeless (CC BY 3.0) | cello and piano: reflections and memorial holds; downloaded 2026-12-06 |
+| M04 | `audio/music/M04-universal-drone.mp3` | *Universal Drone* — Jesse Keller | [Jamendo](https://www.jamendo.com/track/1540842) via Openverse | CC BY 3.0 | “Universal Drone” by Jesse Keller (CC BY 3.0) | low strings/synth drone: court-record sections; downloaded 2026-12-06 |
+| M05 | `audio/music/M05-a-forgotten-promise.mp3` | *A forgotten promise* — zero-project | [Jamendo](https://www.jamendo.com/track/1640780) via Openverse | CC BY 3.0 | “A forgotten promise” by zero-project (CC BY 3.0) | piano and orchestra: epilogue (spare); downloaded 2026-12-06 |
+| M06 | `audio/music/M06-the-darkest-hour.mp3` | *The darkest hour* — zero-project | [Jamendo](https://www.jamendo.com/track/1640794) via Openverse | CC BY 3.0 | “The darkest hour” by zero-project (CC BY 3.0) | builds: prologue main-title crescendo (spare); downloaded 2026-12-06 |
+| SFX1 | generated in `tools/build_chapter.py` | low impact on chapter cards (synthesised sine) | original | none needed | | in use |
+
+CC BY-SA music is excluded: under CC 4.0 syncing music to picture makes the film an adaptation, which ShareAlike would bind.
 
 ## Maps and data visuals
 
@@ -65,5 +79,5 @@ Generated media never stands in for a record of a real event or a real person's 
 Narration: ElevenLabs voice *Ryan – American Documentary Narrator* · Court records: Idaho Supreme Court; Indiana Court of Appeals; Indiana Supreme
 Court; California Court of Appeal, Third District; US Court of Appeals for the Second Circuit; Louisiana Court of
 Appeal, First Circuit · Photographs: Ross Mitchell / 117FILMS; Nyttend; Calvin Beale / USDA; T71024; Atomox; Polka
-Dots and Pastries; Robert Bruce Ferguson (Wikimedia Commons, licenses as listed) · Footage: Bill Hammack /
-engineerguy; Caleb Minear · Map data: Natural Earth · Fonts: Inter, IBM Plex Mono, Playfair Display (SIL OFL)
+Dots and Pastries; Robert Bruce Ferguson; Indiana Landmarks; Kidfly182 (Wikimedia Commons, licenses as listed) · Footage: Bill Hammack /
+engineerguy; Caleb Minear · Archive photographs: Library of Congress, Prints & Photographs Division (Carol M. Highsmith Archive; U.S. News & World Report Collection, photo by Marion S. Trikosko) · Music: “as it was before” by Smiling Cynic; “Atmospheric” by KonstantinPazuzuStudio; “Laura” by Lifeless; “Universal Drone” by Jesse Keller; “A forgotten promise” by zero-project; “The darkest hour” by zero-project (CC BY 3.0, via Jamendo) · Map data: Natural Earth · Fonts: Inter, IBM Plex Mono, Playfair Display (SIL OFL)

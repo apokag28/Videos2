@@ -114,5 +114,77 @@
   "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_lake_centerlines.zip",
   "dest": "research/maps/ne_10m_rivers_lake_centerlines.zip",
   "unzip": true
+ },
+ {
+  "id": "P08",
+  "url": "https://tile.loc.gov/image-services/iiif/service:pnp:ppmsca:77900:77947v/full/!3840,3840/0/default.jpg",
+  "dest": "archive/P08-projection-booth-1958.jpg",
+  "loc_item": "https://www.loc.gov/item/2023630107/"
+ },
+ {
+  "id": "P09",
+  "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:71000:71007v/full/!3840,3840/0/default.jpg",
+  "dest": "archive/P09-near-pocatello-2022.jpg",
+  "loc_item": "https://www.loc.gov/item/2023697628/"
+ },
+ {
+  "id": "P10",
+  "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:70900:70986v/full/!3840,3840/0/default.jpg",
+  "dest": "archive/P10-pocatello-blackfoot-2022.jpg",
+  "loc_item": "https://www.loc.gov/item/2023697615/"
+ },
+ {
+  "id": "P11",
+  "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:70900:70911v/full/!3840,3840/0/default.jpg",
+  "dest": "archive/P11-idaho-apartments-sign-2022.jpg",
+  "loc_item": "https://www.loc.gov/item/2023697544/"
+ },
+ {
+  "id": "P12",
+  "commons": "Ohio_County_Courthouse,_413_Main_Street_(Rising_Sun,_Ind.)_-_DPLA_-_391cc77e3db07b90ce950dba02ad483b.jpg",
+  "dest": "archive/P12-ohio-county-courthouse-rising-sun.jpg",
+  "width": 3840
+ },
+ {
+  "id": "P13",
+  "commons": "Roosevelt_Avenue_Jackson_Avenue_Station_Station.jpg",
+  "dest": "archive/P13-roosevelt-avenue-station-queens.jpg",
+  "width": 3840
+ },
+ {
+  "id": "M01",
+  "url": "https://prod-1.storage.jamendo.com/?trackid=1180670&format=mp32",
+  "dest": "audio/music/M01-as-it-was-before.mp3",
+  "page": "https://www.jamendo.com/track/1180670"
+ },
+ {
+  "id": "M02",
+  "url": "https://prod-1.storage.jamendo.com/?trackid=2326400&format=mp32",
+  "dest": "audio/music/M02-atmospheric.mp3",
+  "page": "https://www.jamendo.com/track/2326400"
+ },
+ {
+  "id": "M03",
+  "url": "https://prod-1.storage.jamendo.com/?trackid=1355941&format=mp32",
+  "dest": "audio/music/M03-laura.mp3",
+  "page": "https://www.jamendo.com/track/1355941"
+ },
+ {
+  "id": "M04",
+  "url": "https://prod-1.storage.jamendo.com/?trackid=1540842&format=mp32",
+  "dest": "audio/music/M04-universal-drone.mp3",
+  "page": "https://www.jamendo.com/track/1540842"
+ },
+ {
+  "id": "M05",
+  "url": "https://prod-1.storage.jamendo.com/?trackid=1640780&format=mp32",
+  "dest": "audio/music/M05-a-forgotten-promise.mp3",
+  "page": "https://www.jamendo.com/track/1640780"
+ },
+ {
+  "id": "M06",
+  "url": "https://prod-1.storage.jamendo.com/?trackid=1640794&format=mp32",
+  "dest": "audio/music/M06-the-darkest-hour.mp3",
+  "page": "https://www.jamendo.com/track/1640794"
  }
 ]

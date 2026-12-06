@@ -77,12 +77,13 @@
    "at": "04.2@The criminal investigation",
    "tpl": "photo",
    "p": {
-    "src": "P05",
+    "src": "P13",
     "fit": "full",
-    "label": "LOCATION · QUEENS, NEW YORK · OCTOBER 2012 — NOT THE SCENE"
+    "label": "LOCATION · ROOSEVELT AVENUE STATION, QUEENS, NEW YORK — NOT THE SCENE",
+    "push": 0.04
    },
    "src": [
-    "P05"
+    "P13"
    ]
   },
   {
