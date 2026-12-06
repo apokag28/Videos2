@@ -70,8 +70,9 @@ Music (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/, via Jamendo; edi
 
 Photographs of the people named and key art are shown for identification and commentary. Key art: *Scream* ©
 Dimension Films; *Dexter* © Showtime; *Grand Theft Auto: San Andreas* © Rockstar Games; *The Town* © Warner Bros.
-Pictures; *Natural Born Killers* © Warner Bros. Surveillance image: NYPD. [Photo credits for H01–H05 to be added
-once their sources are confirmed.]
+Pictures; *Natural Born Killers* © Warner Bros. Surveillance image: NYPD. Photographs of Cassie Jo Stoddart, Conner
+Conley, Andrew Conley, Patsy Byers, Sarah Edmondson and Benjamin Darrus: original sources unknown; if you hold the
+rights to one of them, please get in touch and we will credit it.
 
 Maps: made with Natural Earth. Fonts: Oswald, IBM Plex Mono, Inter (SIL Open Font License).
 Television static: generated for this film.

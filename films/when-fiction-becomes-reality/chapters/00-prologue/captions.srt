@@ -1,28 +1,28 @@
 1
-00:00:12,400 --> 00:00:15,600
+00:00:14,400 --> 00:00:17,600
 A movie ends, and the lights come back on.
 
 2
-00:00:16,090 --> 00:00:19,730
+00:00:17,773 --> 00:00:21,413
 A television episode finishes,
 and the credits begin to roll.
 
 3
-00:00:20,580 --> 00:00:24,980
+00:00:21,947 --> 00:00:26,347
 A video game lets us switch off
 the console and return to reality.
 
 4
-00:00:25,350 --> 00:00:29,180
+00:00:26,400 --> 00:00:30,200
 For most of us, the difference
 between these worlds is obvious.
 
 5
-00:00:29,500 --> 00:00:31,530
+00:00:30,360 --> 00:00:32,390
 But criminal investigations have sometimes
 
 6
-00:00:31,580 --> 00:00:34,540
+00:00:32,440 --> 00:00:35,400
 revealed a far more
 complicated relationship.
 

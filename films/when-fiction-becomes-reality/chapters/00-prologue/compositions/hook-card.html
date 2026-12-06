@@ -24,23 +24,25 @@
 .sans { font-family: 'Inter', sans-serif; }
 
 .nobg { background: none; }
-#black-col { position: absolute; left:192px; top:0; width:1536px; height:1080px; justify-content:center; align-items:center; display: flex; flex-direction: column; gap: 24px; text-align: center; transform-origin: 50% 50%; }
-#black-col > div { text-wrap: balance; }
+#hook-card-col { position: absolute; left: 192px; top: 0; width: 1536px; height: 1080px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; }
   </style>
-  <div id="root" data-composition-id="black" data-width="1920" data-height="1080">
-    <div id="black-w" class="w" data-layout-allow-overflow>
-<div id="black-beam" class="abs" style="inset:-200px;background:linear-gradient(112deg, transparent 38%, rgba(255,226,180,0.07) 47%, transparent 58%)"></div><div id="black-col"></div>
+  <div id="root" data-composition-id="hook-card" data-width="1920" data-height="1080">
+    <div id="hook-card-w" class="w" data-layout-allow-overflow>
+<div id="hook-card-beam" class="abs" style="inset:-200px;background:linear-gradient(112deg, transparent 34%, rgba(255,226,180,0.07) 43%, transparent 54%)"></div>
+      <div id="hook-card-col"><div id="hook-card-l0" style="font: 700 150px/.98 'Oswald', sans-serif; text-transform: uppercase; color: #efe8dc; text-shadow: 0 4px 30px rgba(0,0,0,.6)">Five real cases.</div><div id="hook-card-l1" style="font: 700 150px/.98 'Oswald', sans-serif; text-transform: uppercase; color: #e2a948; text-shadow: 0 4px 30px rgba(0,0,0,.6)">One question.</div></div>
       <div class="band"></div>
     </div>
   </div>
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const D = 3.0;
+      const D = 1.6;
       
-      tl.fromTo('#black-beam', {x: -200, opacity: 0}, {x: 120, opacity: 1, duration: D, ease: 'sine.inOut'}, 0);
-      tl.fromTo('#black-col', {scale: 1}, {scale: 1.03, duration: D, ease: 'sine.inOut'}, 0);
-      window.__timelines["black"] = tl;
+      tl.fromTo('#hook-card-l0', {opacity: 0, clipPath: 'inset(0% 100% 0% 0%)', x: -30}, {opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: .55, ease: 'power3.out'}, 0.050);
+      tl.fromTo('#hook-card-l1', {opacity: 0, clipPath: 'inset(0% 100% 0% 0%)', x: -30}, {opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: .55, ease: 'power3.out'}, 0.450);
+      tl.fromTo('#hook-card-beam', {x: -200, opacity: 0}, {x: 120, opacity: 1, duration: D, ease: 'sine.inOut'}, 0);
+      tl.fromTo('#hook-card-col', {scale: 1}, {scale: 1.05, duration: D, ease: 'sine.out'}, 0);
+      window.__timelines["hook-card"] = tl;
     })();
   </script>
 </template>

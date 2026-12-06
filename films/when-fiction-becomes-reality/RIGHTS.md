@@ -43,24 +43,26 @@ P01–P07, P12, P13 and V01–V02 are from Wikimedia Commons (`commons.wikimedia
 
 ## People and key art (supplied)
 
-Supplied by the filmmaker on 2026-12-06; originals kept untouched in `archive/restricted/` (git-ignored: never
-published from this public repository). All are copyrighted or of unknown origin: **`fair use?` is the
-filmmaker's decision**, and each photograph's original source is still to be confirmed (credit lines follow it).
+Supplied by the filmmaker on 2026-12-06, who found them through a Google image search in Chrome; the original
+publishers of the photographs are unknown. Originals kept untouched in `archive/restricted/` (git-ignored: never
+published from this public repository). All are copyrighted or of unknown origin. **Fair use is the filmmaker's
+decision, made 2026-12-06** ("Should be fair use"); this ledger records it and does not rule on it. No on-screen
+credit for H01–H05, because their original sources are unknown; key art carries its studio's credit, H06 the NYPD's.
 
 | ID | File | What it shows | Owner / source | License | Use | Status |
 |---|---|---|---|---|---|---|
-| H01 | H01-cassie-jo-stoddart-portrait.jpg (1920×1080) | Cassie Jo Stoddart, portrait | unknown (to confirm) | fair use? | Ch I at her name and in the reflection; natural colour, cropped to a portrait | pending source |
-| H02 | H02-andrew-conley-in-custody.jpg (640×480) | Andrew Conley in custody | unknown, press (to confirm) | fair use? | Ch II at his name and at "confessed" | pending source |
-| H03 | H03-conner-conley-portrait.jpg (600×450) | Conner Conley, portrait | unknown (to confirm) | fair use? | Ch II at his name and in the reflection; natural colour | pending source |
-| H04 | H04-patsy-byers.jpg (448×300) | Patsy Byers (photo inside a TV graphic; the graphic is cropped away) | unknown, TV (to confirm) | fair use? | Ch V at her name; natural colour | pending source |
-| H05 | H05-edmondson-darrus-booking-photos.webp (900×510) | booking photographs, Sarah Edmondson (left) and Benjamin Darrus (right), press composite | law enforcement via press (to confirm) | fair use? | Ch V, split into two prints, each at its name | pending source |
-| H06 | H06-nypd-surveillance-2012.jpg (1024×682) | press composite: NYPD surveillance still of a masked robber, February 14, 2012 (left half used) | NYPD (released February 2012) | fair use? (government release, press copy) | Ch IV, labelled, with court-record callouts (S45) | credit IMAGE: NYPD |
-| K01 | K01-scream-1996-poster.jpg | *Scream* (1996) theatrical poster | Dimension Films | fair use? | Ch I film card | credit on screen |
-| K02 | K02-dexter-key-art.jpg | *Dexter* promotional art | Showtime | fair use? | Ch II series card | credit on screen |
-| K03 | K03-gta-san-andreas-artwork.jpg | *GTA: San Andreas* artwork with logo | Rockstar Games | fair use? | Ch III game card | credit on screen |
-| K04 | K04-gta-san-andreas-artwork-2.jpg | *GTA: San Andreas* character artwork | Rockstar Games | fair use? | Ch III reflection, "playing Grand Theft Auto" | credit on screen |
-| K05 | K05-the-town-2010-poster.jpg | *The Town* (2010) poster | Warner Bros. Pictures | fair use? | Ch IV film card | credit on screen |
-| K06 | K06-natural-born-killers-1994-poster.jpg | *Natural Born Killers* (1994) theatrical poster | Warner Bros. | fair use? | Ch V film card | credit on screen |
+| H01 | H01-cassie-jo-stoddart-portrait.jpg (1920×1080) | Cassie Jo Stoddart, portrait | unknown: found via Google image search (Chrome) | fair use (filmmaker's decision) | Ch I at her name and in the reflection; natural colour, cropped to a portrait | in use; no credit (source unknown) |
+| H02 | H02-andrew-conley-in-custody.jpg (640×480) | Andrew Conley in custody | unknown: found via Google image search (Chrome) | fair use (filmmaker's decision) | Ch II at his name and at "confessed" | in use; no credit (source unknown) |
+| H03 | H03-conner-conley-portrait.jpg (600×450) | Conner Conley, portrait | unknown: found via Google image search (Chrome) | fair use (filmmaker's decision) | Ch II at his name and in the reflection; natural colour | in use; no credit (source unknown) |
+| H04 | H04-patsy-byers.jpg (448×300) | Patsy Byers (photo inside a TV graphic; the graphic is cropped away) | unknown: found via Google image search (Chrome) | fair use (filmmaker's decision) | Ch V at her name; natural colour | in use; no credit (source unknown) |
+| H05 | H05-edmondson-darrus-booking-photos.webp (900×510) | booking photographs, Sarah Edmondson (left) and Benjamin Darrus (right), press composite | unknown: found via Google image search (Chrome) | fair use (filmmaker's decision) | Ch V, split into two prints, each at its name | in use; no credit (source unknown) |
+| H06 | H06-nypd-surveillance-2012.jpg (1024×682) | press composite: NYPD surveillance still of a masked robber, February 14, 2012 (left half used) | NYPD (released February 2012) | fair use (filmmaker's decision; government release, press copy found via Google image search) | Ch IV, labelled, with court-record callouts (S45) | credit IMAGE: NYPD |
+| K01 | K01-scream-1996-poster.jpg | *Scream* (1996) theatrical poster | Dimension Films | fair use (filmmaker's decision) | Ch I film card; Prologue cold open (IDAHO 2006) | credit on screen |
+| K02 | K02-dexter-key-art.jpg | *Dexter* promotional art | Showtime | fair use (filmmaker's decision) | Ch II series card; Prologue cold open (INDIANA 2009) | credit on screen |
+| K03 | K03-gta-san-andreas-artwork.jpg | *GTA: San Andreas* artwork with logo | Rockstar Games | fair use (filmmaker's decision) | Ch III game card; Prologue cold open (CALIFORNIA 2007) | credit on screen |
+| K04 | K04-gta-san-andreas-artwork-2.jpg | *GTA: San Andreas* character artwork | Rockstar Games | fair use (filmmaker's decision) | Ch III reflection, "playing Grand Theft Auto" | credit on screen |
+| K05 | K05-the-town-2010-poster.jpg | *The Town* (2010) poster | Warner Bros. Pictures | fair use (filmmaker's decision) | Ch IV film card; Prologue cold open (NEW YORK 2012) | credit on screen |
+| K06 | K06-natural-born-killers-1994-poster.jpg | *Natural Born Killers* (1994) theatrical poster | Warner Bros. | fair use (filmmaker's decision) | Ch V film card; Prologue cold open (LOUISIANA 1995) | credit on screen |
 
 Not used (kept in `archive/restricted/supplied/`): three Chapter I photographs of the defendants (held until each is
 named with its source), a second smaller portrait, small or composite copies of the photographs above, the GTA IV

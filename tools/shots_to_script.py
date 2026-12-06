@@ -20,7 +20,7 @@ from build_chapter import narration, tc  # noqa: E402
 TAG = {"doc": "ARCHIVE", "docpair": "ARCHIVE", "docstack": "ARCHIVE", "doctext": "ARCHIVE", "photo": "ARCHIVE",
        "footage": "ARCHIVE", "map": "MAP", "timeline": "DIAGRAM", "type": "TITLE", "card": "TITLE",
        "illus": "ILLUS", "flow": "DIAGRAM", "compare": "DIAGRAM", "frames": "DIAGRAM", "folders": "DIAGRAM",
-       "fragments": "TEXT", "matrix": "DIAGRAM"}
+       "fragments": "TEXT", "matrix": "DIAGRAM", "person": "ARCHIVE", "poster": "ARCHIVE", "hook": "TITLE"}
 
 
 def mmss(t):
@@ -70,6 +70,19 @@ def picture(s):
         return "Case folders: " + ", ".join(p["cases"])
     if t == "matrix":
         return "Table: " + "; ".join(f"{a}: {b}" for a, b in p["rows"])
+    if t == "person":
+        look = {"N": "natural colour", "A": "the film's grade", "C": "cinematic grade"}.get(p.get("look", "A"), "")
+        prints = ", ".join(x["src"] for x in p.get("prints", []))
+        return f"Photograph{'s' if len(p.get('prints', [])) > 1 else ''} {prints} uncut, as prints ({look}" + \
+            (", memorial" if p.get("memorial") else "") + f", {p.get('layout', 'right')} layout)"
+    if t == "poster":
+        return f"Key art {p['src']} ({p.get('fit', 'poster')}, cinematic grade)"
+    if t == "hook":
+        if p["kind"] == "quote":
+            return "Cold open: quotation as text, word by word"
+        if p["kind"] == "montage":
+            return "Cold open: hard-cut montage of key art " + ", ".join(x["src"] for x in p["items"])
+        return "Cold open: closing card"
     return t
 
 
@@ -83,6 +96,17 @@ def on_screen(s):
     for k in ("text", "word", "middle"):
         v = p.get(k)
         out += v if isinstance(v, list) else ([v] if v else [])
+    if s["tpl"] == "hook" and p.get("kind") == "quote":
+        out += [p.get("kick", ""), "“" + p["quote"] + "”"] + list(p.get("attr", []))
+    if s["tpl"] == "hook" and p.get("kind") == "montage":
+        out += [f"{x['place']} {x['year']}".upper() for x in p["items"]]
+    for x in p.get("prints", []):
+        n = x.get("person")
+        if n:
+            d = n.get("detail")
+            out.append(n["name"].upper() + (" · " + (" · ".join(d) if isinstance(d, list) else d) if d else ""))
+    for c in p.get("callouts", []):
+        out.append(c["t"])
     for k in ("label", "tag"):
         if p.get(k):
             out.append(p[k])

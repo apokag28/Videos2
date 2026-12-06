@@ -89,7 +89,17 @@ subtitle and place in Plex Mono, a large outline numeral behind, a slow lamp bea
 Narration: Ryan (ElevenLabs), centred, sentence gaps of at least 0.65 s. Music (CC BY tracks, `RIGHTS.md` M01–M06)
 sits about 12 dB under the voice, measured per narration block and ducked with 0.8 s attack and 2 s release; in
 holds without narration it comes up to −25 LUFS. One low impact per chapter card; no horror stings, heartbeats or
-screams. Master −14 LUFS integrated, −1 dBTP.
+screams. Master −14 LUFS integrated, −1 dBTP. The cold open is the one denser passage: an impact on each quotation
+and on the closing card, a short hit (`hit`) on each poster cut, and a noise riser (`riser`) into the montage and
+into the card.
+
+## Cold open (Prologue 00:00–00:14, added 2026-12-06)
+
+Before the first word of narration: (1) Q1 as text, word by word, *Scream* in amber, dated and attributed under a
+rule; (2) hard cut to the inner quotation of Q2, *[Dexter]* in amber; (3) hard-cut montage of the five works' key
+art (0.76 s each, under two cuts a second) in the cinematic grade, each with the real case's place in paper and year
+in amber; (4) FIVE REAL CASES. / ONE QUESTION. Hard cut to the cinema illustration as block 00.1 begins. Quotations
+are text only: no voice, synthetic or otherwise, reads a real person's words. `hook` template (quote, montage, card).
 
 ## People and key art (added 2026-12-06)
 

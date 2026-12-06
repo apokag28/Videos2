@@ -271,6 +271,36 @@ def _impact(peak_db=-10.0):
     return np.stack([y, y], 1).astype(np.float32)
 
 
+def _hit(peak_db=-16.0):
+    """A short, tight hit for a hard cut: a 90 Hz thump and a click of filtered noise, about 0.4 s."""
+    n = int(0.45 * RATE)
+    t = np.arange(n) / RATE
+    f = 70 + 60 * np.exp(-t * 30)
+    tone = np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-t * 11)
+    noise = np.convolve(np.random.default_rng(5).normal(0, 1, n), np.ones(6) / 6, "same") * np.exp(-t * 60)
+    y = tone + 0.35 * noise
+    y *= np.minimum(1, t / 0.002)
+    y = y / np.max(np.abs(y)) * 10 ** (peak_db / 20)
+    return np.stack([y, y], 1).astype(np.float32)
+
+
+def _riser(dur=1.4, peak_db=-20.0):
+    """Filtered noise that rises in pitch and level and stops dead: the breath before a hit."""
+    n = int(dur * RATE)
+    t = np.arange(n) / RATE
+    rng = np.random.default_rng(9)
+    x = rng.normal(0, 1, n)
+    out = np.zeros(n)
+    k0, k1 = 80, 4  # moving-average width: wide (dark) to narrow (bright)
+    for a in range(0, n, 2400):  # 50 ms blocks, each smoothed less than the one before
+        w = int(k0 + (k1 - k0) * a / n)
+        b = min(n, a + 2400)
+        out[a:b] = np.convolve(x[max(0, a - w):b], np.ones(w) / w, "same")[-(b - a):]
+    y = out * (t / dur) ** 2.2
+    y = y / np.max(np.abs(y)) * 10 ** (peak_db / 20)
+    return np.stack([y, y * .96], 1).astype(np.float32)
+
+
 def mix_bed(film, spec, cue, vo, length, chdir, out_wav):
     """Music for the chapter as one stereo WAV: each cue plays from its "in" point until the next cue (equal-power
     crossfades), every track is matched to OPEN_LUFS, and under each narration block the bed is measured and
@@ -318,10 +348,17 @@ def mix_bed(film, spec, cue, vo, length, chdir, out_wav):
     gain = 10 ** (-np.interp(np.arange(n) / RATE, np.arange(m) / cr, env) / 20)
     bed *= gain[:, None].astype(np.float32)
     for sfx in spec.get("sfx", []):  # effects sit on top of the duck
-        if sfx.get("type") == "impact":
+        kind = sfx.get("type")
+        if kind == "impact":
             y = _impact(sfx.get("peak_db", -10.0))
-            a = int(max(0.0, cue(sfx["at"])) * RATE)
-            bed[a:a + len(y)] += y[:n - a]
+        elif kind == "hit":
+            y = _hit(sfx.get("peak_db", -16.0))
+        elif kind == "riser":  # ends on its "at": the hit it leads into
+            y = _riser(sfx.get("dur", 1.4), sfx.get("peak_db", -20.0))
+        else:
+            continue
+        a = int(max(0.0, cue(sfx["at"]) - (len(y) / RATE if kind == "riser" else 0)) * RATE)
+        bed[a:a + len(y)] += y[:n - a]
     peak = np.max(np.abs(bed)) if n else 0
     if peak > 0.89:
         bed *= 0.89 / peak

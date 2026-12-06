@@ -9,61 +9,118 @@
  ],
  "shots": [
   {
-   "id": "black",
+   "id": "hook-scream",
    "at": "00:00",
-   "tpl": "type",
-   "p": {
-    "lines": []
-   },
-   "sound": "projector fades in"
-  },
-  {
-   "id": "projector",
-   "at": "00:03",
-   "tpl": "photo",
-   "p": {
-    "src": "P14",
-    "fit": "full",
-    "crop": [
-     0.49,
-     0.1,
-     0.975,
-     0.505
-    ],
-    "push": 0.06,
-    "label": "ARCHIVE PHOTO · A PROJECTION BOOTH · 1958"
-   },
-   "src": [
-    "P14"
-   ]
-  },
-  {
-   "id": "static",
-   "at": "00:07",
-   "tpl": "footage",
-   "p": {
-    "src": "V02G",
-    "frame": "tv",
-    "label": "ILLUSTRATION · TELEVISION STATIC"
-   },
-   "src": [
-    "V02G"
-   ]
-  },
-  {
-   "id": "d06-sweep",
-   "at": "00:09",
-   "tpl": "doc",
-   "p": {
-    "src": "D06",
-    "page": 1,
-    "mode": "sweep",
-    "tag": "COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 1"
-   },
+   "tpl": "hook",
    "cut": "hard",
+   "p": {
+    "kind": "quote",
+    "at": 0.45,
+    "step": 0.08,
+    "kick": "RECORDED ON VIDEO · SEPTEMBER 21, 2006",
+    "quote": "We’re gonna be just like Scream except real life terms.",
+    "hi": [
+     "Scream"
+    ],
+    "attr": [
+     "BRIAN DRAPER, A DAY BEFORE THE MURDER OF CASSIE JO STODDART",
+     "QUOTED IN STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012"
+    ]
+   },
    "src": [
-    "D06"
-   ]
+    "D01"
+   ],
+   "sound": "drone in; impact on the first word"
+  },
+  {
+   "id": "hook-dexter",
+   "at": "00:05.0",
+   "tpl": "hook",
+   "cut": "hard",
+   "p": {
+    "kind": "quote",
+    "at": 0.25,
+    "step": 0.08,
+    "size": 132,
+    "kick": "COURT RECORD · TESTIMONY ABOUT ANDREW CONLEY, 17",
+    "quote": "…wanted to be just like [Dexter].",
+    "hi": [
+     "Dexter"
+    ],
+    "attr": [
+     "CONLEY v. STATE · INDIANA COURT OF APPEALS · 2021"
+    ]
+   },
+   "src": [
+    "D03"
+   ],
+   "sound": "impact"
+  },
+  {
+   "id": "hook-montage",
+   "at": "00:08.6",
+   "tpl": "hook",
+   "cut": "hard",
+   "p": {
+    "kind": "montage",
+    "each": 0.76,
+    "items": [
+     {
+      "src": "K01",
+      "place": "Idaho",
+      "year": "2006"
+     },
+     {
+      "src": "K02",
+      "place": "Indiana",
+      "year": "2009"
+     },
+     {
+      "src": "K03",
+      "place": "California",
+      "year": "2007"
+     },
+     {
+      "src": "K05",
+      "place": "New York",
+      "year": "2012"
+     },
+     {
+      "src": "K06",
+      "place": "Louisiana",
+      "year": "1995"
+     }
+    ]
+   },
+   "src": [
+    "K01",
+    "K02",
+    "K03",
+    "K05",
+    "K06"
+   ],
+   "sound": "a hit on every cut"
+  },
+  {
+   "id": "hook-card",
+   "at": "00:12.4",
+   "tpl": "hook",
+   "cut": "hard",
+   "p": {
+    "kind": "card",
+    "lines": [
+     {
+      "t": "Five real cases.",
+      "at": 0.05
+     },
+     {
+      "t": "One question.",
+      "amber": true,
+      "at": 0.45
+     }
+    ]
+   },
+   "sound": "riser into an impact"
   },
   {
    "id": "cinema",
@@ -72,7 +129,8 @@
    "p": {
     "kind": "cinema",
     "label": "ILLUSTRATION"
-   }
+   },
+   "cut": "hard"
   },
   {
    "id": "tv",
@@ -208,9 +266,10 @@
  "music": [
   {
    "src": "M04",
-   "at": "00:03",
-   "in": 40,
-   "fade_in": 3
+   "at": "00:00",
+   "in": 37,
+   "fade_in": 0.6,
+   "gain": 3
   },
   {
    "src": "M06",
@@ -219,6 +278,58 @@
   }
  ],
  "sfx": [
+  {
+   "type": "impact",
+   "at": "00:00.45",
+   "peak_db": -9
+  },
+  {
+   "type": "impact",
+   "at": "00:05.0",
+   "peak_db": -11
+  },
+  {
+   "type": "riser",
+   "at": "00:08.6",
+   "dur": 1.2,
+   "peak_db": -22
+  },
+  {
+   "type": "hit",
+   "at": "00:08.60",
+   "peak_db": -15
+  },
+  {
+   "type": "hit",
+   "at": "00:09.36",
+   "peak_db": -15
+  },
+  {
+   "type": "hit",
+   "at": "00:10.12",
+   "peak_db": -15
+  },
+  {
+   "type": "hit",
+   "at": "00:10.88",
+   "peak_db": -15
+  },
+  {
+   "type": "hit",
+   "at": "00:11.64",
+   "peak_db": -15
+  },
+  {
+   "type": "riser",
+   "at": "00:12.4",
+   "dur": 1.0,
+   "peak_db": -21
+  },
+  {
+   "type": "impact",
+   "at": "00:12.4",
+   "peak_db": -8
+  },
   {
    "type": "impact",
    "at": "01:12.2"

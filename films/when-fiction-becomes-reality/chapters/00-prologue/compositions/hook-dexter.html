@@ -1,0 +1,58 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Oswald'; font-weight: 300 700; src: url('assets/fonts/Oswald-300-700.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('assets/fonts/IBMPlexMono-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400 700; src: url('assets/fonts/Inter-400-700.woff2') format('woff2'); }
+#root { position: absolute; inset: 0; overflow: hidden; }
+.w { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 40% 45%, #1a1714 0%, #0e0e0e 55%, #08090a 100%); overflow: hidden; }
+.abs { position: absolute; }
+.lbl { position: absolute; left: 96px; top: 64px; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
+.lbl .k { font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; }
+.lbl .t { font: 500 42px/1.1 'Oswald', sans-serif; letter-spacing: .06em; color: #ece6da; text-transform: uppercase; margin-top: 10px; }
+.lbl .d { font: 400 28px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; margin-top: 10px; }
+.lbl.big .t { font-size: 84px; font-weight: 600; letter-spacing: .02em; line-height: 1; margin-top: 14px; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+.top.photo { height: 420px; background: linear-gradient(180deg, rgba(8,9,10,.86) 0, rgba(8,9,10,.6) 210px, rgba(8,9,10,0) 100%); }
+.top.deep { height: 430px; background: linear-gradient(180deg, rgba(8,9,10,.94) 0, rgba(8,9,10,.78) 190px, rgba(8,9,10,0) 100%); }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6) 75%); }
+.cred { position: absolute; right: 96px; bottom: 26px; font: 400 18px 'IBM Plex Mono', monospace; letter-spacing: .12em;
+        color: rgba(236,230,218,.5); text-align: right; white-space: nowrap; text-transform: uppercase; }
+.mono { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.cond { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+.sans { font-family: 'Inter', sans-serif; }
+
+.nobg { background: none; }
+#hook-dexter-col { position: absolute; left: 196px; top: 0; width: 1540px; height: 1080px; display: flex; flex-direction: column; justify-content: center; transform-origin: 0 50%; }
+#hook-dexter-k { font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: #e2a948; text-transform: uppercase; margin-bottom: 34px; }
+#hook-dexter-q { position: relative; font: 700 132px/1.02 'Oswald', sans-serif; text-transform: uppercase; color: #efe8dc; text-wrap: balance;
+  text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+#hook-dexter-qm { position: absolute; left: -84px; top: -14px; font: 700 198px/1 'Oswald', sans-serif; color: #e2a948; }
+.hook-dexter-wd { display: inline-block; }
+#hook-dexter-r { width: 420px; height: 3px; background: #e2a948; margin: 40px 0 22px; transform-origin: 0 50%; }
+.hook-dexter-a { font: 400 28px/1.5 'IBM Plex Mono', monospace; letter-spacing: .12em; color: rgba(236,230,218,.64); text-transform: uppercase; }
+  </style>
+  <div id="root" data-composition-id="hook-dexter" data-width="1920" data-height="1080">
+    <div id="hook-dexter-w" class="w" data-layout-allow-overflow>
+<div id="hook-dexter-beam" class="abs" style="inset:-200px;background:linear-gradient(108deg, transparent 30%, rgba(255,226,180,0.06) 39%, transparent 50%)"></div>
+      <div id="hook-dexter-col"><div id="hook-dexter-k">COURT RECORD · TESTIMONY ABOUT ANDREW CONLEY, 17</div><div id="hook-dexter-q"><span id="hook-dexter-qm">&ldquo;</span><span id="hook-dexter-w0" class="hook-dexter-wd">…wanted</span> <span id="hook-dexter-w1" class="hook-dexter-wd">to</span> <span id="hook-dexter-w2" class="hook-dexter-wd">be</span> <span id="hook-dexter-w3" class="hook-dexter-wd">just</span> <span id="hook-dexter-w4" class="hook-dexter-wd">like</span> <span id="hook-dexter-w5" class="hook-dexter-wd" style="color:#e2a948">[Dexter].</span></div><div id="hook-dexter-r"></div><div id="hook-dexter-a0" class="hook-dexter-a">CONLEY v. STATE · INDIANA COURT OF APPEALS · 2021</div></div>
+      <div class="band"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const D = 3.6;
+      
+      tl.fromTo('#hook-dexter-beam', {x: -160, opacity: 0}, {x: 100, opacity: 1, duration: D, ease: 'sine.inOut'}, 0);
+      tl.fromTo('#hook-dexter-k', {opacity: 0, x: -14}, {opacity: 1, x: 0, duration: .5, ease: 'power3.out'}, 0.000);
+      tl.fromTo('#hook-dexter-qm', {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)'}, 0.250);
+      tl.fromTo('.hook-dexter-wd', {opacity: 0, y: 34}, {opacity: 1, y: 0, duration: .38, ease: 'power3.out', stagger: 0.08}, 0.350);
+      tl.fromTo('#hook-dexter-r', {scaleX: 0}, {scaleX: 1, duration: .7, ease: 'power2.inOut'}, 1.030);
+      tl.fromTo('#hook-dexter-a0', {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: .55, ease: 'power3.out'}, 1.280);
+      tl.fromTo('#hook-dexter-col', {scale: 1}, {scale: 1.04, duration: D, ease: 'sine.inOut'}, 0);
+      window.__timelines["hook-dexter"] = tl;
+    })();
+  </script>
+</template>

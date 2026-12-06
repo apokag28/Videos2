@@ -40,7 +40,7 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const D = 9.42;
+      const D = 8.913;
       tl.fromTo('#monitor-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
       tl.fromTo('#monitor-art', {scale: 1}, {scale: 1.05, duration: D, ease: 'sine.inOut', transformOrigin: '50% 45%'}, 0);
       tl.fromTo('#monitor-lbl > div', {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out', stagger: .15}, 0.5);

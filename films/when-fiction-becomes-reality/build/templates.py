@@ -1181,3 +1181,101 @@ def poster(sid, dur, p, ctx, xfade=0.5):
         body.append(f'<div id="{sid}-cr" class="cred" data-layout-ignore>{esc(cr)}</div>')
         js.append(fade_in(f"#{sid}-cr", .9, .6, 0))
     return scene(sid, dur, "\n".join(css), "\n      ".join(body), "\n".join("      " + j for j in js), xfade)
+
+
+# ---------------------------------------------------------------- the cold open (Prologue, first seconds)
+
+def _hook_words(sid, text, hi):
+    """Words as spans, so they can be revealed one by one; words containing any of `hi` are amber."""
+    out = []
+    for i, w in enumerate(text.split()):
+        amber = any(h.lower() in w.lower() for h in hi)
+        out.append(f'<span id="{sid}-w{i}" class="{sid}-wd"{" style=" + chr(34) + "color:" + AMBER + chr(34) if amber else ""}>{esc(w)}</span>')
+    return " ".join(out), len(text.split())
+
+
+def hook(sid, dur, p, ctx, xfade=0):
+    """The cold open, before the narration: words from the court record, then the five works and the five
+    places, then a promise. No voice reads a real person's words: quotes are text, attributed on screen.
+      kind quote   : p.quote (verbatim), p.hi (words in amber), p.kick (above), p.attr (lines below)
+      kind montage : p.items [{src, place, year, work?}], hard cuts, p.each seconds apiece (the key art carries
+                     its own title; a "work" line is only for art that does not)
+      kind card    : p.lines [{t, amber?}]"""
+    kind = p["kind"]
+    css, body, js = [], [], []
+    if kind == "quote":
+        words, n = _hook_words(sid, p["quote"], p.get("hi", []))
+        size = p.get("size", 118)
+        css.append(f"""#{sid}-col {{ position: absolute; left: 196px; top: 0; width: 1540px; height: 1080px; display: flex; flex-direction: column; justify-content: center; transform-origin: 0 50%; }}
+#{sid}-k {{ font: 500 28px 'IBM Plex Mono', monospace; letter-spacing: .26em; color: {AMBER}; text-transform: uppercase; margin-bottom: 34px; }}
+#{sid}-q {{ position: relative; font: 700 {size}px/1.02 'Oswald', sans-serif; text-transform: uppercase; color: #efe8dc; text-wrap: balance;
+  text-shadow: 0 4px 30px rgba(0,0,0,.6); }}
+#{sid}-qm {{ position: absolute; left: -84px; top: -14px; font: 700 {int(size * 1.5)}px/1 'Oswald', sans-serif; color: {AMBER}; }}
+.{sid}-wd {{ display: inline-block; }}
+#{sid}-r {{ width: 420px; height: 3px; background: {AMBER}; margin: 40px 0 22px; transform-origin: 0 50%; }}
+.{sid}-a {{ font: 400 28px/1.5 'IBM Plex Mono', monospace; letter-spacing: .12em; color: {P2}; text-transform: uppercase; }}""")
+        body.append(light_beam(sid, 30, 108, .06))
+        attr = "".join(f'<div id="{sid}-a{j}" class="{sid}-a">{esc(a)}</div>' for j, a in enumerate(_lines(p.get("attr"))))
+        body.append(f'<div id="{sid}-col"><div id="{sid}-k">{esc(p.get("kick", ""))}</div>'
+                    f'<div id="{sid}-q"><span id="{sid}-qm">&ldquo;</span>{words}</div><div id="{sid}-r"></div>{attr}</div>')
+        t0, step = p.get("at", .35), p.get("step", .11)
+        js += [f"tl.fromTo('#{sid}-beam', {{x: -160, opacity: 0}}, {{x: 100, opacity: 1, duration: D, ease: 'sine.inOut'}}, 0);",
+               f"tl.fromTo('#{sid}-k', {{opacity: 0, x: -14}}, {{opacity: 1, x: 0, duration: .5, ease: 'power3.out'}}, {max(0, t0 - .25):.3f});",
+               f"tl.fromTo('#{sid}-qm', {{opacity: 0, scale: .6}}, {{opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)'}}, {t0:.3f});",
+               f"tl.fromTo('.{sid}-wd', {{opacity: 0, y: 34}}, {{opacity: 1, y: 0, duration: .38, ease: 'power3.out', stagger: {step}}}, {t0 + .1:.3f});"]
+        t1 = t0 + .1 + n * step + .2
+        js.append(f"tl.fromTo('#{sid}-r', {{scaleX: 0}}, {{scaleX: 1, duration: .7, ease: 'power2.inOut'}}, {t1:.3f});")
+        for j, _ in enumerate(_lines(p.get("attr"))):
+            js.append(f"tl.fromTo('#{sid}-a{j}', {{opacity: 0, x: -12}}, {{opacity: 1, x: 0, duration: .55, ease: 'power3.out'}}, {t1 + .25 + j * .2:.3f});")
+        js.append(f"tl.fromTo('#{sid}-col', {{scale: 1}}, {{scale: 1.04, duration: D, ease: 'sine.inOut'}}, 0);")
+    elif kind == "montage":
+        each = p.get("each", .86)
+        for i, it in enumerate(p["items"]):
+            rel0 = ctx.asset(it["src"])
+            rel = graded(ctx, rel0, "C", it.get("crop"))
+            w, h = Image.open(os.path.join(ctx.chdir, rel)).size
+            g = f"{sid}-g{i}"
+            if w / h > 1.2:  # landscape artwork: full frame, anchored at the top, shaded at left for the words
+                k = max(1920 / w, 1080 / h) * 1.04
+                W, H = w * k, h * k
+                css.append(f"#{g}-art {{ position: absolute; left: {(1920 - W) / 2:.1f}px; top: 0; width: {W:.1f}px; height: {H:.1f}px; transform-origin: 60% 0%; }}")
+                css.append(f"#{g}-sh {{ position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,9,10,.92) 0, rgba(8,9,10,.74) 36%, rgba(8,9,10,.1) 72%, rgba(8,9,10,0) 100%); }}")
+                inner = f'<img id="{g}-art" src="{rel}" alt=""><div id="{g}-sh"></div>'
+                colw = 900
+            else:  # a poster: a print at right on its own blurred enlargement
+                bd = backdrop(ctx, rel0, "C", it.get("crop"))
+                H = 880; W = H * w / h
+                X, Y = 1920 - 150 - W, (1080 - H) / 2
+                css.append(f"#{g}-bd {{ position: absolute; inset: -60px; background: url({bd}) center/cover; }}")
+                css.append(f"""#{g}-art {{ position: absolute; left: {X:.1f}px; top: {Y:.1f}px; width: {W:.1f}px; height: {H:.1f}px;
+  box-shadow: 0 50px 110px rgba(0,0,0,.8), 0 0 0 1px rgba(236,230,218,.08); }}""")
+                inner = f'<div id="{g}-bd"></div><img id="{g}-art" src="{rel}" alt="">'
+                colw = X - 150 - 90
+            big = max(len(it["place"]), len(str(it["year"])))
+            size = int(min(150, colw / (0.55 * max(6, big))))
+            css.append(f"#{g}-col {{ position: absolute; left: 150px; top: 0; width: {colw:.0f}px; height: 1080px; display: flex; flex-direction: column; justify-content: center; }}")
+            cr = _cred_line(ctx, it["src"])
+            body.append(f'<div id="{g}" class="abs" style="inset:0;opacity:0">{inner}<div id="{g}-col">'
+                        + (f'<div id="{g}-k" style="font: 500 30px \'IBM Plex Mono\', monospace; letter-spacing: .2em; color: {P2}; text-transform: uppercase; margin-bottom: 26px">{esc(it["work"])}</div>' if it.get("work") else "") +
+                        f'<div id="{g}-p" style="font: 700 {size}px/.94 \'Oswald\', sans-serif; text-transform: uppercase; color: #efe8dc; text-shadow: 0 4px 30px rgba(0,0,0,.6)">{esc(it["place"])}</div>'
+                        f'<div id="{g}-y" style="font: 700 {size}px/.94 \'Oswald\', sans-serif; color: {AMBER}; margin-top: 6px; text-shadow: 0 4px 30px rgba(0,0,0,.6)">{esc(it["year"])}</div>'
+                        f'</div>' + (f'<div class="cred" data-layout-ignore>{esc(cr)}</div>' if cr else "") + '</div>')
+            a = round(i * each, 3)
+            js.append(f"tl.set('#{g}', {{opacity: 1}}, {a});")
+            if i + 1 < len(p["items"]):
+                js.append(f"tl.set('#{g}', {{opacity: 0}}, {round(a + each, 3)});")
+            js.append(f"tl.fromTo('#{g}-art', {{scale: 1.07}}, {{scale: 1, duration: {each + .3:.2f}, ease: 'power2.out'}}, {a});")
+            js.append(f"tl.fromTo(['#{g}-p', '#{g}-y'], {{x: -36}}, {{x: 0, duration: .5, ease: 'power3.out'}}, {a});")
+    else:  # card
+        css.append(f"#{sid}-col {{ position: absolute; left: 192px; top: 0; width: 1536px; height: 1080px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; }}")
+        body.append(light_beam(sid, 34, 112, .07))
+        items = []
+        for i, ln in enumerate(p["lines"]):
+            items.append(f'<div id="{sid}-l{i}" style="font: 700 {ln.get("size", 150)}px/.98 \'Oswald\', sans-serif; text-transform: uppercase; '
+                         f'color: {AMBER if ln.get("amber") else "#efe8dc"}; text-shadow: 0 4px 30px rgba(0,0,0,.6)">{esc(ln["t"])}</div>')
+            js.append(f"tl.fromTo('#{sid}-l{i}', {{opacity: 0, clipPath: 'inset(0% 100% 0% 0%)', x: -30}}, "
+                      f"{{opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: .55, ease: 'power3.out'}}, {ln.get('at', .05 + i * .35):.3f});")
+        body.append(f'<div id="{sid}-col">{"".join(items)}</div>')
+        js.append(f"tl.fromTo('#{sid}-beam', {{x: -200, opacity: 0}}, {{x: 120, opacity: 1, duration: D, ease: 'sine.inOut'}}, 0);")
+        js.append(f"tl.fromTo('#{sid}-col', {{scale: 1}}, {{scale: 1.05, duration: D, ease: 'sine.out'}}, 0);")
+    return scene(sid, dur, "\n".join(css), "\n      ".join(body), "\n".join("      " + j for j in js), xfade)

@@ -21,7 +21,7 @@ leaves a hold (intended); a block above 135 is tight.
 ## 00 Prologue: The other side of the screen
 
 ### 00.1 Fiction
-Slot 00:12–00:38 (26 s) · 54 words · 324 characters · 125 wpm to fill
+Slot 00:14–00:38 (24 s) · 54 words · 324 characters · 135 wpm to fill
 
 A movie ends, and the lights come back on. A television episode finishes, and the credits begin to roll. A video game lets us switch off the console and return to reality. For most of us, the difference between these worlds is obvious. But criminal investigations have sometimes revealed a far more complicated relationship.
 

@@ -14,7 +14,7 @@ Picture tags: `ARCHIVE` real record · `MAP` · `DIAGRAM` · `TITLE` · `TEXT` �
 
 ### Narration
 
-**00.1** · 00:12.0–00:38.0  
+**00.1** · 00:14.0–00:38.0  
 A movie ends, and the lights come back on. A television episode finishes, and the credits begin to roll. A video game lets us switch off the console and return to reality. For most of us, the difference between these worlds is obvious. But criminal investigations have sometimes revealed a far more complicated relationship.
 
 **00.2** · 00:38.0–01:04.0  
@@ -27,14 +27,14 @@ But when a crime resembles something we have seen on a screen, does that tell us
 
 | Shot | Starts | Picture | On screen | Sources |
 |---|---|---|---|---|
-| black | 00:00 (00:00.0) | `TITLE` Type, title layout |  |  |
-| projector | 00:03 (00:03.0) | `ARCHIVE` P14, full, slow push | ARCHIVE PHOTO · A PROJECTION BOOTH · 1958 | P14 |
-| static | 00:07 (00:07.0) | `ARCHIVE` V02G in a tv frame | ILLUSTRATION · TELEVISION STATIC | V02G |
-| d06-sweep | 00:09 (00:09.0) | `ARCHIVE` D06 p. 1 (lit left to right) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 1 | D06 |
-| cinema | 00.1@A movie ends (00:12.0) | `ILLUS` Illustration: cinema | ILLUSTRATION |  |
-| tv | 00.1@A television episode (00:15.7) | `ILLUS` Illustration: tv | ILLUSTRATION |  |
-| monitor | 00.1@A video game (00:20.2) | `ILLUS` Illustration: monitor | ILLUSTRATION |  |
-| pages | 00.1@But criminal investigations (00:29.1) | `ARCHIVE` Pages stacked: D01 p. 1, D03 p. 1, D06 p. 1 | COURT RECORDS · IDAHO, INDIANA, 2ND CIRCUIT · 2012–2021 | D01, D03, D06 |
+| hook-scream | 00:00 (00:00.0) | `TITLE` Cold open: quotation as text, word by word | RECORDED ON VIDEO · SEPTEMBER 21, 2006 / “We’re gonna be just like Scream except real life terms.” / BRIAN DRAPER, A DAY BEFORE THE MURDER OF CASSIE JO STODDART / QUOTED IN STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012 | D01 |
+| hook-dexter | 00:05.0 (00:05.0) | `TITLE` Cold open: quotation as text, word by word | COURT RECORD · TESTIMONY ABOUT ANDREW CONLEY, 17 / “…wanted to be just like [Dexter].” / CONLEY v. STATE · INDIANA COURT OF APPEALS · 2021 | D03 |
+| hook-montage | 00:08.6 (00:08.6) | `TITLE` Cold open: hard-cut montage of key art K01, K02, K03, K05, K06 | IDAHO 2006 / INDIANA 2009 / CALIFORNIA 2007 / NEW YORK 2012 / LOUISIANA 1995 | K01, K02, K03, K05, K06 |
+| hook-card | 00:12.4 (00:12.4) | `TITLE` Cold open: closing card | Five real cases. / One question. |  |
+| cinema | 00.1@A movie ends (00:14.0) | `ILLUS` Illustration: cinema | ILLUSTRATION |  |
+| tv | 00.1@A television episode (00:17.4) | `ILLUS` Illustration: tv | ILLUSTRATION |  |
+| monitor | 00.1@A video game (00:21.5) | `ILLUS` Illustration: monitor | ILLUSTRATION |  |
+| pages | 00.1@But criminal investigations (00:30.0) | `ARCHIVE` Pages stacked: D01 p. 1, D03 p. 1, D06 p. 1 | COURT RECORDS · IDAHO, INDIANA, 2ND CIRCUIT · 2012–2021 | D01, D03, D06 |
 | d01-p1 | 00.2@In Idaho (00:38.0) | `ARCHIVE` D01 p. 1, lit: “IN THE SUPREME COURT OF THE STATE OF IDAHO”; “Filed: January 25, 2012” (the rest dimmed) | COURT RECORD · STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012 · P. 1 | D01, S5 |
 | d05-p1 | 00.2@In California (00:43.8) | `ARCHIVE` D05 p. 1, lit: “Grand Theft Auto” (the rest dimmed) | COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 1 | D05, S21 |
 | d06-town | 00.2@And in New York (00:50.1) | `ARCHIVE` D06 p. 5, lit: “The Town” (the rest dimmed) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 5 | D06, Q3 |
@@ -68,10 +68,10 @@ The film is remembered as a milestone in horror cinema. But Cassie was not a cha
 |---|---|---|---|---|
 | card | 01:20 (01:20.0) | `TITLE` Chapter card, filmstrip motif | CHAPTER I / Scream / The Recorded Evidence / POCATELLO, IDAHO / 2006 |  |
 | projector | 01.1@In 1996 (01:29.0) | `ARCHIVE` P08, full, slow push | ARCHIVE PHOTO · A PROJECTION BOOTH · 1958 | P08 |
-| film-info | 01.1@Scream introduced (01:31.5) | `TEXT` poster | Scream / 1996 / Directed by Wes Craven | S1, W1, K01 |
+| film-info | 01.1@Scream introduced (01:31.5) | `ARCHIVE` Key art K01 (poster, cinematic grade) | Scream / 1996 / Directed by Wes Craven | S1, W1, K01 |
 | decade | 01.1@The distinction (01:43.8) | `DIAGRAM` Timeline: 1996 Scream released → 2006 Idaho murder investigation |  | S1, S3 |
 | map | 01.1@investigation+0.9 (01:54.4) | `MAP` Map: the lower 48 zoom to Idaho, pin on Pocatello | POCATELLO, IDAHO | G1, W2 |
-| cassie | 01.2@Cassie Jo (02:04.0) | `TEXT` person |  | S2, H01 |
+| cassie | 01.2@Cassie Jo (02:04.0) | `ARCHIVE` Photograph H01 uncut, as prints (natural colour, memorial, right layout) | CASSIE JO STODDART · 16 YEARS OLD | S2, H01 |
 | pocatello | 01.2@In September 2006 (02:13.0) | `ARCHIVE` P09, full, slow push | LOCATION · NEAR POCATELLO, IDAHO · 2022 — NOT THE SCENE | P09 |
 | d01-victim | 01.2@were subsequently charged (02:20.7) | `ARCHIVE` D01 p. 1, lit: “TOREY MICHAEL ADAMCIK”; “the victim, Cassie Jo Stoddart (Stoddart)” (everything else masked) | COURT RECORD · STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012 · P. 1 | D01, S4 |
 | camcorder | 02:36 (02:36.0) | `ILLUS` Illustration: camcorder | ILLUSTRATION — RECORDINGS REFERENCED IN COURT |  |
@@ -81,7 +81,7 @@ The film is remembered as a milestone in horror cinema. But Cassie was not a cha
 | two-rulings | 01.4@Both teenagers (03:24.0) | `ARCHIVE` Two pages side by side: D02 p. 1 and D01 p. 1 | STATE v. DRAPER · 2011 / STATE v. ADAMCIK · 2012 | D01, D02, S7 |
 | appeals | 01.4@Their cases (03:32.1) | `DIAGRAM` Timeline: JUNE 2007 Adamcik convicted → SEPT 2011 Draper appeal decided → JAN 2012 Adamcik appeal decided |  | S8, S9, S42 |
 | d01-affirmed | 01.4@Adamcik's convictions (03:44.3) | `ARCHIVE` D01 p. 1, lit: “SUBSTITUTE OPINION”; “Judgment of conviction for first-degree murder and conspiracy to commit first- degree murder is affirmed.” (the rest dimmed) | COURT RECORD · STATE v. ADAMCIK · IDAHO SUPREME COURT · 2012 · P. 1 | D01, S9 |
-| cassie-end | 01.5@The film is remembered (04:03.0) | `TEXT` person |  | H01 |
+| cassie-end | 01.5@The film is remembered (04:03.0) | `ARCHIVE` Photograph H01 uncut, as prints (natural colour, memorial, right layout) | CASSIE JO STODDART | H01 |
 
 ---
 
@@ -109,13 +109,13 @@ Fiction can become part of a person's identity. But admiration for a fictional c
 | Shot | Starts | Picture | On screen | Sources |
 |---|---|---|---|---|
 | card | 04:30 (04:30.0) | `TITLE` Chapter card, doclayers motif | CHAPTER II / Dexter / Identifying with Fiction / RISING SUN, INDIANA / 2009 |  |
-| dexter-art | 02.1@In 2006 (04:39.0) | `TEXT` poster | Dexter / PREMIERED OCTOBER 2006 / Television series, Showtime | S10, W1, K02 |
+| dexter-art | 02.1@In 2006 (04:39.0) | `ARCHIVE` Key art K02 (poster, cinematic grade) | Dexter / PREMIERED OCTOBER 2006 / Television series, Showtime | S10, W1, K02 |
 | identities | 02.1@The series explored (04:48.2) | `DIAGRAM` Comparison (overlap): PUBLIC IDENTITY \| SECRET IDENTITY |  |  |
 | map | 02.1@Three years after (04:58.6) | `MAP` Map: the lower 48 zoom to Indiana, pin on Rising Sun | RISING SUN, INDIANA | G1 |
 | rising-sun | 02.2@Rising Sun is (05:14.0) | `ARCHIVE` P12, full, slow push | ARCHIVE PHOTO · RISING SUN, INDIANA · OHIO COUNTY COURTHOUSE, MAIN STREET · UNDATED | P12 |
-| andrew | 02.2@In November 2009 (05:18.4) | `TEXT` person |  | S12, H02 |
-| conner | 02.2@his ten-year-old brother (05:22.5) | `TEXT` person |  | S12, N2, H03 |
-| andrew-2 | 02.2@confessed to police (05:26.4) | `TEXT` person |  | S13, H02 |
+| andrew | 02.2@In November 2009 (05:18.4) | `ARCHIVE` Photograph H02 uncut, as prints (the film's grade, right layout) | ANDREW CONLEY · 17 YEARS OLD | S12, H02 |
+| conner | 02.2@his ten-year-old brother (05:22.5) | `ARCHIVE` Photograph H03 uncut, as prints (natural colour, memorial, left layout) | CONNER CONLEY · 10 YEARS OLD | S12, N2, H03 |
+| andrew-2 | 02.2@confessed to police (05:26.4) | `ARCHIVE` Photograph H02 uncut, as prints (the film's grade, right layout) | ANDREW CONLEY · CONFESSED TO POLICE · PLEADED GUILTY TO MURDER · 2010 | S13, H02 |
 | courthouse | 02.2@The legal proceedings (05:30.4) | `ARCHIVE` P12, framed, slow push | ARCHIVE PHOTO · OHIO COUNTY COURTHOUSE · RISING SUN, INDIANA · UNDATED | P12 |
 | folder | 05:48 (05:48.0) | `ARCHIVE` Pages stacked: D03 p. 1, D04 p. 1, D03 p. 14 | COURT RECORDS · CONLEY v. STATE · INDIANA · 2021–2022 | D03, D04 |
 | d03-dexter | 02.3@A 2021 Indiana (06:00.0) | `ARCHIVE` D03 p. 14, lit: “Conley likes crime shows, like Dexter”; “and CSI, and that Conley “wanted to be just like [Dexter].”” (everything else masked) | COURT RECORD · CONLEY v. STATE · INDIANA COURT OF APPEALS · 2021 · P. 14 | D03, Q2 |
@@ -124,7 +124,7 @@ Fiction can become part of a person's identity. But admiration for a fictional c
 | courthouse-2 | 02.4@Conley was sentenced (06:34.0) | `ARCHIVE` P12, framed, slow push | ARCHIVE PHOTO · OHIO COUNTY COURTHOUSE · RISING SUN, INDIANA · UNDATED | P12 |
 | rulings | 02.4@The Indiana Supreme Court upheld (06:40.2) | `DIAGRAM` Timeline: 2010 Life without parole → 2012 Sentence upheld → 2021 New hearing ordered → 2022 Claim rejected; denial of relief upheld |  | S16, S17, S18, S19 |
 | d04 | 02.4@But in March 2022 (06:52.8) | `ARCHIVE` D04 p. 1, lit: “March 23, 2022” (the rest dimmed) | COURT RECORD · CONLEY v. STATE · INDIANA SUPREME COURT · 2022 · P. 1 | D04, S19 |
-| conner-end | 02.5@Fiction can become (07:13.0) | `TEXT` person |  | H03 |
+| conner-end | 02.5@Fiction can become (07:13.0) | `ARCHIVE` Photograph H03 uncut, as prints (natural colour, memorial, right layout) | CONNER CONLEY · 2009 | H03 |
 
 ---
 
@@ -154,7 +154,7 @@ The court record links the game to Henning's account of his mental state. It doe
 | card | 07:40 (07:40.0) | `TITLE` Chapter card, pixelgrid motif | CHAPTER III / Grand Theft Auto / A Defence Built Around a Game / ROCKLIN, CALIFORNIA / 2007 |  |
 | controller | 03.1@Grand Theft Auto changed (07:49.0) | `ILLUS` Illustration: controller | ILLUSTRATION |  |
 | city | 03.1@Instead of watching (07:54.9) | `ILLUS` Illustration: city | ILLUSTRATION |  |
-| release | 03.1@In 2007, an incident (08:01.8) | `TEXT` poster | GRAND THEFT AUTO: SAN ANDREAS / RELEASED 2004 | S43, K03 |
+| release | 03.1@In 2007, an incident (08:01.8) | `ARCHIVE` Key art K03 (wide, cinematic grade) | GRAND THEFT AUTO: SAN ANDREAS / RELEASED 2004 | S43, K03 |
 | map | 03.1@The defendant (08:09.2) | `MAP` Map: the lower 48 zoom to California, pin on Rocklin | ROCKLIN, CALIFORNIA | G1 |
 | rocklin | 03.2@In July 2007 (08:24.0) | `ARCHIVE` P04, full, slow push | LOCATION · ROCKLIN, CALIFORNIA · OCTOBER 2012 — NOT THE SCENE | P04 |
 | d05-caption | 03.2@He was subsequently (08:30.7) | `ARCHIVE` D05 p. 1, lit: “JAISEN LEE HENNING,”; “C060371” (the rest dimmed) | COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 1 | D05 |
@@ -165,7 +165,7 @@ The court record links the game to Henning's account of his mental state. It doe
 | d05-date | 03.4@In October 2009 (09:44.0) | `ARCHIVE` D05 p. 1, lit: “IN THE COURT OF APPEAL OF THE STATE OF CALIFORNIA”; “Filed 10/14/09” (the rest dimmed) | COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 1 | D05, S26 |
 | errors | 03.4@However (09:53.3) | `DIAGRAM` Comparison (sequence): PROCEDURAL ERRORS FOUND \| ERRORS DEEMED HARMLESS |  | S26 |
 | d05-affirmed | 03.4@The conviction was affirmed (10:01.2) | `ARCHIVE` D05 p. 3, lit: “We shall therefore affirm the judgment.” (the rest dimmed) | COURT RECORD · PEOPLE v. HENNING · CALIFORNIA COURT OF APPEAL · 2009 · P. 3 | D05, S26 |
-| gta-art | 03.5@The court record (10:23.0) | `TEXT` poster | GRAND THEFT AUTO: SAN ANDREAS | K04 |
+| gta-art | 03.5@The court record (10:23.0) | `ARCHIVE` Key art K04 (wide, cinematic grade) | GRAND THEFT AUTO: SAN ANDREAS | K04 |
 | city-soft | 03.5@An individual case (10:33.7) | `ILLUS` Illustration: city | ILLUSTRATION |  |
 | lights-out | 10:40 (10:40.0) | `ILLUS` Illustration: city | ILLUSTRATION |  |
 
@@ -195,12 +195,12 @@ The convictions of Akeem Monsalvatge and Edward Byam were upheld on appeal. Part
 | Shot | Starts | Picture | On screen | Sources |
 |---|---|---|---|---|
 | card | 10:50 (10:50.0) | `TITLE` Chapter card, streetgrid motif | CHAPTER IV / The Town / Hollywood in Court / QUEENS, NEW YORK / 2010–2017 |  |
-| town-poster | 04.1@In September 2010 (10:59.0) | `TEXT` poster | The Town / SEPTEMBER 2010 / Directed by Ben Affleck | S27, K05 |
+| town-poster | 04.1@In September 2010 (10:59.0) | `ARCHIVE` Key art K05 (poster, cinematic grade) | The Town / SEPTEMBER 2010 / Directed by Ben Affleck | S27, K05 |
 | projector | 04.1@Set in Boston (11:04.3) | `ARCHIVE` P14, full, slow push | ARCHIVE PHOTO · THROUGH A PROJECTION BOOTH WINDOW · 1958 | P14 |
 | d06-heading | 04.1@Seven years later (11:10.4) | `ARCHIVE` D06 p. 1, lit: “United States Court of Appeals”; “March 8, 2017” (the rest dimmed) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 1 | D06, S32 |
 | queens | 04.2@The criminal investigation (11:34.0) | `ARCHIVE` P13, full, slow push | LOCATION · QUEENS, NEW YORK · ROOSEVELT AVENUE STATION — NOT THE SCENE | P13 |
 | robberies | 04.2@The first occurred (11:40.9) | `DIAGRAM` Timeline: FEB 2010 First robbery → FEB 2012 Second robbery |  | S28 |
-| surveillance | 04.2@Investigators and prosecutors (11:47.9) | `TEXT` person | NYPD SURVEILLANCE IMAGE · THE SECOND ROBBERY · QUEENS · FEBRUARY 14, 2012 | D06, S28, H06 |
+| surveillance | 04.2@Investigators and prosecutors (11:47.9) | `ARCHIVE` Photograph H06 uncut, as prints (the film's grade, evidence layout) | LIFELIKE MASK / POLICE-STYLE JACKET / POLICE BADGE / NYPD SURVEILLANCE IMAGE · THE SECOND ROBBERY · QUEENS · FEBRUARY 14, 2012 | D06, S28, H06 |
 | release | 04.2@And there was (11:55.3) | `DIAGRAM` Timeline: FEB 2010 First robbery → SEP 2010 Film released → FEB 2012 Second robbery |  | S28, S29 |
 | d06-clips | 04.3@During the 2013 (12:20.0) | `ARCHIVE` D06 p. 5, lit: “played three of four The Town movie clips admitted by the district court (lasting a total of one minute and seven seconds)” (the rest dimmed) | COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 5 | D06, Q3, S30, S31 |
 | frames | 04.3@Four excerpts (12:28.5) | `DIAGRAM` Film frames, 3 of 4 lit |  | S31 |
@@ -238,12 +238,12 @@ A work of fiction may be disturbing, provocative or controversial. But the legal
 |---|---|---|---|---|
 | card | 14:00 (14:00.0) | `TITLE` Chapter card, columns motif | CHAPTER V / Natural Born Killers / Who Is Responsible? / LOUISIANA / 1995–2002 |  |
 | static | 05.1@In 1994 (14:09.0) | `ARCHIVE` V02G in a tv3 frame | ILLUSTRATION · TELEVISION STATIC | V02G |
-| film-info | 05.1@a controversial film (14:13.8) | `TEXT` poster | Natural Born Killers / 1994 / Directed by Oliver Stone | S34, K06 |
+| film-info | 05.1@a controversial film (14:13.8) | `ARCHIVE` Key art K06 (poster, cinematic grade) | Natural Born Killers / 1994 / Directed by Oliver Stone | S34, K06 |
 | layers | 05.1@The following year (14:27.8) | `TITLE` Type, layers layout | MEDIA / VIOLENCE / RESPONSIBILITY |  |
-| byers | 05.2@In March 1995 (14:44.0) | `TEXT` person |  | S35, H04 |
+| byers | 05.2@In March 1995 (14:44.0) | `ARCHIVE` Photograph H04 uncut, as prints (natural colour, right layout) | PATSY BYERS · PONCHATOULA, LOUISIANA · MARCH 1995 | S35, H04 |
 | map | 05.2@in Ponchatoula (14:48.6) | `MAP` Map: the lower 48 zoom to Louisiana, pin on Ponchatoula | PONCHATOULA, LOUISIANA | G1 |
 | ponchatoula | 05.2@She suffered (14:53.8) | `ARCHIVE` P06, vertical, slow push | LOCATION · PONCHATOULA, LOUISIANA · JULY 2013 — NOT THE SCENE | P06 |
-| defendants | 05.2@The incident involved (14:56.8) | `TEXT` person |  | S36, D07, H05 |
+| defendants | 05.2@The incident involved (14:56.8) | `ARCHIVE` Photographs H05, H05 uncut, as prints (the film's grade, pair layout) | SARAH EDMONDSON · DEFENDANT · BYERS v. EDMONDSON / BENJAMIN DARRUS · DEFENDANT · BYERS v. EDMONDSON | S36, D07, H05 |
 | names | 05.2@Byers subsequently pursued (15:07.4) | `TITLE` Type, memorial-pair layout | Patsy Byers / William Savage | S35, S36 |
 | creek | 15:18 (15:18.0) | `ARCHIVE` P07, full, slow push | LANDSCAPE · PONCHATOULA CREEK · MARCH 2016 — NOT A CRIME LOCATION | P07 |
 | d07-text | 05.3@Byers's lawsuit (15:30.7) | `ARCHIVE` Court text typeset on paper: “The new allegations asserted that Edmondson and Darrus “went upon a crime spree culminating in the shooting and permanent injury to Patsy Ann Byers as a result of seeing and becoming inspired by the movie ‘Natural Born Killers’ produced, directed and distributed by the Hollywood defendants.”” | COURT RECORD · BYERS v. EDMONDSON · LA. COURT OF APPEAL · 1998 | D07, S37, Q6 |
