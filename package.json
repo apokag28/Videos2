@@ -17,6 +17,7 @@
   "devDependencies": {
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "hyperframes": "0.10.15",
     "typescript": "7.0.2"
   }
 }
