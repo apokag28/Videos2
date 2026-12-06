@@ -205,10 +205,15 @@
    "tpl": "doc",
    "p": {
     "src": "D06",
-    "mode": "isolate",
+    "page": 2,
+    "mode": "highlight",
     "light": [
-     "abuse of discretion"
-    ]
+     "whether the district court abused its discretion in admitting into evidence clips from the 2010 film The Town",
+     {
+      "t": "did not abuse its discretion in admitting the film clips into evidence"
+     }
+    ],
+    "tag": "COURT RECORD · UNITED STATES v. MONSALVATGE · 2ND CIRCUIT · 2017 · P. 2"
    },
    "src": [
     "D06",
