@@ -32,7 +32,7 @@
   </style>
   <div id="root" data-composition-id="d08" data-width="1920" data-height="1080">
     <div id="d08-w" class="w" data-layout-allow-overflow>
-<div id="d08-sheet"><div id="d08-date">JUNE 5, 2002</div><div id="d08-body">Based on our viewing of the film, we conclude that nothing in it constitutes incitement.</div></div>
+<div id="d08-push" class="abs" style="inset:0"><div id="d08-sheet"><div id="d08-date">JUNE 5, 2002</div><div id="d08-body">Based on our viewing of the film, we conclude that nothing in it constitutes incitement.</div></div></div>
       <div id="d08-lamp"></div><div class="top deep"></div><div id="d08-lbl" class="lbl"><div class="k">COURT RECORD</div><div class="t">BYERS v. EDMONDSON</div><div class="d">LA. COURT OF APPEAL · 2002</div></div>
       <div class="band"></div>
     </div>
@@ -43,6 +43,7 @@
       const D = 16.81;
       tl.fromTo('#d08-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
 tl.fromTo('#d08-sheet', {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 1.4, ease: 'power3.out'}, .2);
+      tl.fromTo('#d08-push', {scale: 1}, {scale: 1.04, duration: D, ease: 'sine.inOut', transformOrigin: '50% 52%'}, 0);
       tl.fromTo('#d08-lbl > div', {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out', stagger: .15}, 0.6);
       window.__timelines["d08"] = tl;
     })();

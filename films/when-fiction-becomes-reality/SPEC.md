@@ -89,7 +89,9 @@ subtitle and place in Plex Mono, a large outline numeral behind, a slow lamp bea
 Narration: Ryan (ElevenLabs), centred, sentence gaps of at least 0.65 s. Music (CC BY tracks, `RIGHTS.md` M01–M06)
 sits about 12 dB under the voice, measured per narration block and ducked with 0.8 s attack and 2 s release; in
 holds without narration it comes up to −25 LUFS. One low impact per chapter card; no horror stings, heartbeats or
-screams. Master −14 LUFS integrated, −1 dBTP. The cold open is the one denser passage: an impact on each quotation
+screams. Master −14 LUFS integrated, −1 dBTP: one gain to −14 LUFS and a 4×-oversampled lookahead
+true-peak limiter at −1.5 dBTP (`tools/assemble.py`), so the AAC encode stays under −1 dBTP. No dynamic
+loudness riding. Music cues start at their first note (no leading silence), and the film's last cue fades over 8 s. The cold open is the one denser passage: an impact on each quotation
 and on the closing card, a short hit (`hit`) on each poster cut, and a noise riser (`riser`) into the montage and
 into the card.
 

@@ -131,8 +131,8 @@
    "at": "02.3@This is a documented"
   },
   {
-   "id": "courthouse-2",
-   "tpl": "photo",
+   "id": "d03-sentence",
+   "tpl": "doc",
    "start": 124.0,
    "end": 130.17,
    "at": "02.4@Conley was sentenced"

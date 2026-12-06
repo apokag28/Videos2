@@ -117,18 +117,38 @@
     "layout": "left",
     "lines": [
      {
-      "t": "JULY 2007",
+      "t": "PEOPLE v. HENNING · THE VERDICT",
       "role": "date"
      },
      {
-      "t": "CRIMINAL OFFENCES",
+      "t": "A jury convicted Henning of",
       "role": "heading"
+     },
+     {
+      "t": "Burglary",
+      "role": "body"
+     },
+     {
+      "t": "Attempted robbery",
+      "role": "body"
+     },
+     {
+      "t": "Assault with a firearm",
+      "role": "body"
+     },
+     {
+      "t": "Evading a police officer",
+      "role": "body"
+     },
+     {
+      "t": "Possession of a sawed-off shotgun",
+      "role": "body"
      }
     ]
    },
    "src": [
-    "S22",
-    "S24"
+    "S24",
+    "D05"
    ]
   },
   {
@@ -232,13 +252,7 @@
     "src": "K04",
     "fit": "wide",
     "kick": "GAME ARTWORK",
-    "lines": [
-     {
-      "t": "GRAND THEFT AUTO: SAN ANDREAS",
-      "role": "date",
-      "at": "03.5@It does not"
-     }
-    ]
+    "label": "GRAND THEFT AUTO: SAN ANDREAS"
    },
    "src": [
     "K04"

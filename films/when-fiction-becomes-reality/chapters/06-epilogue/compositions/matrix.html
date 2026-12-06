@@ -28,11 +28,11 @@
   </style>
   <div id="root" data-composition-id="matrix" data-width="1920" data-height="1080">
     <div id="matrix-w" class="w" data-layout-allow-overflow>
-<div id="matrix-r0" class="abs" style="left:150px;top:230px;width:1620px;height:100px;border-bottom:1px solid rgba(236,230,218,.2);display:flex;align-items:center"><div style="font: 600 64px 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #ece6da;;font-size:40px;width:760px">SCREAM</div><div style="font: 400 36px/1.42 'Inter', sans-serif; color: rgba(236,230,218,.64);">Recorded references</div></div>
+<div id="matrix-grid" class="abs" style="inset:0"><div id="matrix-r0" class="abs" style="left:150px;top:230px;width:1620px;height:100px;border-bottom:1px solid rgba(236,230,218,.2);display:flex;align-items:center"><div style="font: 600 64px 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #ece6da;;font-size:40px;width:760px">SCREAM</div><div style="font: 400 36px/1.42 'Inter', sans-serif; color: rgba(236,230,218,.64);">Recorded references</div></div>
       <div id="matrix-r1" class="abs" style="left:150px;top:360px;width:1620px;height:100px;border-bottom:1px solid rgba(236,230,218,.2);display:flex;align-items:center"><div style="font: 600 64px 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #ece6da;;font-size:40px;width:760px">DEXTER</div><div style="font: 400 36px/1.42 'Inter', sans-serif; color: rgba(236,230,218,.64);">Witness testimony</div></div>
       <div id="matrix-r2" class="abs" style="left:150px;top:490px;width:1620px;height:100px;border-bottom:1px solid rgba(236,230,218,.2);display:flex;align-items:center"><div style="font: 600 64px 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #ece6da;;font-size:40px;width:760px">GTA</div><div style="font: 400 36px/1.42 'Inter', sans-serif; color: rgba(236,230,218,.64);">Defendant&#x27;s legal argument</div></div>
       <div id="matrix-r3" class="abs" style="left:150px;top:620px;width:1620px;height:100px;border-bottom:1px solid rgba(236,230,218,.2);display:flex;align-items:center"><div style="font: 600 64px 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #ece6da;;font-size:40px;width:760px">THE TOWN</div><div style="font: 400 36px/1.42 'Inter', sans-serif; color: rgba(236,230,218,.64);">Evidence admitted at trial</div></div>
-      <div id="matrix-r4" class="abs" style="left:150px;top:750px;width:1620px;height:100px;border-bottom:1px solid rgba(236,230,218,.2);display:flex;align-items:center"><div style="font: 600 64px 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #ece6da;;font-size:40px;width:760px">NATURAL BORN KILLERS</div><div style="font: 400 36px/1.42 'Inter', sans-serif; color: rgba(236,230,218,.64);">Disputed civil allegations</div></div>
+      <div id="matrix-r4" class="abs" style="left:150px;top:750px;width:1620px;height:100px;border-bottom:1px solid rgba(236,230,218,.2);display:flex;align-items:center"><div style="font: 600 64px 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #ece6da;;font-size:40px;width:760px">NATURAL BORN KILLERS</div><div style="font: 400 36px/1.42 'Inter', sans-serif; color: rgba(236,230,218,.64);">Disputed civil allegations</div></div></div>
       <div class="band"></div>
     </div>
   </div>
@@ -46,6 +46,7 @@
       tl.fromTo('#matrix-r2', {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 12.5);
       tl.fromTo('#matrix-r3', {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 18.5);
       tl.fromTo('#matrix-r4', {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 24.5);
+      tl.fromTo('#matrix-grid', {scale: 1}, {scale: 1.025, duration: D, ease: 'sine.inOut', transformOrigin: '50% 40%'}, 0);
       window.__timelines["matrix"] = tl;
     })();
   </script>

@@ -194,6 +194,10 @@
       "role": "small"
      },
      {
+      "t": "Key art: Dimension Films · Showtime · Rockstar Games · Warner Bros. · Surveillance image: NYPD · Photographs of the people named: original sources unknown",
+      "role": "small"
+     },
+     {
       "t": "Music (CC BY 3.0, via Jamendo): Smiling Cynic · KonstantinPazuzuStudio · Lifeless · Jesse Keller · zero-project",
       "role": "small"
      },
@@ -216,7 +220,8 @@
    "src": "M05",
    "at": "17:10",
    "fade_in": 2,
-   "fade_out": 5
+   "fade_out": 8,
+   "in": 0.45
   }
  ]
 }

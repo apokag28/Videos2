@@ -29,7 +29,7 @@
   </style>
   <div id="root" data-composition-id="offences" data-width="1920" data-height="1080">
     <div id="offences-w" class="w" data-layout-allow-overflow>
-<div id="offences-col"><div id="offences-l0" style="font: 500 30px 'IBM Plex Mono', monospace; letter-spacing: .26em; text-transform: uppercase; color: #e2a948;">JULY 2007</div><div id="offences-l1" style="font: 600 64px 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #ece6da;">CRIMINAL OFFENCES</div></div>
+<div id="offences-col"><div id="offences-l0" style="font: 500 30px 'IBM Plex Mono', monospace; letter-spacing: .26em; text-transform: uppercase; color: #e2a948;">PEOPLE v. HENNING · THE VERDICT</div><div id="offences-l1" style="font: 600 64px 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #ece6da;">A jury convicted Henning of</div><div id="offences-l2" style="font: 400 36px/1.42 'Inter', sans-serif; color: rgba(236,230,218,.64);">Burglary</div><div id="offences-l3" style="font: 400 36px/1.42 'Inter', sans-serif; color: rgba(236,230,218,.64);">Attempted robbery</div><div id="offences-l4" style="font: 400 36px/1.42 'Inter', sans-serif; color: rgba(236,230,218,.64);">Assault with a firearm</div><div id="offences-l5" style="font: 400 36px/1.42 'Inter', sans-serif; color: rgba(236,230,218,.64);">Evading a police officer</div><div id="offences-l6" style="font: 400 36px/1.42 'Inter', sans-serif; color: rgba(236,230,218,.64);">Possession of a sawed-off shotgun</div></div>
       <div class="band"></div>
     </div>
   </div>
@@ -40,6 +40,11 @@
       tl.fromTo('#offences-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
       tl.fromTo('#offences-l0', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 0.3);
       tl.fromTo('#offences-l1', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 0.6);
+      tl.fromTo('#offences-l2', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 0.9);
+      tl.fromTo('#offences-l3', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 1.2);
+      tl.fromTo('#offences-l4', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 1.5);
+      tl.fromTo('#offences-l5', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 1.8);
+      tl.fromTo('#offences-l6', {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.9, ease: 'power3.out'}, 2.1);
       tl.fromTo('#offences-col', {scale: 1}, {scale: 1.03, duration: D, ease: 'sine.inOut'}, 0);
       window.__timelines["offences"] = tl;
     })();

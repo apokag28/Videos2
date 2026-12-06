@@ -162,7 +162,8 @@
        "name": "Sarah Edmondson",
        "detail": "DEFENDANT · BYERS v. EDMONDSON",
        "at": "05.2@Sarah Edmondson"
-      }
+      },
+      "h": 480
      },
      {
       "src": "H05",
@@ -176,9 +177,11 @@
        "name": "Benjamin Darrus",
        "detail": "DEFENDANT · BYERS v. EDMONDSON",
        "at": "05.2@Benjamin Darrus"
-      }
+      },
+      "h": 480
      }
-    ]
+    ],
+    "gap": 300
    },
    "src": [
     "S36",

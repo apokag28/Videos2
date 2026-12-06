@@ -102,7 +102,7 @@
       "person": {
        "name": "Andrew Conley",
        "detail": "17 YEARS OLD",
-       "at": "02.2@seventeen-year-old"
+       "at": "02.2@In November 2009+0.3"
       }
      }
     ]
@@ -257,17 +257,21 @@
    }
   },
   {
-   "id": "courthouse-2",
+   "id": "d03-sentence",
    "at": "02.4@Conley was sentenced",
-   "tpl": "photo",
+   "tpl": "doc",
    "p": {
-    "src": "P12",
-    "fit": "framed",
-    "push": 0.02,
-    "label": "ARCHIVE PHOTO · OHIO COUNTY COURTHOUSE · RISING SUN, INDIANA · UNDATED"
+    "src": "D03",
+    "page": 15,
+    "light": [
+     "the trial court held a pronouncement of sentence hearing on October 15, 2010."
+    ],
+    "mode": "highlight",
+    "tag": "COURT RECORD · CONLEY v. STATE · INDIANA COURT OF APPEALS · 2021 · P. 15"
    },
    "src": [
-    "P12"
+    "D03",
+    "S16"
    ]
   },
   {

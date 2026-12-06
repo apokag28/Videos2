@@ -4,7 +4,12 @@
 Chapters are joined in file-name order (01-cold-open.mp4, 02-..., ...) from
 <film>/renders/chapters/, or in the order given with --inputs. Every chapter is
 conformed to one size, frame rate and audio format (a chapter with no audio gets
-silence), then the whole programme is loudness-normalised in two passes.
+silence), then the programme's sound is mastered: one gain to the loudness target
+and a 4x-oversampled lookahead true-peak limiter, LIMIT_MARGIN dB under the
+target's true peak so the AAC encode stays inside it. The gain is refined until
+the integrated loudness lands within 0.1 LU of the target. (ffmpeg's loudnorm is
+not used: when a mix needs its peaks held to reach the target, it falls back to
+dynamic mode and rides the gain of the whole programme.)
 
 Writes:
   <film>/renders/<slug>_master.mp4   (or .mov with --prores)
@@ -29,6 +34,7 @@ import subprocess
 import sys
 
 TARGETS = {"web": (-14, -1), "ebu": (-23, -1), "atsc": (-24, -2)}
+LIMIT_MARGIN = 0.5  # dB of headroom under the target true peak, for the codec's overshoot
 
 
 def run(cmd, capture=False):
@@ -45,6 +51,35 @@ def probe(path):
     info = json.loads(out)
     has_audio = any(s.get("codec_type") == "audio" for s in info.get("streams", []))
     return float(info["format"]["duration"]), has_audio
+
+
+def loudness(path):
+    """Integrated loudness (LUFS) and true peak (dBTP) of a file's audio, measured with ebur128."""
+    log = run(["ffmpeg", "-v", "info", "-nostats", "-i", path, "-map", "0:a",
+               "-af", "ebur128=peak=true", "-f", "null", "-"], capture=True)
+    summary = log[log.rfind("Summary:"):]
+    li = re.search(r"I:\s+(-?[\d.]+|-inf) LUFS", summary)
+    tp = re.search(r"Peak:\s+(-?[\d.]+|-inf) dBFS", summary)
+    return (float(li.group(1)) if li else float("-inf")), (float(tp.group(1)) if tp else float("-inf"))
+
+
+def master_audio(src, out_wav, target_i, target_tp):
+    """Gain to target_i, then a true-peak limiter at target_tp - LIMIT_MARGIN (4x oversampled, lookahead,
+    delay compensated). Limiting takes a little loudness off, so the gain is refined until it lands."""
+    i0, tp0 = loudness(src)
+    if i0 < -70:
+        return None
+    ceiling = 10 ** ((target_tp - LIMIT_MARGIN) / 20)
+    gain = target_i - i0
+    for _ in range(4):
+        chain = (f"volume={gain:.3f}dB,aresample=192000,"
+                 f"alimiter=limit={ceiling:.5f}:attack=2:release=80:asc=1:level=0:latency=1,aresample=48000")
+        run(["ffmpeg", "-y", "-v", "error", "-i", src, "-map", "0:a", "-af", chain, "-c:a", "pcm_s24le", out_wav])
+        i1, tp1 = loudness(out_wav)
+        if abs(i1 - target_i) <= 0.1:
+            break
+        gain += target_i - i1
+    return {"input_i": i0, "input_tp": tp0, "gain": gain, "i": i1, "tp": tp1}
 
 
 def chapter_title(path):
@@ -115,33 +150,28 @@ def main():
               else ["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart"])
     acodec = ["-c:a", "pcm_s24le"] if args.prores else ["-c:a", "aac", "-b:a", "320k"]
 
-    if args.loudness == "none":
-        afilter = []
-    else:
+    sound = []
+    if args.loudness != "none":
         target_i, target_tp = TARGETS[args.loudness]
-        base = f"loudnorm=I={target_i}:TP={target_tp}:LRA=20"
-        print(f"Measuring loudness (target {target_i} LUFS, {target_tp} dBTP) ...")
-        log = run(["ffmpeg", "-v", "info", "-nostats", "-i", joined, "-map", "0:a",
-                   "-af", base + ":print_format=json", "-f", "null", "-"], capture=True)
-        m = json.loads(log[log.rindex("{"): log.rindex("}") + 1])
-        if float(m["input_i"]) < -70:  # '-inf' parses too: a silent programme
+        mastered = os.path.join(renders, f".{slug}_sound.wav")
+        print(f"Mastering the sound (target {target_i} LUFS, {target_tp} dBTP, limiter at {target_tp - LIMIT_MARGIN} dBTP) ...")
+        m = master_audio(joined, mastered, target_i, target_tp)
+        if m is None:
             print("!! The programme is silent or nearly so: loudness left as it is.")
-            args.loudness, afilter = "none", []
+            args.loudness = "none"
         else:
-            afilter = ["-af", f"{base}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
-                              f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:"
-                              f"offset={m['target_offset']}:linear=true,aresample=48000"]
-    run(["ffmpeg", "-y", "-v", "error", "-i", joined, *vcodec, *afilter, *acodec, "-ar", "48000", master])
+            print(f"  mix {m['input_i']:.1f} LUFS / {m['input_tp']:.1f} dBTP; gain {m['gain']:+.2f} dB "
+                  f"-> {m['i']:.1f} LUFS / {m['tp']:.1f} dBTP before encoding")
+            sound = ["-i", mastered, "-map", "0:v", "-map", "1:a"]
+    run(["ffmpeg", "-y", "-v", "error", "-i", joined, *sound, *vcodec, *acodec, "-ar", "48000", master])
     os.remove(joined)
+    if sound:
+        os.remove(mastered)
 
     if args.loudness != "none":
-        log = run(["ffmpeg", "-v", "info", "-nostats", "-i", master, "-map", "0:a",
-                   "-af", "ebur128=peak=true", "-f", "null", "-"], capture=True)
-        summary = log[log.rfind("Summary:"):]
-        li = re.search(r"I:\s+(-?[\d.]+) LUFS", summary)
-        tp = re.search(r"Peak:\s+(-?[\d.]+) dBFS", summary)
-        print(f"Master loudness: {li.group(1) if li else '?'} LUFS integrated, "
-              f"{tp.group(1) if tp else '?'} dBTP true peak (measured, not listened to)")
+        li, tp = loudness(master)
+        print(f"Master loudness: {li:.1f} LUFS integrated, {tp:.1f} dBTP true peak (measured, not listened to)"
+              + ("" if tp <= target_tp else f"  !! over the {target_tp} dBTP target: raise LIMIT_MARGIN"))
 
     with open(os.path.join(renders, "youtube-chapters.txt"), "w", encoding="utf-8") as f:
         for start, title in chapters:

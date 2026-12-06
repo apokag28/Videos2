@@ -148,8 +148,13 @@
    "tpl": "illus",
    "p": {
     "kind": "monitor",
-    "label": "ILLUSTRATION"
-   }
+    "label": "ILLUSTRATION",
+    "game": true,
+    "switch": {
+     "at": "00.1@switch off the console"
+    }
+   },
+   "sound": "the screen switches off on \"switch off the console\"; the room warms"
   },
   {
    "id": "pages",

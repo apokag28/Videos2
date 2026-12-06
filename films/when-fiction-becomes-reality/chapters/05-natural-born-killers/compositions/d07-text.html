@@ -32,7 +32,7 @@
   </style>
   <div id="root" data-composition-id="d07-text" data-width="1920" data-height="1080">
     <div id="d07-text-w" class="w" data-layout-allow-overflow>
-<div id="d07-text-sheet"><div id="d07-text-date">MAY 15, 1998</div><div id="d07-text-body">The new allegations asserted that Edmondson and Darrus “went upon a crime spree culminating in the shooting and permanent injury to Patsy Ann Byers as a result of seeing and becoming inspired by the movie ‘Natural Born Killers’ produced, directed and distributed by the Hollywood defendants.”</div></div>
+<div id="d07-text-push" class="abs" style="inset:0"><div id="d07-text-sheet"><div id="d07-text-date">MAY 15, 1998</div><div id="d07-text-body">The new allegations asserted that Edmondson and Darrus “went upon a crime spree culminating in the shooting and permanent injury to Patsy Ann Byers as a result of seeing and becoming inspired by the movie ‘Natural Born Killers’ produced, directed and distributed by the Hollywood defendants.”</div></div></div>
       <div id="d07-text-lamp"></div><div class="top deep"></div><div id="d07-text-lbl" class="lbl"><div class="k">COURT RECORD</div><div class="t">BYERS v. EDMONDSON</div><div class="d">LA. COURT OF APPEAL · 1998</div></div>
       <div class="band"></div>
     </div>
@@ -43,6 +43,7 @@
       const D = 13.14;
       tl.fromTo('#d07-text-w', {opacity: 0}, {opacity: 1, duration: 0.5, ease: 'none'}, 0);
 tl.fromTo('#d07-text-sheet', {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 1.4, ease: 'power3.out'}, .2);
+      tl.fromTo('#d07-text-push', {scale: 1}, {scale: 1.04, duration: D, ease: 'sine.inOut', transformOrigin: '50% 52%'}, 0);
       tl.fromTo('#d07-text-lbl > div', {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: .7, ease: 'power3.out', stagger: .15}, 0.6);
       window.__timelines["d07-text"] = tl;
     })();

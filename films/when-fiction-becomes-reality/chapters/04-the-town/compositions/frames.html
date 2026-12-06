@@ -28,11 +28,11 @@
   </style>
   <div id="root" data-composition-id="frames" data-width="1920" data-height="1080">
     <div id="frames-w" class="w" data-layout-allow-overflow>
-<div id="frames-f0" class="abs" style="left:276px;top:380px;width:320px;height:240px;border:2px solid rgba(236,230,218,.2);background:#121110"></div>
+<div id="frames-reel" class="abs" style="inset:0"><div id="frames-f0" class="abs" style="left:276px;top:380px;width:320px;height:240px;border:2px solid rgba(236,230,218,.2);background:#121110"></div>
       <div id="frames-f1" class="abs" style="left:626px;top:380px;width:320px;height:240px;border:2px solid rgba(236,230,218,.2);background:#121110"></div>
       <div id="frames-f2" class="abs" style="left:976px;top:380px;width:320px;height:240px;border:2px solid rgba(236,230,218,.2);background:#121110"></div>
       <div id="frames-f3" class="abs" style="left:1326px;top:380px;width:320px;height:240px;border:2px solid rgba(236,230,218,.2);background:#121110"></div>
-      <div class="abs" style="left:240px;top:350px;width:1440px;height:300px;background:repeating-linear-gradient(90deg,rgba(236,230,218,.2) 0 14px,transparent 14px 34px) 0 0/100% 14px no-repeat,repeating-linear-gradient(90deg,rgba(236,230,218,.2) 0 14px,transparent 14px 34px) 0 286px/100% 14px no-repeat"></div>
+      <div class="abs" style="left:240px;top:350px;width:1440px;height:300px;background:repeating-linear-gradient(90deg,rgba(236,230,218,.2) 0 14px,transparent 14px 34px) 0 0/100% 14px no-repeat,repeating-linear-gradient(90deg,rgba(236,230,218,.2) 0 14px,transparent 14px 34px) 0 286px/100% 14px no-repeat"></div></div>
       <div class="band"></div>
     </div>
   </div>
@@ -48,6 +48,7 @@
       tl.to('#frames-f0', {background: 'rgba(236,222,190,.85)', duration: .5}, 2.0);
       tl.to('#frames-f1', {background: 'rgba(236,222,190,.85)', duration: .5}, 2.8);
       tl.to('#frames-f2', {background: 'rgba(236,222,190,.85)', duration: .5}, 3.6);
+      tl.fromTo('#frames-reel', {scale: 1}, {scale: 1.05, duration: D, ease: 'sine.inOut'}, 0);
       window.__timelines["frames"] = tl;
     })();
   </script>

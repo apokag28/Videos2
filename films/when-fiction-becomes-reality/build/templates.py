@@ -473,9 +473,10 @@ def doctext(sid, dur, p, ctx, xfade=0.5):
 #{sid}-body {{ font: 400 40px/1.5 'Liberation Serif', 'DejaVu Serif', serif; color: #1d1b19; }}
 #{sid}-date {{ font: 500 28px 'IBM Plex Mono', monospace; color: #6a6258; letter-spacing: .1em; margin-bottom: 34px; }}
 #{sid}-lamp {{ position: absolute; inset: 0; background: radial-gradient(ellipse 55% 45% at 50% 55%, rgba(255,214,160,.05), rgba(6,6,6,.6) 100%); }}"""
-    body = f"""<div id="{sid}-sheet"><div id="{sid}-date">{esc(p.get('date', ''))}</div><div id="{sid}-body">{esc(passage)}</div></div>
+    body = f"""<div id="{sid}-push" class="abs" style="inset:0"><div id="{sid}-sheet"><div id="{sid}-date">{esc(p.get('date', ''))}</div><div id="{sid}-body">{esc(passage)}</div></div></div>
       <div id="{sid}-lamp"></div><div class="top deep"></div>{label(sid, p.get('tag', ''))}"""
     js = (f"tl.fromTo('#{sid}-sheet', {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: 1.4, ease: 'power3.out'}}, .2);\n"
+          f"      tl.fromTo('#{sid}-push', {{scale: 1}}, {{scale: 1.04, duration: D, ease: 'sine.inOut', transformOrigin: '50% 52%'}}, 0);\n"
           f"      {label_js(sid, .6)}")
     return scene(sid, dur, css, body, js, xfade)
 
@@ -545,8 +546,8 @@ def type(sid, dur, p, ctx, xfade=0.5):  # noqa: A001 (template name from the sho
     if fo:
         targets = [f"#{sid}-l{i}" for i, ln in enumerate(lines) if not ln.get("keep")] if fo == "name" else [f"#{sid}-col"]
         js.append(f"tl.to({json.dumps(targets)}, {{opacity: 0, duration: 2.4, ease: 'sine.inOut'}}, Math.max(1, D - 2.8));")
-    if layout in ("title", "memorial", "quote", "number", "screen", "left"):
-        js.append(f"tl.fromTo('#{sid}-col', {{scale: 1}}, {{scale: 1.03, duration: D, ease: 'sine.inOut'}}, 0);")
+    push = 1.03 if layout in ("title", "memorial", "quote", "number", "screen", "left") else 1.02
+    js.append(f"tl.fromTo('#{sid}-col', {{scale: 1}}, {{scale: {push}, duration: D, ease: 'sine.inOut'}}, 0);")
     return scene(sid, dur, css, body, "\n".join("      " + j for j in js), xfade)
 
 
@@ -705,7 +706,7 @@ def footage(sid, dur, p, ctx, xfade=0.5):
     for k, (x, y, w, h) in enumerate(boxes):
         bezel = "" if frame == "full" else "border: 22px solid #1a1a1a; border-radius: 26px; box-shadow: 0 0 0 1px rgba(236,230,218,.12), 0 40px 90px rgba(0,0,0,.75);"
         vids.append(f'<div class="abs" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;overflow:hidden;{bezel}">'
-                    f'<video id="{sid}-v{k}" class="clip" data-start="0" data-duration="{round(dur, 3)}" data-media-start="{p.get("in", 0)}" '
+                    f'<video id="{sid}-v{k}" class="clip" data-start="0" data-duration="{round(dur, 3)}" data-media-start="{round(p.get("in", 0) + k * 2.3, 3)}" '
                     f'src="{rel}" muted playsinline style="width:100%;height:100%;object-fit:cover"></video></div>')
     body = "\n      ".join(vids) + f"""
       <div class="top"></div>
@@ -765,8 +766,23 @@ def _screen_box(sid, kind, p):
           <div class="abs" style="left:660px;top:90px;width:90px;height:90px;border-radius:50%;border:2px solid {P3}"></div>
           <div class="abs" style="left:660px;top:220px;width:90px;height:90px;border-radius:50%;border:2px solid {P3}"></div></div>"""
     else:  # monitor
-        shape = f"""<div id="{sid}-art" class="abs" style="left:390px;top:200px;width:1140px;height:660px">
-          <div id="{sid}-scr" class="abs" style="left:0;top:0;width:1140px;height:600px;border:18px solid #141312;border-radius:14px;background:radial-gradient(ellipse at 50% 45%,#5a5249,#141210 80%);box-shadow:0 0 0 1px {P3}"></div>
+        game, game_js = "", ""
+        if p.get("game"):  # a game world on the screen (the iso city), switched off like a CRT at p.switch.at
+            city, game_js = _city(f"{sid}-g", {"instant": True})
+            game = (f'<div id="{sid}-gw" class="abs" style="inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#4a4034,#151311 85%)">'
+                    f'<div id="{sid}-gcam" class="abs" style="left:-408px;top:-270px;width:1920px;height:1080px;transform:scale(.8);transform-origin:50% 50%">{city}</div>'
+                    f'<div class="abs" style="inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,rgba(0,0,0,0) 2px 5px)"></div></div>'
+                    f'<div id="{sid}-line" class="abs" style="left:0;top:280px;width:100%;height:4px;background:#f4ecdc;opacity:0;'
+                    f'box-shadow:0 0 24px 6px rgba(244,236,220,.55)"></div>'
+                    f'<div id="{sid}-refl" class="abs" style="inset:0;opacity:0;background:linear-gradient(118deg,rgba(255,232,196,0) 22%,'
+                    f'rgba(255,232,196,.13) 34%,rgba(255,232,196,.04) 50%,rgba(255,232,196,0) 60%)"></div>')
+        scr_bg = "#0d0c0b" if p.get("game") else "radial-gradient(ellipse at 50% 45%,#5a5249,#141210 80%)"
+        spill = (f'<div id="{sid}-spill" class="abs" style="inset:0;background:radial-gradient(ellipse 42% 48% at 50% 42%,'
+                 f'rgba(226,169,72,.16),rgba(226,169,72,0) 72%)"></div>') if p.get("game") else ""
+        shape = f"""{spill}<div id="{sid}-room" class="abs" style="inset:0;opacity:0;background:radial-gradient(ellipse 75% 85% at 14% 6%,rgba(255,214,160,.34),rgba(255,214,160,0) 62%),
+          radial-gradient(ellipse 60% 55% at 50% 40%,rgba(255,226,180,.12),rgba(255,226,180,0) 70%)"></div>
+        <div id="{sid}-art" class="abs" style="left:390px;top:200px;width:1140px;height:660px">
+          <div id="{sid}-scr" class="abs" style="left:0;top:0;width:1140px;height:600px;border:18px solid #141312;border-radius:14px;overflow:hidden;background:{scr_bg};box-shadow:0 0 0 1px {P3}">{game}</div>
           <div class="abs" style="left:520px;top:600px;width:100px;height:70px;background:#141312"></div>
           <div class="abs" style="left:400px;top:665px;width:340px;height:18px;border-radius:9px;background:#141312"></div></div>"""
     txt = p.get("text")
@@ -775,6 +791,20 @@ def _screen_box(sid, kind, p):
         words = f'<div id="{sid}-words" class="abs" style="left:0;top:380px;width:1920px;text-align:center">' + "".join(
             f'<div style="{ROLE["heading"] if i == 0 else ROLE["date"]};margin-top:{0 if i == 0 else 14}px">{esc(t)}</div>' for i, t in enumerate(txt)) + "</div>"
     js = [f"tl.fromTo('#{sid}-art', {{scale: 1}}, {{scale: 1.05, duration: D, ease: 'sine.inOut', transformOrigin: '50% 45%'}}, 0);"]
+    if kind == "monitor" and p.get("game"):
+        js.append(game_js)
+        T = float((p.get("switch") or {}).get("at", 2.0))
+        js += [f"tl.fromTo('#{sid}-gcam', {{x: 70, y: 18}}, {{x: -50, y: -12, duration: {T:.3f}, ease: 'none'}}, 0);",
+               f"tl.fromTo('.{sid}-g-win', {{opacity: .25}}, {{opacity: .95, duration: .2, stagger: {{each: .01, from: 'random'}}}}, .15);",
+               f"tl.to('#{sid}-spill', {{opacity: 0, duration: .25}}, {T + .1:.3f});",
+               f"tl.to('#{sid}-gw', {{scaleY: .006, duration: .16, ease: 'power3.in'}}, {T:.3f});",
+               f"tl.fromTo('#{sid}-line', {{opacity: 0, scaleX: 1}}, {{opacity: 1, duration: .04}}, {T + .12:.3f});",
+               f"tl.to('#{sid}-gw', {{opacity: 0, duration: .04}}, {T + .16:.3f});",
+               f"tl.to('#{sid}-line', {{scaleX: 0, duration: .3, ease: 'power2.in'}}, {T + .18:.3f});",
+               f"tl.to('#{sid}-line', {{opacity: 0, duration: .08}}, {T + .46:.3f});",
+               f"tl.to('#{sid}-room', {{opacity: 1, duration: 2.4, ease: 'sine.inOut'}}, {T + .7:.3f});",
+               f"tl.to('#{sid}-refl', {{opacity: 1, duration: 2.4, ease: 'sine.inOut'}}, {T + .9:.3f});",
+               f"tl.to('#{sid}-scr', {{borderColor: '#2b2620', duration: 2.4, ease: 'sine.inOut'}}, {T + .9:.3f});"]
     if p.get("off"):
         js.append(f"tl.to('#{sid}-scr', {{opacity: .05, duration: 3, ease: 'power2.in'}}, Math.max(1, D - 6));")
     if txt:
@@ -796,7 +826,10 @@ def _city(sid, p):
                                     f'<polygon points="{top}" fill="#2a2724" stroke="{P3}" stroke-width="1"/>{win}</g>'))
     blocks.sort(key=lambda b: b[0])
     svg = f'<svg id="{sid}-art" class="abs" style="left:0;top:0" width="1920" height="1080">{"".join(b for _, b in blocks)}</svg>'
-    js = [f"tl.fromTo('.{sid}-b', {{opacity: 0, y: 30}}, {{opacity: {'.35' if p.get('soft') else '1'}, y: 0, duration: .8, stagger: {{each: .015, from: 'center'}}}}, .2);",
+    build = (f"tl.fromTo('.{sid}-b', {{opacity: 0, y: 14}}, {{opacity: 1, y: 0, duration: .3, stagger: {{each: .003, from: 'center'}}}}, 0);"
+             if p.get("instant") else
+             f"tl.fromTo('.{sid}-b', {{opacity: 0, y: 30}}, {{opacity: {'.35' if p.get('soft') else '1'}, y: 0, duration: .8, stagger: {{each: .015, from: 'center'}}}}, .2);")
+    js = [build,
           f"tl.fromTo('#{sid}-art', {{scale: 1}}, {{scale: 1.04, duration: D, ease: 'sine.inOut', transformOrigin: '50% 55%'}}, 0);"]
     if p.get("lightsout"):
         js.append(f"tl.to('.{sid}-win', {{opacity: 0, duration: .2, stagger: {{each: .06, from: 'random'}}}}, 1);")
@@ -960,7 +993,9 @@ def frames(sid, dur, p, ctx, xfade=0.5):
     body.append(f'<div class="abs" style="left:240px;top:350px;width:1440px;height:300px;background:repeating-linear-gradient(90deg,{P3} 0 14px,transparent 14px 34px) 0 0/100% 14px no-repeat,repeating-linear-gradient(90deg,{P3} 0 14px,transparent 14px 34px) 0 286px/100% 14px no-repeat"></div>')
     js = [fade_in(f"#{sid}-f{k}", .3 + k * .3, .6, 0) for k in range(n)]
     js += [f"tl.to('#{sid}-f{k}', {{background: 'rgba(236,222,190,.85)', duration: .5}}, {2 + k * .8});" for k in range(lit)]
-    return scene(sid, dur, "", "\n      ".join(body), "\n".join("      " + j for j in js), xfade)
+    js.append(f"tl.fromTo('#{sid}-reel', {{scale: 1}}, {{scale: 1.05, duration: D, ease: 'sine.inOut'}}, 0);")
+    return scene(sid, dur, "", f'<div id="{sid}-reel" class="abs" style="inset:0">' + "\n      ".join(body) + "</div>",
+                 "\n".join("      " + j for j in js), xfade)
 
 
 def folders(sid, dur, p, ctx, xfade=0.5):
@@ -975,7 +1010,9 @@ def folders(sid, dur, p, ctx, xfade=0.5):
 
 def fragments(sid, dur, p, ctx, xfade=0.5):
     body = f'<div id="{sid}-word" class="abs cond" style="left:192px;top:470px;width:1536px;text-align:center;font-size:96px;font-weight:500;letter-spacing:.3em;color:{PAPER}">{esc(p.get("word", ""))}</div>'
-    return scene(sid, dur, "", body, fade_in(f"#{sid}-word", .5, 2, 0), xfade)
+    js = [fade_in(f"#{sid}-word", .5, 2, 0),
+          f"tl.fromTo('#{sid}-word', {{scale: 1}}, {{scale: 1.06, duration: D, ease: 'sine.inOut'}}, 0);"]
+    return scene(sid, dur, "", body, "\n".join("      " + j for j in js), xfade)
 
 
 def matrix(sid, dur, p, ctx, xfade=0.5):
@@ -986,7 +1023,9 @@ def matrix(sid, dur, p, ctx, xfade=0.5):
         body.append(f'<div id="{sid}-r{k}" class="abs" style="left:150px;top:{y}px;width:1620px;height:100px;border-bottom:1px solid {P3};display:flex;align-items:center">'
                     f'<div style="{ROLE["heading"]};font-size:40px;width:760px">{esc(a)}</div><div style="{ROLE["body"]}">{esc(b)}</div></div>')
         js.append(fade_in(f"#{sid}-r{k}", .5 + k * every, .9, 16))
-    return scene(sid, dur, "", "\n      ".join(body), "\n".join("      " + j for j in js), xfade)
+    js.append(f"tl.fromTo('#{sid}-grid', {{scale: 1}}, {{scale: 1.025, duration: D, ease: 'sine.inOut', transformOrigin: '50% 40%'}}, 0);")
+    return scene(sid, dur, "", f'<div id="{sid}-grid" class="abs" style="inset:0">' + "\n      ".join(body) + "</div>",
+                 "\n".join("      " + j for j in js), xfade)
 
 
 # ---------------------------------------------------------------- people and key art (supplied photographs)
@@ -1061,7 +1100,7 @@ def person(sid, dur, p, ctx, xfade=0.5):
         w, h = Image.open(os.path.join(ctx.chdir, rel)).size
         if layout == "pair":
             H = pr.get("h", 520); W = H * w / h
-            gap = 190
+            gap = p.get("gap", 190)
             tot = sum(p2.get("h", 520) * Image.open(os.path.join(ctx.chdir, r2)).size[0] / Image.open(os.path.join(ctx.chdir, r2)).size[1]
                       for p2, (_, r2) in zip(prints, rels)) + gap * (len(prints) - 1)
             X = (1920 - tot) / 2 + sum(b[2] + gap for b in boxes); Y = 150
